@@ -1,0 +1,126 @@
+<div class="d-flex align-items-center justify-content-center min-vh-100 bg-light py-4">
+  <div class="card shadow-sm" style="width: 100%; max-width: 480px;">
+    <div class="card-body p-4">
+      <h1 class="h4 mb-4 text-center">Create an account</h1>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger py-2" role="alert">{{ errorMessage }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="firstName" class="form-label">First name</label>
+            <input
+              id="firstName"
+              type="text"
+              class="form-control"
+              formControlName="firstName"
+              [class.is-invalid]="firstName.invalid && firstName.touched"
+              autocomplete="given-name"
+            />
+            @if (firstName.invalid && firstName.touched) {
+              <div class="invalid-feedback">First name is required.</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="lastName" class="form-label">Last name</label>
+            <input
+              id="lastName"
+              type="text"
+              class="form-control"
+              formControlName="lastName"
+              [class.is-invalid]="lastName.invalid && lastName.touched"
+              autocomplete="family-name"
+            />
+            @if (lastName.invalid && lastName.touched) {
+              <div class="invalid-feedback">Last name is required.</div>
+            }
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            [class.is-invalid]="email.invalid && email.touched"
+            autocomplete="email"
+          />
+          @if (email.invalid && email.touched) {
+            <div class="invalid-feedback">
+              @if (email.errors?.['required']) {
+                <span>Email is required.</span>
+              }
+              @if (email.errors?.['email']) {
+                <span>Enter a valid email address.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone <span class="text-muted">(optional)</span></label>
+          <input id="phone" type="tel" class="form-control" formControlName="phone" autocomplete="tel" />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            [class.is-invalid]="password.invalid && password.touched"
+            autocomplete="new-password"
+          />
+          @if (password.invalid && password.touched) {
+            <div class="invalid-feedback">
+              @if (password.errors?.['required']) {
+                <span>Password is required.</span>
+              }
+              @if (password.errors?.['minlength']) {
+                <span>Password must be at least 8 characters.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Confirm password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword"
+            [class.is-invalid]="
+              (confirmPassword.touched && confirmPassword.invalid) ||
+              (confirmPassword.touched && form.errors?.['passwordMismatch'])
+            "
+            autocomplete="new-password"
+          />
+          @if (confirmPassword.touched && confirmPassword.invalid) {
+            <div class="invalid-feedback">Please confirm your password.</div>
+          }
+          @if (confirmPassword.touched && !confirmPassword.invalid && form.errors?.['passwordMismatch']) {
+            <div class="invalid-feedback d-block">Passwords do not match.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="submitting">
+          @if (submitting) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          }
+          Create account
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0">
+        <a routerLink="/login">Already have an account? Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>

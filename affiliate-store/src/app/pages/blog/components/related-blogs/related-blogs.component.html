@@ -1,0 +1,12 @@
+@if (blogs.length > 0) {
+  <section class="app-related-blogs">
+    <h2 class="h4 fw-bold mb-3">{{ title }}</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (blog of blogs; track trackById($index, blog)) {
+        <div class="col">
+          <app-blog-card [blog]="blog"></app-blog-card>
+        </div>
+      }
+    </div>
+  </section>
+}

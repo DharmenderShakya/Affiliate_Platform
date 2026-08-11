@@ -1,0 +1,36 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Settings</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h4 mb-0">Application Settings</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/settings/add" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Setting</a>
+      <a routerLink="/settings/list" class="btn btn-outline-secondary"><i class="bi bi-list-ul me-1"></i> All Settings</a>
+      <a routerLink="/settings/groups" class="btn btn-outline-secondary"><i class="bi bi-collection me-1"></i> Groups</a>
+      <a routerLink="/settings/import-export" class="btn btn-outline-secondary"><i class="bi bi-arrow-down-up me-1"></i> Export / Import</a>
+    </div>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading settings..."></app-loading-spinner>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  } @else if (sortedGroups.length === 0) {
+    <div class="card">
+      <div class="card-body text-center text-muted py-5">
+        <i class="bi bi-sliders fs-1 d-block mb-2"></i>
+        <p class="mb-1">No setting groups yet.</p>
+        <span class="small">Add your first setting to get started - a group is created automatically if needed.</span>
+      </div>
+    </div>
+  } @else {
+    @for (group of sortedGroups; track group.groupName) {
+      <app-setting-group-card [group]="group" (saved)="onGroupSaved()"></app-setting-group-card>
+    }
+  }
+</div>

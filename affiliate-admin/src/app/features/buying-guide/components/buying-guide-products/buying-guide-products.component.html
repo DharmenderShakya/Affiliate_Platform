@@ -1,0 +1,144 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h6 mb-0">Recommended Products</h2>
+  @if (!addFormVisible) {
+    <button type="button" class="btn btn-sm btn-outline-primary" (click)="onOpenAddForm()">
+      <i class="bi bi-plus-lg me-1"></i> Add Product
+    </button>
+  }
+</div>
+
+@if (addFormVisible) {
+  <div class="card card-body mb-3">
+    <div class="mb-2 position-relative">
+      <label class="form-label">Search products</label>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Type a product name..."
+        [ngModel]="searchTerm"
+        (ngModelChange)="onSearchTermChange($event)"
+      />
+      @if (searching) {
+        <div class="form-text">Searching...</div>
+      }
+      @if (searchResults.length > 0) {
+        <ul class="list-group position-absolute w-100 shadow-sm" style="z-index: 10; max-height: 220px; overflow-y: auto;">
+          @for (product of searchResults; track product.id) {
+            <li class="list-group-item list-group-item-action" role="button" (click)="onSelectProduct(product)">
+              {{ product.name }} <span class="text-muted small">{{ product.price | currency }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    @if (selectedProduct) {
+      <div class="alert alert-light border py-2 mb-2">
+        Selected: <strong>{{ selectedProduct.name }}</strong>
+      </div>
+    }
+
+    <form [formGroup]="addForm" class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Display order</label>
+        <input type="number" min="0" class="form-control" formControlName="displayOrder" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Label <span class="text-muted">(optional)</span></label>
+        <input type="text" class="form-control" placeholder="e.g. Best Overall" formControlName="recommendationLabel" />
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">Note <span class="text-muted">(optional)</span></label>
+        <input type="text" class="form-control" formControlName="note" />
+      </div>
+    </form>
+
+    <div class="d-flex gap-2 mt-3">
+      <button type="button" class="btn btn-primary btn-sm" [disabled]="!selectedProduct || busy" (click)="onConfirmAdd()">
+        @if (busy) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        }
+        Add
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="busy" (click)="onCancelAdd()">Cancel</button>
+    </div>
+  </div>
+}
+
+<div class="list-group">
+  @for (item of products; track item.id; let first = $first; let last = $last) {
+    <div class="list-group-item" [class.border-start]="!!item.recommendationLabel" [class.border-primary]="!!item.recommendationLabel" [class.border-3]="!!item.recommendationLabel">
+      @if (editingItemId === item.id) {
+        <form [formGroup]="editForm" class="row g-2 align-items-end">
+          <div class="col-md-2">
+            <label class="form-label small">Order</label>
+            <input type="number" min="0" class="form-control form-control-sm" formControlName="displayOrder" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small">Label</label>
+            <input type="text" class="form-control form-control-sm" formControlName="recommendationLabel" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small">Note</label>
+            <input type="text" class="form-control form-control-sm" formControlName="note" />
+          </div>
+          <div class="col-md-3 d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-primary" [disabled]="busy" (click)="onSaveEdit(item)">Save</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="busy" (click)="onCancelEdit()">Cancel</button>
+          </div>
+        </form>
+      } @else {
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            @if (item.productImageUrl) {
+              <img [src]="item.productImageUrl" [alt]="item.productName" width="32" height="32" class="rounded" style="object-fit: cover;" />
+            }
+            <div>
+              <div class="fw-semibold">
+                {{ item.productName }}
+                @if (item.recommendationLabel) {
+                  <span class="badge text-bg-primary ms-1">{{ item.recommendationLabel }}</span>
+                }
+              </div>
+              @if (item.note) {
+                <div class="text-muted small">{{ item.note }}</div>
+              }
+            </div>
+          </div>
+          <div class="btn-group btn-group-sm">
+            <button type="button" class="btn btn-outline-secondary" [disabled]="first || busy" (click)="onMove(item, -1)">
+              <i class="bi bi-arrow-up"></i>
+            </button>
+            <button type="button" class="btn btn-outline-secondary" [disabled]="last || busy" (click)="onMove(item, 1)">
+              <i class="bi bi-arrow-down"></i>
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              title="Open affiliate link"
+              [disabled]="affiliateLinkLoadingId === item.id"
+              (click)="onOpenAffiliateLink(item)"
+            >
+              @if (affiliateLinkLoadingId === item.id) {
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              } @else {
+                <i class="bi bi-link-45deg"></i>
+              }
+            </button>
+            <button type="button" class="btn btn-outline-primary" [disabled]="busy" (click)="onEdit(item)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button type="button" class="btn btn-outline-danger" [disabled]="busy" (click)="onRemove(item)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  } @empty {
+    <div class="list-group-item text-center text-muted py-4">
+      <i class="bi bi-bag fs-3 d-block mb-2"></i>
+      No recommended products yet. Search above to add one.
+    </div>
+  }
+</div>

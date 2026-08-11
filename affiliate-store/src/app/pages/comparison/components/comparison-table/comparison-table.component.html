@@ -1,0 +1,96 @@
+@if (products.length > 0) {
+  <div class="app-comparison-table table-responsive">
+    <table class="table table-bordered align-middle app-comparison-table-el" aria-label="Product comparison table">
+      <caption class="visually-hidden">Side-by-side comparison of {{ products.length }} products</caption>
+      <thead class="table-light">
+        <tr>
+          <th scope="col" class="app-comparison-table-feature-col">Feature</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <th scope="col">
+              <a [routerLink]="['/product', view.product.slug]" class="text-body text-decoration-none">{{ view.product.name }}</a>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Product Image</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>
+              @if (view.product.imageUrl) {
+                <img [src]="view.product.imageUrl" [alt]="view.product.name" loading="lazy" class="app-comparison-table-thumb" />
+              } @else {
+                <span class="text-body-secondary">—</span>
+              }
+            </td>
+          }
+        </tr>
+        <tr>
+          <th scope="row">Product Name</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>{{ view.product.name }}</td>
+          }
+        </tr>
+        <tr>
+          <th scope="row">Price</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>
+              <span class="fw-semibold">{{ (view.product.discountPrice ?? view.product.price) | currency }}</span>
+              @if (hasDiscount(view)) {
+                <span class="text-decoration-line-through text-body-secondary small ms-1">{{ view.product.price | currency }}</span>
+              }
+            </td>
+          }
+        </tr>
+        <tr>
+          <th scope="row">Rating</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>
+              @if (view.product.rating != null) {
+                <i class="bi bi-star-fill text-warning me-1"></i>{{ view.product.rating }}
+                <span class="text-body-secondary small">({{ view.product.reviewCount }})</span>
+              } @else {
+                <span class="text-body-secondary">—</span>
+              }
+            </td>
+          }
+        </tr>
+        @for (attribute of attributes; track trackByAttributeId($index, attribute)) {
+          <tr>
+            <th scope="row">{{ attribute.name }}</th>
+            @for (view of products; track trackByProductId($index, view)) {
+              <td>{{ valueFor(attribute, view) }}</td>
+            }
+          </tr>
+        }
+        <tr>
+          <th scope="row">Overall Score</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>
+              @if (view.overallScore != null) {
+                <span class="fw-semibold">{{ view.overallScore }}/10</span>
+              } @else {
+                <span class="text-body-secondary">—</span>
+              }
+            </td>
+          }
+        </tr>
+        <tr>
+          <th scope="row">Affiliate Link</th>
+          @for (view of products; track trackByProductId($index, view)) {
+            <td>
+              <a
+                [href]="view.product.affiliateUrl"
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn btn-sm btn-primary"
+              >
+                Buy Now
+              </a>
+            </td>
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+}

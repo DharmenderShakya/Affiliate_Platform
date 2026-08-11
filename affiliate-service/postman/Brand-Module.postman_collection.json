@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Affiliate CMS - Brand Module",
+    "description": "Auth (to obtain a JWT) plus full CRUD for the Brand module (Phase 4).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "brandId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"ChangeMe123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": [ "{{baseUrl}}" ], "path": [ "auth", "login" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "auth": {
+        "type": "bearer",
+        "bearer": [ { "key": "token", "value": "{{accessToken}}", "type": "string" } ]
+      },
+      "item": [
+        {
+          "name": "Create Brand",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('brandId', body.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nike\",\n  \"description\": \"Just Do It\",\n  \"logoUrl\": \"https://cdn.example.com/nike/logo.png\",\n  \"bannerUrl\": \"https://cdn.example.com/nike/banner.webp\",\n  \"websiteUrl\": \"https://nike.com\",\n  \"displayOrder\": 1,\n  \"active\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/brands", "host": [ "{{baseUrl}}" ], "path": [ "brands" ] }
+          }
+        },
+        {
+          "name": "Update Brand",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nike Inc.\",\n  \"slug\": \"nike\",\n  \"description\": \"Just Do It - updated\",\n  \"logoUrl\": \"https://cdn.example.com/nike/logo.png\",\n  \"bannerUrl\": \"https://cdn.example.com/nike/banner.webp\",\n  \"websiteUrl\": \"https://nike.com\",\n  \"displayOrder\": 1,\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/brands/{{brandId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "brands", "{{brandId}}" ]
+            }
+          }
+        },
+        {
+          "name": "Get Brand By Id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/brands/{{brandId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "brands", "{{brandId}}" ]
+            }
+          }
+        },
+        {
+          "name": "List Brands",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/brands", "host": [ "{{baseUrl}}" ], "path": [ "brands" ] }
+          }
+        },
+        {
+          "name": "Delete Brand",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/brands/{{brandId}}",
+              "host": [ "{{baseUrl}}" ],
+              "path": [ "brands", "{{brandId}}" ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

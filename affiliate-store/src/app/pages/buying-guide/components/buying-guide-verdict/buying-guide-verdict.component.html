@@ -1,0 +1,54 @@
+@if (review) {
+  <section class="app-buying-guide-verdict" aria-labelledby="expertReviewHeading">
+    <h2 id="expertReviewHeading" class="h4 fw-bold mb-3"><i class="bi bi-person-badge-fill me-2 text-primary"></i>Expert Recommendations</h2>
+
+    <p class="app-buying-guide-verdict-overview">{{ review.overview }}</p>
+
+    <div class="row g-3 my-2">
+      @if (review.performance) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Performance</h3>
+          <p class="small mb-0">{{ review.performance }}</p>
+        </div>
+      }
+      @if (review.comfort) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Comfort</h3>
+          <p class="small mb-0">{{ review.comfort }}</p>
+        </div>
+      }
+      @if (review.durability) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Durability</h3>
+          <p class="small mb-0">{{ review.durability }}</p>
+        </div>
+      }
+      @if (review.value) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Value</h3>
+          <p class="small mb-0">{{ review.value }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="row g-3 my-2">
+      @if (review.whoShouldBuy) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold text-success"><i class="bi bi-check-circle-fill me-1"></i>Who Should Buy</h3>
+          <p class="small mb-0">{{ review.whoShouldBuy }}</p>
+        </div>
+      }
+      @if (review.whoShouldAvoid) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold text-danger"><i class="bi bi-x-circle-fill me-1"></i>Who Should Avoid</h3>
+          <p class="small mb-0">{{ review.whoShouldAvoid }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="app-buying-guide-verdict-final">
+      <h3 class="h5 fw-bold mb-2"><i class="bi bi-flag-fill me-2"></i>Final Verdict</h3>
+      <p class="mb-0">{{ review.finalVerdict }}</p>
+    </div>
+  </section>
+}

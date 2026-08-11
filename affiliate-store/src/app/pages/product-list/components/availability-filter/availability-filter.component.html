@@ -1,0 +1,23 @@
+<div class="app-availability-filter">
+  <h3 class="h6 fw-semibold mb-2">Availability</h3>
+  <div class="form-check">
+    <input
+      type="checkbox"
+      class="form-check-input"
+      id="availabilityInStock"
+      [checked]="selected === 'in_stock'"
+      (change)="select('in_stock')"
+    />
+    <label class="form-check-label small" for="availabilityInStock">In Stock</label>
+  </div>
+  <div class="form-check">
+    <input
+      type="checkbox"
+      class="form-check-input"
+      id="availabilityOutOfStock"
+      [checked]="selected === 'out_of_stock'"
+      (change)="select('out_of_stock')"
+    />
+    <label class="form-check-label small" for="availabilityOutOfStock">Out of Stock</label>
+  </div>
+</div>

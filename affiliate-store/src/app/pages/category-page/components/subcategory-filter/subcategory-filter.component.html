@@ -1,0 +1,15 @@
+@if (subCategories.length > 0) {
+  <div class="app-category-subcategory-filter">
+    <h3 class="h6 fw-semibold mb-2">Sub Category</h3>
+    <ul class="list-unstyled mb-0">
+      @for (category of subCategories; track trackById($index, category)) {
+        <li>
+          <a [routerLink]="['/category', category.slug]" class="app-category-subcategory-filter-item d-flex justify-content-between">
+            <span>{{ category.name }}</span>
+            <span class="small text-body-secondary">({{ category.productCount }})</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+}

@@ -1,0 +1,12 @@
+@if (guides.length > 0) {
+  <section class="app-brand-buying-guides">
+    <h2 class="h5 fw-bold mb-3">Related Buying Guides</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (guide of guides; track guide.id) {
+        <div class="col">
+          <app-content-card [item]="guide" routePrefix="/buying-guide" readLabel="Read Guide"></app-content-card>
+        </div>
+      }
+    </div>
+  </section>
+}

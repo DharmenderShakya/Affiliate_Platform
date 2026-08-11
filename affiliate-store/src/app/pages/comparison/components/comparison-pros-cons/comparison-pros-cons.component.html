@@ -1,0 +1,83 @@
+<article class="app-comparison-pros-cons card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-3">
+        @if (view.product.imageUrl) {
+          <img [src]="view.product.imageUrl" [alt]="view.product.name" loading="lazy" class="app-comparison-pros-cons-image" />
+        } @else {
+          <div class="app-comparison-pros-cons-image app-comparison-pros-cons-image-fallback d-flex align-items-center justify-content-center">
+            <i class="bi bi-box-seam"></i>
+          </div>
+        }
+      </div>
+
+      <div class="col-md-9">
+        <h3 class="h5 fw-bold mb-1">
+          <a [routerLink]="['/product', view.product.slug]" class="text-body text-decoration-none">{{ view.product.name }}</a>
+        </h3>
+
+        @if (view.product.brandName) {
+          <p class="small text-body-secondary mb-2"><i class="bi bi-tag-fill me-1"></i>{{ view.product.brandName }}</p>
+        }
+
+        @if (view.highlightLabel) {
+          <span class="badge text-bg-secondary mb-2">{{ view.highlightLabel }}</span>
+        }
+
+        @if (view.product.rating != null) {
+          <app-rating-card [rating]="view.product.rating" [reviewCount]="view.product.reviewCount"></app-rating-card>
+        }
+
+        <div class="d-flex align-items-baseline flex-wrap gap-2 my-2">
+          <span class="app-comparison-pros-cons-price">{{ (view.product.discountPrice ?? view.product.price) | currency }}</span>
+          @if (hasDiscount) {
+            <span class="text-decoration-line-through text-body-secondary">{{ view.product.price | currency }}</span>
+            <span class="badge text-bg-danger">Save {{ view.product.discountPercent }}%</span>
+          }
+        </div>
+
+        @if (view.note) {
+          <p class="app-comparison-pros-cons-note">{{ view.note }}</p>
+        }
+
+        @if (view.overallScore != null || view.performanceScore != null || view.comfortScore != null || view.durabilityScore != null || view.designScore != null || view.valueScore != null) {
+          <div class="app-comparison-pros-cons-scores row g-3 mb-3">
+            <div class="col-sm-6">
+              <app-comparison-score label="Overall Score" [score]="view.overallScore"></app-comparison-score>
+              <app-comparison-score label="Performance" [score]="view.performanceScore"></app-comparison-score>
+              <app-comparison-score label="Comfort" [score]="view.comfortScore"></app-comparison-score>
+            </div>
+            <div class="col-sm-6">
+              <app-comparison-score label="Durability" [score]="view.durabilityScore"></app-comparison-score>
+              <app-comparison-score label="Design" [score]="view.designScore"></app-comparison-score>
+              <app-comparison-score label="Value" [score]="view.valueScore"></app-comparison-score>
+            </div>
+          </div>
+        }
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <app-pros-list [items]="pros"></app-pros-list>
+          </div>
+          <div class="col-sm-6">
+            <app-cons-list [items]="cons"></app-cons-list>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a
+            [href]="view.product.affiliateUrl"
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="btn btn-primary"
+          >
+            <i class="bi bi-bag-check-fill me-2"></i>{{ buyButtonLabel }}
+          </a>
+          <a [routerLink]="['/product', view.product.slug]" class="btn btn-outline-secondary">
+            View Product <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

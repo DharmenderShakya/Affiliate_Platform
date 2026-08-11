@@ -1,0 +1,51 @@
+<div class="card h-100" [class.border-primary]="provider.defaultProvider">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <div>
+        <div class="fw-semibold">
+          {{ provider.name }}
+          @if (provider.defaultProvider) {
+            <span class="badge text-bg-primary ms-1">Default</span>
+          }
+          @if (!provider.active) {
+            <span class="badge text-bg-secondary ms-1">Inactive</span>
+          }
+        </div>
+        <div class="text-muted small">{{ provider.provider }} · {{ provider.model }}</div>
+      </div>
+      @if (health) {
+        <span class="badge rounded-pill" [class.text-bg-success]="health.healthy" [class.text-bg-danger]="!health.healthy">
+          <i class="bi me-1" [class.bi-heart-pulse-fill]="health.healthy" [class.bi-heart-pulse]="!health.healthy"></i>
+          {{ health.healthy ? 'Healthy' : 'Unhealthy' }}
+        </span>
+      }
+    </div>
+
+    <dl class="row small mb-2">
+      <dt class="col-6">API Key</dt>
+      <dd class="col-6 text-end">{{ provider.maskedApiKey }}</dd>
+      <dt class="col-6">Max Tokens</dt>
+      <dd class="col-6 text-end">{{ provider.maxTokens }}</dd>
+      <dt class="col-6">Temperature</dt>
+      <dd class="col-6 text-end">{{ provider.temperature }}</dd>
+    </dl>
+
+    @if (health) {
+      <div class="small text-muted mb-2">
+        Checked {{ health.checkedAt | date: 'medium' }} · {{ health.responseTimeMs }} ms
+        @if (health.errorMessage) {
+          <div class="text-danger">{{ health.errorMessage }}</div>
+        }
+      </div>
+    }
+
+    <button type="button" class="btn btn-sm btn-outline-secondary w-100" [disabled]="checking" (click)="checkRequested.emit(provider)">
+      @if (checking) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      } @else {
+        <i class="bi bi-heart-pulse me-1"></i>
+      }
+      Check Health
+    </button>
+  </div>
+</div>

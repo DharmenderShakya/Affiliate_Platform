@@ -1,0 +1,73 @@
+<form [formGroup]="form" class="mb-3">
+  <div class="row g-2 align-items-center mb-2">
+    <div class="col-12 col-md-4">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by file name..."
+          formControlName="keyword"
+          aria-label="Search media"
+        />
+      </div>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="moduleType" aria-label="Filter by entity type">
+        <option value="all">All types</option>
+        <option value="PRODUCT">Product</option>
+        <option value="CATEGORY">Category</option>
+        <option value="BRAND">Brand</option>
+        <option value="BLOG_ARTICLE">Blog Article</option>
+        <option value="BUYING_GUIDE">Buying Guide</option>
+        <option value="COMPARISON">Comparison</option>
+        <option value="USER">User</option>
+        <option value="GENERAL">General</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="mediaType" aria-label="Filter by file category">
+        <option value="all">All files</option>
+        <option value="IMAGE">Images</option>
+        <option value="DOCUMENT">Documents</option>
+        <option value="VIDEO">Videos</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="active" aria-label="Filter by active state">
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="deleted" aria-label="Filter by trash state">
+        <option value="not-deleted">Not in trash</option>
+        <option value="trash">Trash</option>
+        <option value="all">All (incl. trash)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-2 align-items-center">
+    <div class="col-12 col-md-4">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Filter by linked entity id (UUID)..."
+        formControlName="referenceId"
+        aria-label="Filter by reference id"
+      />
+    </div>
+
+    <div class="col-6 col-md-2">
+      <button type="button" class="btn btn-outline-secondary w-100" (click)="onClear()" title="Clear filters">
+        <i class="bi bi-x-circle me-1"></i> Clear
+      </button>
+    </div>
+  </div>
+</form>

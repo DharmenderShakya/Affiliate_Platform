@@ -1,0 +1,32 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/ai">AI</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Generate</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/ai">
+      <i class="bi bi-arrow-left"></i> Back to AI
+    </button>
+  </div>
+
+  <h1 class="h4 mb-3">Generate Content</h1>
+
+  <div class="alert alert-light border d-flex align-items-start gap-2 mb-3">
+    <i class="bi bi-info-circle text-primary mt-1"></i>
+    <div class="small">
+      This only produces raw AI content and tracks it as a generation request - it does not create a draft
+      Blog Article, Buying Guide, Comparison, or SEO record. Use each module's own "Generate with AI" action (or
+      its "Create from AI" flow) to turn a completed result into an actual record.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <app-ai-generate-content-form></app-ai-generate-content-form>
+    </div>
+  </div>
+</div>

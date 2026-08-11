@@ -1,0 +1,13 @@
+@import 'variables';
+
+.app-buying-guide-verdict-overview {
+  font-size: 1.05rem;
+}
+
+.app-buying-guide-verdict-final {
+  background-color: rgba($primary, 0.06);
+  border-left: 4px solid $primary;
+  border-radius: $border-radius;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}

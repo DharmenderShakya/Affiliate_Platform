@@ -1,0 +1,254 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-8 mb-3">
+      <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [class.is-invalid]="name.invalid && name.touched"
+      />
+      @if (name.invalid && name.touched) {
+        <div class="invalid-feedback">
+          @if (name.errors?.['required']) {
+            <span>Name is required.</span>
+          }
+          @if (name.errors?.['maxlength']) {
+            <span>Name cannot exceed 200 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="slug" class="form-label">Slug <span class="text-muted">(optional)</span></label>
+      <input
+        id="slug"
+        type="text"
+        class="form-control"
+        placeholder="auto-generated from name"
+        formControlName="slug"
+        [class.is-invalid]="slug.invalid && slug.touched"
+      />
+      @if (slug.invalid && slug.touched) {
+        <div class="invalid-feedback">
+          @if (slug.errors?.['pattern']) {
+            <span>Use lowercase letters, numbers and hyphens only.</span>
+          }
+          @if (slug.errors?.['maxlength']) {
+            <span>Slug cannot exceed 220 characters.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="shortDescription" class="form-label">Short description <span class="text-muted">(optional)</span></label>
+    <input
+      id="shortDescription"
+      type="text"
+      class="form-control"
+      formControlName="shortDescription"
+      [class.is-invalid]="shortDescription.invalid && shortDescription.touched"
+    />
+    @if (shortDescription.invalid && shortDescription.touched) {
+      <div class="invalid-feedback">Short description cannot exceed 500 characters.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description <span class="text-muted">(optional)</span></label>
+    <textarea
+      id="description"
+      class="form-control"
+      rows="4"
+      formControlName="description"
+      [class.is-invalid]="description.invalid && description.touched"
+    ></textarea>
+    @if (description.invalid && description.touched) {
+      <div class="invalid-feedback">Description cannot exceed 2000 characters.</div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label for="sku" class="form-label">SKU <span class="text-muted">(optional)</span></label>
+      <input id="sku" type="text" class="form-control" formControlName="sku" />
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="categoryId" class="form-label">Category</label>
+      <select id="categoryId" class="form-select" formControlName="categoryId" [disabled]="loadingOptions">
+        <option [ngValue]="null">None</option>
+        @for (category of categoryOptions; track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="brandId" class="form-label">Brand</label>
+      <select id="brandId" class="form-select" formControlName="brandId" [disabled]="loadingOptions">
+        <option [ngValue]="null">None</option>
+        @for (brand of brandOptions; track brand.id) {
+          <option [ngValue]="brand.id">{{ brand.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3 mb-3">
+      <label for="price" class="form-label">Price <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input
+          id="price"
+          type="number"
+          min="0"
+          step="0.01"
+          class="form-control"
+          formControlName="price"
+          [class.is-invalid]="price.invalid && price.touched"
+        />
+      </div>
+      @if (price.invalid && price.touched) {
+        <div class="invalid-feedback d-block">
+          @if (price.errors?.['required']) {
+            <span>Price is required.</span>
+          }
+          @if (price.errors?.['min'] || price.errors?.['pattern']) {
+            <span>Enter a valid non-negative price (max 2 decimal places).</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="discountPrice" class="form-label">Discount price <span class="text-muted">(optional)</span></label>
+      <div class="input-group">
+        <span class="input-group-text">$</span>
+        <input
+          id="discountPrice"
+          type="number"
+          min="0"
+          step="0.01"
+          class="form-control"
+          formControlName="discountPrice"
+          [class.is-invalid]="(discountPrice.invalid && discountPrice.touched) || (discountPrice.touched && form.errors?.['discountPriceTooHigh'])"
+        />
+      </div>
+      @if (discountPrice.invalid && discountPrice.touched) {
+        <div class="invalid-feedback d-block">Enter a valid non-negative price (max 2 decimal places).</div>
+      }
+      @if (!discountPrice.invalid && discountPrice.touched && form.errors?.['discountPriceTooHigh']) {
+        <div class="invalid-feedback d-block">Discount price must be less than the regular price.</div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="rating" class="form-label">Rating <span class="text-muted">(0-5, optional)</span></label>
+      <input
+        id="rating"
+        type="number"
+        min="0"
+        max="5"
+        step="0.1"
+        class="form-control"
+        formControlName="rating"
+        [class.is-invalid]="rating.invalid && rating.touched"
+      />
+      @if (rating.invalid && rating.touched) {
+        <div class="invalid-feedback">Rating must be between 0 and 5.</div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="displayOrder" class="form-label">Display order</label>
+      <input
+        id="displayOrder"
+        type="number"
+        min="0"
+        class="form-control"
+        formControlName="displayOrder"
+        [class.is-invalid]="displayOrder.invalid && displayOrder.touched"
+      />
+      @if (displayOrder.invalid && displayOrder.touched) {
+        <div class="invalid-feedback">Display order must be 0 or greater.</div>
+      }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="affiliateUrl" class="form-label">Affiliate URL <span class="text-danger">*</span></label>
+      <input
+        id="affiliateUrl"
+        type="text"
+        class="form-control"
+        placeholder="https://merchant.example.com/product?ref=..."
+        formControlName="affiliateUrl"
+        [class.is-invalid]="affiliateUrl.invalid && affiliateUrl.touched"
+      />
+      @if (affiliateUrl.invalid && affiliateUrl.touched) {
+        <div class="invalid-feedback">
+          @if (affiliateUrl.errors?.['required']) {
+            <span>Affiliate URL is required.</span>
+          }
+          @if (affiliateUrl.errors?.['pattern']) {
+            <span>Enter a valid URL starting with http:// or https://.</span>
+          }
+          @if (affiliateUrl.errors?.['maxlength']) {
+            <span>Affiliate URL cannot exceed 1000 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="imageUrl" class="form-label">Image URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="imageUrl"
+        type="text"
+        class="form-control"
+        formControlName="imageUrl"
+        [class.is-invalid]="imageUrl.invalid && imageUrl.touched"
+      />
+      @if (imageUrl.invalid && imageUrl.touched) {
+        <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+      }
+      @if (imageUrl.value && !imageUrl.invalid) {
+        <img [src]="imageUrl.value" alt="Preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+      }
+    </div>
+  </div>
+
+  <div class="d-flex gap-4 mb-4">
+    <div class="form-check form-switch">
+      <input id="active" type="checkbox" class="form-check-input" formControlName="active" role="switch" />
+      <label for="active" class="form-check-label">Active</label>
+    </div>
+    <div class="form-check form-switch">
+      <input id="featured" type="checkbox" class="form-check-input" formControlName="featured" role="switch" />
+      <label for="featured" class="form-check-label">Featured</label>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      @if (submitting) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save
+    </button>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="submitting" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</form>

@@ -1,0 +1,45 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
+    <h1 class="h3 fw-bold mb-0">All Brands</h1>
+
+    <div class="input-group input-group-sm app-brand-list-search">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input
+        type="search"
+        class="form-control"
+        [(ngModel)]="searchTerm"
+        placeholder="Search brands…"
+        aria-label="Search brands"
+      />
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+      @for (item of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track item) {
+        <div class="col">
+          <div class="skeleton-block app-brand-list-skeleton"></div>
+        </div>
+      }
+    </div>
+  } @else if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load brands. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  } @else if (filteredBrands.length > 0) {
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+      @for (brand of filteredBrands; track brand.id) {
+        <div class="col">
+          <app-brand-card [brand]="brand"></app-brand-card>
+        </div>
+      }
+    </div>
+  } @else if (searchTerm.trim()) {
+    <app-empty-state icon="bi-shop" message="No brands match your search."></app-empty-state>
+  } @else {
+    <app-empty-state icon="bi-shop" message="No brands available yet."></app-empty-state>
+  }
+</div>

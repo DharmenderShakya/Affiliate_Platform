@@ -1,0 +1,58 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/seo">SEO</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ entityTypeLabel }}</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" (click)="onBack()">
+      <i class="bi bi-arrow-left"></i> Back to SEO
+    </button>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h1 class="h5 mb-0">
+        <span class="badge text-bg-light border me-2">{{ entityTypeLabel }}</span>
+        {{ entityOption?.title ?? (mode === 'custom-page' ? 'New Custom Page' : mode === 'record' ? 'SEO Record' : '') }}
+      </h1>
+      @if (entityOption?.subtitle) {
+        <div class="text-muted small">{{ entityOption?.subtitle }}</div>
+      }
+    </div>
+    @if (sourceRoute) {
+      <a [routerLink]="sourceRoute" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-box-arrow-up-right me-1"></i> View source record
+      </a>
+    }
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <app-seo-metadata-form
+            [mode]="mode"
+            [entityType]="entityType"
+            [entityId]="entityId"
+            [metadataId]="metadataId"
+            (loaded)="onFormLoaded($event)"
+            (saved)="onSaved($event)"
+          >
+          </app-seo-metadata-form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <app-seo-score-panel [score]="score" [loading]="scoreLoading"></app-seo-score-panel>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/prompt-templates">Prompt Templates</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ template?.name ?? 'View' }}</li>
+    </ol>
+  </nav>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading prompt template..."></app-loading-spinner>
+  } @else if (!template) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h5 mb-0">
+          {{ template.name }}
+          @if (template.defaultTemplate) {
+            <i class="bi bi-star-fill text-warning ms-1" title="Default template"></i>
+          }
+        </h1>
+        <span class="badge rounded-pill" [class.text-bg-success]="template.active" [class.text-bg-secondary]="!template.active">
+          {{ template.active ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+
+      <div class="card-body pb-0">
+        <dl class="row mb-3">
+          <dt class="col-sm-2">Content Type</dt>
+          <dd class="col-sm-4">{{ template.contentType }}</dd>
+
+          <dt class="col-sm-2">Provider</dt>
+          <dd class="col-sm-4">{{ template.providerType ?? 'Any' }}</dd>
+
+          <dt class="col-sm-2">Current Version</dt>
+          <dd class="col-sm-4">v{{ template.currentVersionNumber }}</dd>
+
+          @if (template.description) {
+            <dt class="col-sm-2">Description</dt>
+            <dd class="col-sm-10">{{ template.description }}</dd>
+          }
+        </dl>
+      </div>
+
+      <div class="card-footer">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm" (click)="onEdit()">
+            <i class="bi bi-pencil me-1"></i> Edit
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-outline-danger]="template.active"
+            [class.btn-outline-success]="!template.active"
+            [disabled]="toggling"
+            (click)="onToggleActive()"
+          >
+            @if (toggling) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            {{ template.active ? 'Deactivate' : 'Activate' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs">
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'overview'" (click)="onSelectTab('overview')">
+              <i class="bi bi-file-text me-1"></i>Overview
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'versions'" (click)="onSelectTab('versions')">
+              <i class="bi bi-clock-history me-1"></i>Versions
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'preview'" (click)="onSelectTab('preview')">
+              <i class="bi bi-eye me-1"></i>Preview
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body">
+        @switch (activeTab) {
+          @case ('overview') {
+            <dl class="row mb-0">
+              <dt class="col-sm-3">Created</dt>
+              <dd class="col-sm-9">{{ template.createdAt | date: 'medium' }}</dd>
+              <dt class="col-sm-3">Last updated</dt>
+              <dd class="col-sm-9">{{ template.updatedAt | date: 'medium' }}</dd>
+            </dl>
+          }
+          @case ('versions') {
+            <app-prompt-template-version-history
+              [templateId]="template.id"
+              [currentVersionNumber]="template.currentVersionNumber"
+              (versionCreated)="onVersionCreated()"
+            >
+            </app-prompt-template-version-history>
+          }
+          @case ('preview') {
+            <app-prompt-preview-panel [templateId]="template.id"></app-prompt-preview-panel>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

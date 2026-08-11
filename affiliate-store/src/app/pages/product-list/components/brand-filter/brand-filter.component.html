@@ -1,0 +1,34 @@
+<div class="app-brand-filter">
+  <h3 class="h6 fw-semibold mb-2">Brand</h3>
+
+  @if (brands.length > 8) {
+    <input
+      type="search"
+      class="form-control form-control-sm mb-2"
+      placeholder="Search brands…"
+      [(ngModel)]="searchTerm"
+      aria-label="Search brands"
+    />
+  }
+
+  <ul class="list-unstyled mb-0 app-brand-filter-list">
+    @for (brand of filteredBrands; track trackBySlug($index, brand)) {
+      <li>
+        <button
+          type="button"
+          class="app-brand-filter-item btn btn-link text-decoration-none px-0 d-flex justify-content-between w-100"
+          [class.active]="selectedSlug === brand.slug"
+          (click)="select(brand.slug)"
+        >
+          <span class="d-flex align-items-center gap-2">
+            <i class="bi" [class.bi-check-square-fill]="selectedSlug === brand.slug" [class.bi-square]="selectedSlug !== brand.slug"></i>
+            {{ brand.name }}
+          </span>
+          <span class="small text-body-secondary">({{ brand.productCount }})</span>
+        </button>
+      </li>
+    } @empty {
+      <li class="small text-body-secondary">No brands match.</li>
+    }
+  </ul>
+</div>

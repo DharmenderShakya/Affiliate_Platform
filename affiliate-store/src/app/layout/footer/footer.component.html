@@ -1,0 +1,62 @@
+<footer class="app-footer bg-dark text-light pt-5 pb-4">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-12 col-lg-4">
+        <h5 class="d-flex align-items-center mb-3">
+          <i class="bi bi-bag-heart-fill text-primary me-2"></i>{{ siteName }}
+        </h5>
+        <p class="text-light-emphasis small mb-0">
+          Honest, hand-picked product recommendations, comparisons and buying guides
+          to help you shop smarter.
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase small fw-bold mb-3">Quick Links</h6>
+        <ul class="list-unstyled app-footer-links">
+          @for (link of quickLinks; track link.path) {
+            <li class="mb-2"><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="text-uppercase small fw-bold mb-3">Resources</h6>
+        <ul class="list-unstyled app-footer-links">
+          @for (link of resourceLinks; track link.path) {
+            <li class="mb-2"><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <h6 class="text-uppercase small fw-bold mb-3">Stay Updated</h6>
+        <p class="text-light-emphasis small">Get the latest deals and buying guides in your inbox.</p>
+        <form class="d-flex gap-2" (submit)="$event.preventDefault()">
+          <input
+            type="email"
+            class="form-control form-control-sm"
+            placeholder="Enter your email"
+            aria-label="Email address for newsletter"
+          />
+          <button class="btn btn-primary btn-sm text-nowrap" type="submit">Subscribe</button>
+        </form>
+        <div class="d-flex gap-3 mt-3 fs-5">
+          <a href="#" class="text-light" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-light" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-secondary my-4" />
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-light-emphasis gap-2">
+      <span>&copy; {{ currentYear }} {{ siteName }}. All rights reserved.</span>
+      <span class="text-light-emphasis">
+        As an affiliate, we may earn a commission from qualifying purchases.
+      </span>
+    </div>
+  </div>
+</footer>

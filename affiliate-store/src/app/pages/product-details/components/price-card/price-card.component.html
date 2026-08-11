@@ -1,0 +1,7 @@
+<div class="app-price-card d-flex align-items-baseline flex-wrap gap-2">
+  <span class="app-price-card-current">{{ (product.discountPrice ?? product.price) | currency }}</span>
+  @if (hasDiscount) {
+    <span class="app-price-card-original text-decoration-line-through text-body-secondary">{{ product.price | currency }}</span>
+    <span class="badge text-bg-danger">-{{ product.discountPercent }}%</span>
+  }
+</div>

@@ -1,0 +1,137 @@
+@if (response.products && response.products.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">Products <span class="text-body-secondary fw-normal">({{ response.products.totalElements }})</span></h2>
+      @if (hasMore(response.products)) {
+        <a [routerLink]="['/search']" [queryParams]="{ q: response.query, type: 'products' }" class="small fw-semibold text-decoration-none">
+          View all products <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <app-product-grid [products]="response.products.items" [brands]="brands" [loading]="false"></app-product-grid>
+  </section>
+}
+
+@if (response.brands && response.brands.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">Brands <span class="text-body-secondary fw-normal">({{ response.brands.totalElements }})</span></h2>
+      @if (hasMore(response.brands)) {
+        <a [routerLink]="['/search']" [queryParams]="{ q: response.query, type: 'brands' }" class="small fw-semibold text-decoration-none">
+          View all brands <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+      @for (brand of response.brands.items; track trackByBrandId($index, brand)) {
+        <div class="col">
+          <app-brand-card [brand]="brand"></app-brand-card>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (response.categories && response.categories.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">
+        Categories <span class="text-body-secondary fw-normal">({{ response.categories.totalElements }})</span>
+      </h2>
+      @if (hasMore(response.categories)) {
+        <a [routerLink]="['/search']" [queryParams]="{ q: response.query, type: 'categories' }" class="small fw-semibold text-decoration-none">
+          View all categories <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      @for (category of response.categories.items; track trackByCategoryId($index, category)) {
+        <div class="col">
+          <a [routerLink]="['/category', category.slug]" class="app-search-category-card card border-0 shadow-sm text-decoration-none h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+              @if (category.imageUrl) {
+                <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" class="app-search-category-image" />
+              } @else {
+                <span class="app-search-category-icon-wrap d-flex align-items-center justify-content-center">
+                  <i class="bi bi-tag"></i>
+                </span>
+              }
+              <span>
+                <span class="d-block fw-semibold text-body">{{ category.name }}</span>
+                <span class="d-block small text-body-secondary">{{ category.productCount }} products</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (response.blogs && response.blogs.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">Blogs <span class="text-body-secondary fw-normal">({{ response.blogs.totalElements }})</span></h2>
+      @if (hasMore(response.blogs)) {
+        <a [routerLink]="['/search']" [queryParams]="{ q: response.query, type: 'blogs' }" class="small fw-semibold text-decoration-none">
+          View all blogs <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (blog of response.blogs.items; track trackByBlogId($index, blog)) {
+        <div class="col">
+          <app-blog-card [blog]="blog"></app-blog-card>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (response.buyingGuides && response.buyingGuides.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">
+        Buying Guides <span class="text-body-secondary fw-normal">({{ response.buyingGuides.totalElements }})</span>
+      </h2>
+      @if (hasMore(response.buyingGuides)) {
+        <a
+          [routerLink]="['/search']"
+          [queryParams]="{ q: response.query, type: 'buying-guides' }"
+          class="small fw-semibold text-decoration-none"
+        >
+          View all buying guides <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (guide of response.buyingGuides.items; track trackByGuideId($index, guide)) {
+        <div class="col">
+          <app-buying-guide-card [guide]="guide"></app-buying-guide-card>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (response.comparisons && response.comparisons.items.length > 0) {
+  <section class="app-search-result-section">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold mb-0">
+        Comparisons <span class="text-body-secondary fw-normal">({{ response.comparisons.totalElements }})</span>
+      </h2>
+      @if (hasMore(response.comparisons)) {
+        <a [routerLink]="['/search']" [queryParams]="{ q: response.query, type: 'comparisons' }" class="small fw-semibold text-decoration-none">
+          View all comparisons <i class="bi bi-arrow-right"></i>
+        </a>
+      }
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (comparison of response.comparisons.items; track trackByComparisonId($index, comparison)) {
+        <div class="col">
+          <app-comparison-card [comparison]="comparison"></app-comparison-card>
+        </div>
+      }
+    </div>
+  </section>
+}

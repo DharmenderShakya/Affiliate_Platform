@@ -1,0 +1,16 @@
+<form class="app-search-bar" role="search" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+  <div class="input-group">
+    <span class="input-group-text bg-white border-end-0" id="search-icon">
+      <i class="bi bi-search"></i>
+    </span>
+    <input
+      type="search"
+      class="form-control border-start-0"
+      formControlName="query"
+      placeholder="Search products, brands, categories…"
+      aria-label="Search"
+      aria-describedby="search-icon"
+    />
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>

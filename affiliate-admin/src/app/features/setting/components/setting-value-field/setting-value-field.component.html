@@ -1,0 +1,33 @@
+@switch (type) {
+  @case ('BOOLEAN') {
+    <div class="form-check form-switch">
+      <input
+        [id]="inputId"
+        type="checkbox"
+        class="form-check-input"
+        role="switch"
+        [checked]="control.value === 'true'"
+        (change)="onBooleanChange($any($event.target).checked)"
+      />
+      <label [for]="inputId" class="form-check-label">{{ control.value === 'true' ? 'On' : 'Off' }}</label>
+    </div>
+  }
+  @case ('JSON') {
+    <textarea [id]="inputId" class="form-control font-monospace" rows="4" [formControl]="control" [placeholder]="placeholder ?? ''"></textarea>
+  }
+  @case ('PASSWORD') {
+    <input [id]="inputId" type="password" class="form-control" [formControl]="control" [placeholder]="placeholder ?? ''" autocomplete="new-password" />
+  }
+  @case ('NUMBER') {
+    <input [id]="inputId" type="number" class="form-control" [formControl]="control" [placeholder]="placeholder ?? ''" />
+  }
+  @case ('URL') {
+    <input [id]="inputId" type="url" class="form-control" [formControl]="control" [placeholder]="placeholder ?? 'https://...'" />
+  }
+  @case ('EMAIL') {
+    <input [id]="inputId" type="email" class="form-control" [formControl]="control" [placeholder]="placeholder ?? ''" />
+  }
+  @default {
+    <input [id]="inputId" type="text" class="form-control" [formControl]="control" [placeholder]="placeholder ?? ''" />
+  }
+}

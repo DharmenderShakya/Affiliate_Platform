@@ -1,0 +1,25 @@
+<article class="app-review-card card border-0 shadow-sm mb-3">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="app-review-card-avatar">{{ initials }}</div>
+      <div class="flex-grow-1">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="fw-semibold">{{ review.reviewerName }}</span>
+          <span class="small text-body-secondary">{{ review.createdAt | date: 'mediumDate' }}</span>
+        </div>
+
+        <div class="app-review-card-stars my-1">
+          @for (i of starIndexes; track i) {
+            <i class="bi" [class.bi-star-fill]="i < review.rating" [class.bi-star]="i >= review.rating"></i>
+          }
+        </div>
+
+        @if (review.title) {
+          <h3 class="h6 fw-bold mb-1">{{ review.title }}</h3>
+        }
+
+        <p class="mb-0 text-body-secondary">{{ review.body }}</p>
+      </div>
+    </div>
+  </div>
+</article>

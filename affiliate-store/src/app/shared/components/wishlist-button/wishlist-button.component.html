@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="app-wishlist-button"
+  [class.app-wishlist-button-labeled]="variant === 'labeled'"
+  [class.active]="inWishlist"
+  (click)="toggle()"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-pressed]="inWishlist"
+>
+  <i class="bi" [class.bi-heart-fill]="inWishlist" [class.bi-heart]="!inWishlist"></i>
+  @if (variant === 'labeled') {
+    <span class="app-wishlist-button-label">{{ inWishlist ? 'Remove from Wishlist' : 'Add to Wishlist' }}</span>
+  }
+</button>

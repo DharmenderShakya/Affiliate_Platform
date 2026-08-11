@@ -1,0 +1,82 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Comparisons</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Product Comparisons</h1>
+    <button type="button" class="btn btn-primary" (click)="onAddNew()">
+      <i class="bi bi-plus-lg me-1"></i> Add Comparison
+    </button>
+  </div>
+
+  <app-comparison-filter [categoryOptions]="categories" [tagOptions]="tags" (filterChange)="onFilterChange($event)">
+  </app-comparison-filter>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <app-comparison-list-table
+        [comparisons]="comparisons"
+        [loading]="loading"
+        [sort]="sort"
+        (sortChange)="onSortChange($event)"
+        (view)="onView($event)"
+        (edit)="onEdit($event)"
+        (deleteRequested)="onDeleteRequest($event)"
+        (featureToggled)="onFeatureToggle($event)"
+      >
+      </app-comparison-list-table>
+
+      <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="text-muted small">Rows per page</span>
+          <select
+            class="form-select form-select-sm w-auto"
+            [ngModel]="pageSize"
+            (ngModelChange)="onPageSizeChange($event)"
+          >
+            @for (size of pageSizeOptions; track size) {
+              <option [ngValue]="size">{{ size }}</option>
+            }
+          </select>
+          <span class="text-muted small">{{ totalElements }} total</span>
+        </div>
+
+        @if (totalPages > 1) {
+          <nav aria-label="Comparison pagination">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item" [class.disabled]="page === 0">
+                <button type="button" class="page-link" (click)="onPageChange(page - 1)">Previous</button>
+              </li>
+              @for (pageNumber of pageNumbers; track pageNumber) {
+                <li class="page-item" [class.active]="pageNumber === page">
+                  <button type="button" class="page-link" (click)="onPageChange(pageNumber)">
+                    {{ pageNumber + 1 }}
+                  </button>
+                </li>
+              }
+              <li class="page-item" [class.disabled]="page === totalPages - 1">
+                <button type="button" class="page-link" (click)="onPageChange(page + 1)">Next</button>
+              </li>
+            </ul>
+          </nav>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<app-delete-confirmation-modal
+  [visible]="!!deleteTarget"
+  title="Delete Comparison"
+  [itemName]="deleteTarget?.title ?? ''"
+  [busy]="deleteBusy"
+  (confirmed)="onDeleteConfirm()"
+  (cancelled)="onDeleteCancel()"
+>
+</app-delete-confirmation-modal>

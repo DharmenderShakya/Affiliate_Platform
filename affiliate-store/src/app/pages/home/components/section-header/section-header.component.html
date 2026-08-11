@@ -1,0 +1,13 @@
+<div class="app-section-header d-flex justify-content-between align-items-end mb-4">
+  <div>
+    <h2 class="fw-bold mb-1">{{ title }}</h2>
+    @if (subtitle) {
+      <p class="text-body-secondary mb-0">{{ subtitle }}</p>
+    }
+  </div>
+  @if (viewAllLink) {
+    <a [routerLink]="viewAllLink" class="link-primary text-decoration-none d-none d-sm-inline-block text-nowrap ms-3">
+      {{ viewAllLabel }} <i class="bi bi-arrow-right"></i>
+    </a>
+  }
+</div>

@@ -1,0 +1,64 @@
+<article class="app-comparison-card card h-100 border-0 shadow-sm">
+  <a [routerLink]="['/comparison', comparison.slug]" class="app-comparison-card-image-link">
+    @if (comparison.featuredImageUrl) {
+      <img [src]="comparison.featuredImageUrl" [alt]="comparison.title" loading="lazy" class="app-comparison-card-image" />
+    } @else if (comparison.products.length > 0) {
+      <div class="app-comparison-card-product-images">
+        @for (product of comparison.products.slice(0, 2); track trackByProductId($index, product)) {
+          <div class="app-comparison-card-product-image-wrap">
+            @if (product.imageUrl) {
+              <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" class="app-comparison-card-product-image" />
+            } @else {
+              <i class="bi bi-box-seam"></i>
+            }
+          </div>
+          @if (!$last) {
+            <span class="app-comparison-card-vs">VS</span>
+          }
+        }
+      </div>
+    } @else {
+      <div class="app-comparison-card-image app-comparison-card-image-fallback d-flex align-items-center justify-content-center">
+        <i class="bi bi-bar-chart-line"></i>
+      </div>
+    }
+    @if (comparison.featured) {
+      <span class="badge text-bg-warning app-comparison-card-featured-badge">
+        <i class="bi bi-star-fill me-1"></i>Featured
+      </span>
+    }
+  </a>
+
+  <div class="card-body d-flex flex-column">
+    @if (comparison.categoryName) {
+      <a [routerLink]="['/category', comparison.categorySlug]" class="app-comparison-card-category small fw-semibold text-uppercase mb-2">
+        {{ comparison.categoryName }}
+      </a>
+    }
+
+    <h3 class="h6 fw-bold mb-2">
+      <a [routerLink]="['/comparison', comparison.slug]" class="text-body text-decoration-none stretched-link">{{ comparison.title }}</a>
+    </h3>
+
+    @if (comparison.excerpt) {
+      <p class="small text-body-secondary app-comparison-card-excerpt">{{ comparison.excerpt }}</p>
+    }
+
+    @if (comparison.products.length > 0) {
+      <p class="small text-body-secondary mb-2">
+        <i class="bi bi-arrow-left-right me-1"></i>
+        {{ comparison.products.length }} products compared: {{ comparedProductNames }}
+      </p>
+    }
+
+    <ul class="list-unstyled small text-body-secondary app-comparison-card-meta mt-auto mb-3">
+      @if (comparison.updatedAt) {
+        <li><i class="bi bi-calendar-check me-1"></i>Updated {{ comparison.updatedAt | date: 'mediumDate' }}</li>
+      }
+    </ul>
+
+    <a [routerLink]="['/comparison', comparison.slug]" class="btn btn-outline-primary btn-sm mt-auto">
+      Read Comparison <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</article>

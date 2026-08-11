@@ -1,0 +1,84 @@
+<div class="row">
+  <div class="col-md-7">
+    <h2 class="h6 mb-3">Status</h2>
+
+    <dl class="row mb-4">
+      <dt class="col-sm-4">Current status</dt>
+      <dd class="col-sm-8"><app-comparison-status-badge [status]="comparison.status"></app-comparison-status-badge></dd>
+
+      <dt class="col-sm-4">Published date</dt>
+      <dd class="col-sm-8">{{ comparison.publishedAt ? (comparison.publishedAt | date: 'medium') : '—' }}</dd>
+
+      <dt class="col-sm-4">Scheduled date</dt>
+      <dd class="col-sm-8">{{ comparison.scheduledPublishAt ? (comparison.scheduledPublishAt | date: 'medium') : '—' }}</dd>
+    </dl>
+
+    @if (isInReview) {
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <button type="button" class="btn btn-success btn-sm" [disabled]="busy" (click)="onApprove()">
+          <i class="bi bi-check-lg me-1"></i> Approve &amp; Publish
+        </button>
+        <button type="button" class="btn btn-outline-danger btn-sm" [disabled]="busy" (click)="onReject()">
+          <i class="bi bi-x-lg me-1"></i> Reject to Draft
+        </button>
+      </div>
+    }
+
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      @if (canSubmitForReview) {
+        <button type="button" class="btn btn-outline-warning btn-sm" [disabled]="busy" (click)="onSubmitForReview()">
+          <i class="bi bi-send me-1"></i> Submit for Review
+        </button>
+      }
+
+      @if (canPublish) {
+        <button type="button" class="btn btn-outline-success btn-sm" [disabled]="busy" (click)="onPublish()">
+          <i class="bi bi-cloud-upload me-1"></i> Publish now
+        </button>
+      }
+
+      @if (canSchedule) {
+        <button type="button" class="btn btn-outline-info btn-sm" [disabled]="busy" (click)="onToggleScheduleForm()">
+          <i class="bi bi-calendar-event me-1"></i> Schedule
+        </button>
+      }
+
+      @if (canRevertToDraft) {
+        <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="busy" (click)="onRevertToDraft()">
+          <i class="bi bi-arrow-counterclockwise me-1"></i> Unpublish / Revert to Draft
+        </button>
+      }
+    </div>
+
+    @if (showScheduleForm) {
+      <div class="d-flex align-items-center gap-2 mt-2">
+        <input type="datetime-local" class="form-control form-control-sm w-auto" [(ngModel)]="scheduleDate" />
+        <button type="button" class="btn btn-info btn-sm" [disabled]="!scheduleDate || busy" (click)="onConfirmSchedule()">
+          @if (busy) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          }
+          Confirm
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="col-md-5">
+    <h2 class="h6 mb-3">Featured</h2>
+    <div class="form-check form-switch">
+      <input
+        id="featuredToggle"
+        type="checkbox"
+        class="form-check-input"
+        role="switch"
+        [checked]="comparison.featured"
+        [disabled]="busy"
+        (change)="onToggleFeatured()"
+      />
+      <label for="featuredToggle" class="form-check-label">
+        {{ comparison.featured ? 'Featured on the comparison index' : 'Not featured' }}
+      </label>
+    </div>
+    <div class="form-text">Featured comparisons are surfaced first on the public comparison listing.</div>
+  </div>
+</div>

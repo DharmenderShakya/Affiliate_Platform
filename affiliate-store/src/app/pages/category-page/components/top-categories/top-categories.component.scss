@@ -1,0 +1,31 @@
+@import 'variables';
+
+.app-category-top-categories-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50rem;
+  background-color: #f1f3f5;
+  color: $body-color;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: $primary;
+    color: #fff;
+
+    .app-category-top-categories-count {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+  }
+}
+
+.app-category-top-categories-count {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 50rem;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.75rem;
+}

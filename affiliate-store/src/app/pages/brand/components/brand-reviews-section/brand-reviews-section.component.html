@@ -1,0 +1,26 @@
+<section class="app-brand-reviews-section">
+  <h2 class="h4 fw-bold mb-3">Brand Reviews</h2>
+
+  <div class="mb-4">
+    <app-rating-card [rating]="brand.rating" [reviewCount]="brand.reviewCount"></app-rating-card>
+  </div>
+
+  @if (expertReview) {
+    <div class="mb-4">
+      <app-brand-expert-verdict [review]="expertReview"></app-brand-expert-verdict>
+    </div>
+  }
+
+  @if (pros.length > 0 || cons.length > 0) {
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <app-pros-list [items]="pros"></app-pros-list>
+      </div>
+      <div class="col-md-6">
+        <app-cons-list [items]="cons"></app-cons-list>
+      </div>
+    </div>
+  }
+
+  <app-brand-customer-reviews [slug]="slug"></app-brand-customer-reviews>
+</section>

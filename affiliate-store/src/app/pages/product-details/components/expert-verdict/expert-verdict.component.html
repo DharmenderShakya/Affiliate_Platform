@@ -1,0 +1,58 @@
+@if (review) {
+  <section class="app-expert-verdict">
+    <h2 class="h4 fw-bold mb-3"><i class="bi bi-patch-check-fill text-primary me-2"></i>Expert Review</h2>
+
+    <p class="app-expert-verdict-overview">{{ review.overview }}</p>
+
+    <div class="row g-4 my-2">
+      @if (review.performance) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Performance</h3>
+          <p class="text-body-secondary mb-0">{{ review.performance }}</p>
+        </div>
+      }
+      @if (review.comfort) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Comfort</h3>
+          <p class="text-body-secondary mb-0">{{ review.comfort }}</p>
+        </div>
+      }
+      @if (review.design) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Design</h3>
+          <p class="text-body-secondary mb-0">{{ review.design }}</p>
+        </div>
+      }
+      @if (review.buildQuality) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Build Quality</h3>
+          <p class="text-body-secondary mb-0">{{ review.buildQuality }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="row g-4 my-2">
+      @if (review.whoShouldBuy) {
+        <div class="col-md-6">
+          <div class="app-expert-verdict-callout app-expert-verdict-callout-positive">
+            <h3 class="h6 fw-semibold"><i class="bi bi-person-check-fill me-1"></i>Who Should Buy</h3>
+            <p class="mb-0">{{ review.whoShouldBuy }}</p>
+          </div>
+        </div>
+      }
+      @if (review.whoShouldAvoid) {
+        <div class="col-md-6">
+          <div class="app-expert-verdict-callout app-expert-verdict-callout-negative">
+            <h3 class="h6 fw-semibold"><i class="bi bi-person-dash-fill me-1"></i>Who Should Avoid</h3>
+            <p class="mb-0">{{ review.whoShouldAvoid }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="app-expert-verdict-final mt-3">
+      <h3 class="h6 fw-bold"><i class="bi bi-trophy-fill text-warning me-1"></i>Final Verdict</h3>
+      <p class="mb-0 fw-medium">{{ review.finalVerdict }}</p>
+    </div>
+  </section>
+}

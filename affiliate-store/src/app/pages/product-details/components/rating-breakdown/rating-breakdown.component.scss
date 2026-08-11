@@ -1,0 +1,19 @@
+.app-rating-breakdown {
+  &-label {
+    width: 140px;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: #495057;
+  }
+
+  &-score {
+    width: 2rem;
+    flex-shrink: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .progress {
+    height: 0.6rem;
+  }
+}

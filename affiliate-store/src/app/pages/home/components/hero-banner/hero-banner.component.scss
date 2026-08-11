@@ -1,0 +1,43 @@
+@import 'variables';
+
+.app-hero-skeleton {
+  height: 420px;
+  width: 100%;
+}
+
+.app-hero-fallback {
+  min-height: 420px;
+  background: linear-gradient(180deg, rgba($primary, 0.08) 0%, rgba($primary, 0) 100%);
+}
+
+.app-hero-carousel {
+  .app-hero-slide {
+    position: relative;
+    height: 420px;
+  }
+
+  .app-hero-slide-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .app-hero-slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 70%);
+  }
+
+  .app-hero-slide-content {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .app-hero-slide-text {
+    max-width: 640px;
+    text-align: left;
+  }
+}

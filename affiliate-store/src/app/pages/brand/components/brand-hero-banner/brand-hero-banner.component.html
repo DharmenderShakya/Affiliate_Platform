@@ -1,0 +1,29 @@
+<div class="app-brand-hero">
+  @if (brand.bannerUrl) {
+    <div class="app-brand-hero-banner" [style.background-image]="'url(' + brand.bannerUrl + ')'"></div>
+  } @else {
+    <div class="app-brand-hero-banner app-brand-hero-banner-fallback"></div>
+  }
+
+  <div class="app-brand-hero-overlay"></div>
+
+  <div class="container app-brand-hero-content">
+    <div class="d-flex align-items-center gap-3">
+      @if (brand.logoUrl) {
+        <img [src]="brand.logoUrl" [alt]="brand.name" class="app-brand-hero-logo" />
+      } @else {
+        <div class="app-brand-hero-logo app-brand-hero-logo-fallback d-flex align-items-center justify-content-center">
+          <i class="bi bi-shop"></i>
+        </div>
+      }
+      <div>
+        <h1 class="app-brand-hero-title text-white mb-0">{{ brand.name }}</h1>
+        @if (brand.country || brand.headquarters) {
+          <p class="text-white-50 mb-0 small">
+            <i class="bi bi-geo-alt-fill me-1"></i>{{ brand.headquarters || brand.country }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

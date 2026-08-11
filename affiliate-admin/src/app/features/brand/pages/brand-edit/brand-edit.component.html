@@ -1,0 +1,29 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/brands">
+      <i class="bi bi-arrow-left"></i> Back to Brands
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading brand..."></app-loading-spinner>
+  } @else if (!brand) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <div class="card-header">
+        <h1 class="h5 mb-0">Edit Brand</h1>
+      </div>
+      <div class="card-body">
+        <app-brand-form
+          [brand]="brand"
+          [submitting]="submitting"
+          [serverError]="errorMessage"
+          (formSubmit)="onSubmit($event)"
+          (cancelled)="onCancel()"
+        >
+        </app-brand-form>
+      </div>
+    </div>
+  }
+</div>

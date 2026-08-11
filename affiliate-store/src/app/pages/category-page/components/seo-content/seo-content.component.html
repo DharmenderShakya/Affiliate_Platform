@@ -1,0 +1,8 @@
+@if (section.content) {
+  <section class="app-category-seo-content">
+    @if (section.title) {
+      <h2 class="h5 fw-bold mb-3">{{ section.title }}</h2>
+    }
+    <div class="app-category-seo-content-body" [innerHTML]="section.content"></div>
+  </section>
+}

@@ -1,0 +1,34 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Compare Products</h1>
+      <p class="text-body-secondary mb-0">{{ itemCount }} of {{ maxCompare }} products</p>
+    </div>
+
+    @if (itemCount > 0) {
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="clearAll()">
+        <i class="bi bi-trash me-1"></i>Clear Compare List
+      </button>
+    }
+  </div>
+
+  @if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load these products. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  } @else if (loading) {
+    <div class="skeleton-block app-compare-page-skeleton"></div>
+  } @else if (itemCount === 0) {
+    <div class="app-compare-empty text-center py-5">
+      <i class="bi bi-arrow-left-right app-compare-empty-icon d-block mb-3 text-body-secondary"></i>
+      <h2 class="h5 fw-bold mb-2">No Products to Compare</h2>
+      <p class="text-body-secondary mb-4">Add products to compare their features, specifications, price and performance.</p>
+      <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  } @else {
+    <app-compare-table [products]="details" (removed)="remove($event)"></app-compare-table>
+  }
+</div>

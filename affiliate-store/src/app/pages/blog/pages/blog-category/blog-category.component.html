@@ -1,0 +1,69 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-blog-category-skeleton-header mb-4"></div>
+    <div class="row row-cols-1 row-cols-sm-2 g-4">
+      @for (item of [1, 2, 3, 4]; track item) {
+        <div class="col">
+          <div class="skeleton-block app-blog-category-skeleton-card"></div>
+        </div>
+      }
+    </div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this category. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (category) {
+  <div class="container py-4">
+    <app-breadcrumb [items]="breadcrumbItems" class="d-block mb-4"></app-breadcrumb>
+
+    <div class="app-blog-category-header d-flex flex-wrap align-items-center gap-4 mb-4">
+      @if (category.imageUrl) {
+        <img [src]="category.imageUrl" [alt]="category.name" class="app-blog-category-image" />
+      }
+      <div>
+        <h1 class="h3 fw-bold mb-1">{{ category.name }}</h1>
+        @if (category.description) {
+          <p class="text-body-secondary mb-1">{{ category.description }}</p>
+        }
+        <span class="small text-body-secondary"><i class="bi bi-journal-text me-1"></i>{{ category.blogCount }} articles</span>
+      </div>
+    </div>
+
+    @if (category.blogs.content.length > 0) {
+      <div class="row row-cols-1 row-cols-sm-2 g-4">
+        @for (blog of category.blogs.content; track blog.id) {
+          <div class="col">
+            <app-blog-card [blog]="blog"></app-blog-card>
+          </div>
+        }
+      </div>
+
+      <app-pagination
+        [page]="page"
+        [size]="category.blogs.size"
+        [totalPages]="category.blogs.totalPages"
+        [totalElements]="category.blogs.totalElements"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    } @else {
+      <app-empty-state icon="bi-journal-x" message="No blog articles in this category yet."></app-empty-state>
+    }
+
+    @if (category.relatedCategories.length > 0) {
+      <section class="app-blog-category-related mt-5">
+        <h2 class="h5 fw-bold mb-3">Related Categories</h2>
+        <div class="d-flex flex-wrap gap-2">
+          @for (related of category.relatedCategories; track related.id) {
+            <a [routerLink]="['/blog/category', related.slug]" class="app-blog-category-chip">{{ related.name }}</a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <app-newsletter></app-newsletter>
+}

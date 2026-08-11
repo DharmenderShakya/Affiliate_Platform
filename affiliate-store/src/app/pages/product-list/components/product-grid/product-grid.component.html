@@ -1,0 +1,22 @@
+@if (loading) {
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+    @for (item of skeletonItems; track $index) {
+      <div class="col">
+        <div class="skeleton-block app-product-grid-skeleton"></div>
+      </div>
+    }
+  </div>
+} @else if (products.length > 0) {
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+    @for (product of products; track trackByProductId($index, product)) {
+      <div class="col">
+        <app-product-card [product]="product" [brandLogoUrl]="brandLogoUrl(product)"></app-product-card>
+      </div>
+    }
+  </div>
+} @else {
+  <app-empty-state
+    icon="bi-search"
+    message="No products found. Try adjusting your filters or search terms."
+  ></app-empty-state>
+}

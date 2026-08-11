@@ -1,0 +1,60 @@
+@if (visible && request) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="bi bi-robot me-2"></i>{{ contentTypeLabels[request.contentType] }} Generation
+          </h5>
+          <button type="button" class="btn-close" (click)="onClose()" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="row mb-3">
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9"><app-ai-status-badge [status]="request.status"></app-ai-status-badge></dd>
+
+            <dt class="col-sm-3">Provider</dt>
+            <dd class="col-sm-9">{{ request.aiProviderName ?? '—' }}</dd>
+
+            <dt class="col-sm-3">Reference ID</dt>
+            <dd class="col-sm-9">{{ request.referenceId ?? '—' }}</dd>
+
+            <dt class="col-sm-3">Tokens Used</dt>
+            <dd class="col-sm-9">{{ request.tokensUsed ?? '—' }}</dd>
+
+            <dt class="col-sm-3">Retry Count</dt>
+            <dd class="col-sm-9">{{ request.retryCount }}</dd>
+
+            <dt class="col-sm-3">Requested By</dt>
+            <dd class="col-sm-9">{{ request.requestedByName ?? '—' }}</dd>
+
+            <dt class="col-sm-3">Created</dt>
+            <dd class="col-sm-9">{{ request.createdAt | date: 'medium' }}</dd>
+
+            <dt class="col-sm-3">Updated</dt>
+            <dd class="col-sm-9">{{ request.updatedAt | date: 'medium' }}</dd>
+          </dl>
+
+          <h2 class="h6">Prompt</h2>
+          <pre class="border rounded p-3 bg-body-tertiary small" style="white-space: pre-wrap;">{{ request.prompt }}</pre>
+
+          @if (request.errorMessage) {
+            <h2 class="h6">Error</h2>
+            <div class="alert alert-danger small">{{ request.errorMessage }}</div>
+          }
+
+          @if (request.generatedContent) {
+            <h2 class="h6">Generated Content</h2>
+            <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap;">{{ request.generatedContent }}</pre>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="onClose()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}

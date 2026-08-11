@@ -1,0 +1,17 @@
+@if (specifications.length > 0) {
+  <section class="app-specifications-table">
+    <h2 class="h4 fw-bold mb-3">Specifications</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <tbody>
+          @for (spec of specifications; track trackById($index, spec)) {
+            <tr>
+              <th scope="row" class="app-specifications-table-label">{{ spec.name }}</th>
+              <td>{{ spec.value }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

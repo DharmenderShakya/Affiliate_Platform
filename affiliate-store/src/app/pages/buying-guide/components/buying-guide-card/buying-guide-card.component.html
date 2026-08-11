@@ -1,0 +1,56 @@
+<article class="app-buying-guide-card card h-100 border-0 shadow-sm">
+  <a [routerLink]="['/buying-guide', guide.slug]" class="app-buying-guide-card-image-link">
+    @if (guide.featuredImageUrl) {
+      <img [src]="guide.featuredImageUrl" [alt]="guide.title" loading="lazy" class="app-buying-guide-card-image" />
+    } @else {
+      <div class="app-buying-guide-card-image app-buying-guide-card-image-fallback d-flex align-items-center justify-content-center">
+        <i class="bi bi-journal-richtext"></i>
+      </div>
+    }
+    @if (guide.featured) {
+      <span class="badge text-bg-warning app-buying-guide-card-featured-badge">
+        <i class="bi bi-star-fill me-1"></i>Featured
+      </span>
+    }
+  </a>
+
+  <div class="card-body d-flex flex-column">
+    @if (guide.categoryName) {
+      <a [routerLink]="['/category', guide.categorySlug]" class="app-buying-guide-card-category small fw-semibold text-uppercase mb-2">
+        {{ guide.categoryName }}
+      </a>
+    }
+
+    <h3 class="h6 fw-bold mb-2">
+      <a [routerLink]="['/buying-guide', guide.slug]" class="text-body text-decoration-none stretched-link">{{ guide.title }}</a>
+    </h3>
+
+    @if (guide.excerpt) {
+      <p class="small text-body-secondary app-buying-guide-card-excerpt">{{ guide.excerpt }}</p>
+    }
+
+    @if (guide.rating) {
+      <div class="d-flex align-items-center gap-1 mb-2" aria-label="Guide rating">
+        @for (i of starIndexes; track i) {
+          <i class="bi" [class.bi-star-fill]="i < filledStars" [class.bi-star]="i >= filledStars"></i>
+        }
+        <span class="small text-body-secondary ms-1">{{ guide.rating }}</span>
+      </div>
+    }
+
+    <ul class="list-unstyled small text-body-secondary app-buying-guide-card-meta mt-auto mb-3">
+      <li><i class="bi bi-box-seam me-1"></i>{{ guide.productCount }} recommended products</li>
+      @if (guide.authorName) {
+        <li><i class="bi bi-person-fill me-1"></i>{{ guide.authorName }}</li>
+      }
+      <li><i class="bi bi-clock-history me-1"></i>{{ guide.readingTimeMinutes }} min read</li>
+      @if (guide.updatedAt) {
+        <li><i class="bi bi-calendar-check me-1"></i>Updated {{ guide.updatedAt | date: 'mediumDate' }}</li>
+      }
+    </ul>
+
+    <a [routerLink]="['/buying-guide', guide.slug]" class="btn btn-outline-primary btn-sm mt-auto">
+      Read Guide <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</article>

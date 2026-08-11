@@ -1,0 +1,116 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="[{ label: 'Buying Guides' }]"></app-breadcrumb>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-3">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Buying Guides</h1>
+      <p class="text-body-secondary mb-0">Expert, hands-on recommendations to help you buy with confidence.</p>
+    </div>
+  </div>
+
+  @if (featuredGuides.length > 0) {
+    <section class="app-buying-guide-list-featured mb-5">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-star-fill text-warning me-2"></i>Featured Guides</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @for (guide of featuredGuides; track guide.id) {
+          <div class="col">
+            <app-buying-guide-card [guide]="guide"></app-buying-guide-card>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="app-buying-guide-list-toolbar d-flex flex-wrap align-items-end gap-3 mb-4">
+    <form class="app-buying-guide-list-search flex-grow-1" (ngSubmit)="onSearchSubmit()" role="search">
+      <label for="buyingGuideSearch" class="form-label small fw-semibold">Search</label>
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          id="buyingGuideSearch"
+          type="search"
+          class="form-control"
+          [(ngModel)]="searchTerm"
+          name="search"
+          placeholder="Search by title, category or keyword…"
+          aria-label="Search buying guides"
+        />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </div>
+    </form>
+
+    <div>
+      <label for="buyingGuideCategory" class="form-label small fw-semibold">Category</label>
+      <select
+        id="buyingGuideCategory"
+        class="form-select"
+        [ngModel]="filter.category ?? ''"
+        (ngModelChange)="onCategoryChange($event)"
+        aria-label="Filter by category"
+      >
+        <option value="">All Categories</option>
+        @for (category of categories; track category.id) {
+          <option [value]="category.slug">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label for="buyingGuideSort" class="form-label small fw-semibold">Sort By</label>
+      <select
+        id="buyingGuideSort"
+        class="form-select"
+        [ngModel]="filter.sort ?? 'newest'"
+        (ngModelChange)="onSortChange($event)"
+        aria-label="Sort buying guides"
+      >
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    @if (hasActiveFilters) {
+      <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">
+        <i class="bi bi-x-lg me-1"></i>Clear Filters
+      </button>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+        <div class="col">
+          <div class="skeleton-block app-buying-guide-list-skeleton"></div>
+        </div>
+      }
+    </div>
+  } @else if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load buying guides. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  } @else if (guides.length > 0) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (guide of guides; track guide.id) {
+        <div class="col">
+          <app-buying-guide-card [guide]="guide"></app-buying-guide-card>
+        </div>
+      }
+    </div>
+
+    <app-pagination
+      [page]="filter.page"
+      [size]="filter.size"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  } @else if (hasActiveFilters) {
+    <app-empty-state icon="bi-journal-x" message="No buying guides match these filters."></app-empty-state>
+  } @else {
+    <app-empty-state icon="bi-journal-richtext" message="No buying guides available yet."></app-empty-state>
+  }
+</div>
+
+<app-newsletter></app-newsletter>

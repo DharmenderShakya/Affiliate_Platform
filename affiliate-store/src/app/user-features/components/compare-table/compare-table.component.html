@@ -1,0 +1,144 @@
+<div class="table-responsive app-compare-table-wrap">
+  <table class="table app-compare-table align-middle">
+    <thead>
+      <tr>
+        <th scope="col" class="app-compare-table-label-col"></th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <th scope="col" class="app-compare-table-product-col">
+            <button
+              type="button"
+              class="btn-close app-compare-table-remove"
+              (click)="removed.emit(detail.product.id)"
+              [attr.aria-label]="'Remove ' + detail.product.name + ' from compare'"
+            ></button>
+
+            <a [routerLink]="['/product', detail.product.slug]" class="d-block text-center mb-2">
+              @if (detail.product.imageUrl) {
+                <img [src]="detail.product.imageUrl" [alt]="detail.product.name" loading="lazy" class="app-compare-table-image" />
+              } @else {
+                <div class="app-compare-table-image app-compare-table-image-fallback d-flex align-items-center justify-content-center mx-auto">
+                  <i class="bi bi-image text-body-secondary fs-2"></i>
+                </div>
+              }
+            </a>
+
+            <h3 class="h6 fw-bold text-center mb-2">
+              <a [routerLink]="['/product', detail.product.slug]" class="text-body text-decoration-none">{{ detail.product.name }}</a>
+            </h3>
+
+            <a [routerLink]="['/product', detail.product.slug]" class="btn btn-outline-secondary btn-sm w-100">View Product</a>
+          </th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Brand</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>{{ detail.product.brandName ?? '—' }}</td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Price</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>
+            <span class="fw-bold">{{ (detail.product.discountPrice ?? detail.product.price) | currency }}</span>
+            @if (detail.product.discountPercent > 0) {
+              <span class="text-body-secondary text-decoration-line-through small ms-1">{{ detail.product.price | currency }}</span>
+            }
+          </td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Overall Rating</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td><app-rating-card [rating]="detail.product.rating" [reviewCount]="detail.product.reviewCount"></app-rating-card></td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Review Count</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>{{ detail.product.reviewCount }}</td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Key Features</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>
+            @if (detail.features.length > 0) {
+              <ul class="app-compare-table-list mb-0">
+                @for (feature of detail.features; track feature.id) {
+                  <li>{{ feature.name }}@if (feature.value) { : {{ feature.value }} }</li>
+                }
+              </ul>
+            } @else {
+              <span class="text-body-secondary">—</span>
+            }
+          </td>
+        }
+      </tr>
+
+      @for (name of specNames; track trackByName($index, name)) {
+        <tr>
+          <th scope="row">{{ name }}</th>
+          @for (detail of products; track trackByProductId($index, detail)) {
+            <td>{{ specValue(detail, name) ?? '—' }}</td>
+          }
+        </tr>
+      }
+
+      <tr>
+        <th scope="row">Pros</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td><app-pros-list [items]="pros(detail)"></app-pros-list></td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Cons</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td><app-cons-list [items]="cons(detail)"></app-cons-list></td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Affiliate Store</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>{{ detail.product.affiliateStoreName ?? '—' }}</td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Buy Now</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>
+            <a [href]="detail.product.affiliateUrl" target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">
+              <i class="bi bi-bag-check-fill me-1"></i>Buy Now
+            </a>
+          </td>
+        }
+      </tr>
+
+      <tr>
+        <th scope="row">Remove</th>
+        @for (detail of products; track trackByProductId($index, detail)) {
+          <td>
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              (click)="removed.emit(detail.product.id)"
+              [attr.aria-label]="'Remove ' + detail.product.name + ' from compare'"
+            >
+              <i class="bi bi-trash me-1"></i>Remove
+            </button>
+          </td>
+        }
+      </tr>
+    </tbody>
+  </table>
+</div>

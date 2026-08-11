@@ -1,0 +1,27 @@
+@import 'variables';
+
+.app-category-filter-item {
+  color: $body-color;
+  font-size: 0.9rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+
+  &:hover {
+    color: $primary;
+  }
+
+  &.active {
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.app-category-filter-subcategories {
+  padding-left: 1rem;
+  border-left: 2px solid rgba($primary, 0.15);
+  margin-bottom: 0.25rem;
+
+  .app-category-filter-item {
+    font-size: 0.85rem;
+  }
+}

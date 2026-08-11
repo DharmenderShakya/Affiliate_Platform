@@ -1,0 +1,14 @@
+@if (breakdown.length > 0) {
+  <section class="app-rating-breakdown">
+    <h2 class="h4 fw-bold mb-3">Rating Breakdown</h2>
+    @for (item of breakdown; track trackById($index, item)) {
+      <div class="app-rating-breakdown-row d-flex align-items-center gap-3 mb-2">
+        <span class="app-rating-breakdown-label">{{ item.category }}</span>
+        <div class="progress flex-grow-1" role="progressbar" [attr.aria-valuenow]="item.score" aria-valuemin="0" aria-valuemax="5">
+          <div class="progress-bar bg-warning" [style.width.%]="percent(item.score)"></div>
+        </div>
+        <span class="app-rating-breakdown-score">{{ item.score.toFixed(1) }}</span>
+      </div>
+    }
+  </section>
+}

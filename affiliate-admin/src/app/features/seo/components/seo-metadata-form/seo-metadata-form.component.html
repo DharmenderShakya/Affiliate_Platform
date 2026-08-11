@@ -1,0 +1,323 @@
+@if (loading) {
+  <app-loading-spinner message="Loading SEO metadata..."></app-loading-spinner>
+} @else {
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  @if (!existing) {
+    <div class="alert alert-light border d-flex align-items-center gap-2 mb-3">
+      <i class="bi bi-info-circle text-primary"></i>
+      <span>
+        No SEO metadata exists for this {{ isCustomPage ? 'page' : 'record' }} yet. Blank fields are fine - the
+        backend fills in a urlPath/canonical URL automatically on save if you don't provide one.
+      </span>
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSave()" novalidate>
+    @if (isCustomPage) {
+      <div class="mb-3">
+        <label for="pageTitle" class="form-label">Page Title <span class="text-danger">*</span></label>
+        <input
+          id="pageTitle"
+          type="text"
+          class="form-control"
+          placeholder="e.g. About Us"
+          formControlName="pageTitle"
+          [class.is-invalid]="pageTitle.invalid && pageTitle.touched"
+        />
+        @if (pageTitle.invalid && pageTitle.touched) {
+          <div class="invalid-feedback">
+            @if (pageTitle.errors?.['required']) {
+              <span>Page title is required to generate a URL path for a custom page.</span>
+            }
+            @if (pageTitle.errors?.['maxlength']) {
+              <span>Page title cannot exceed 250 characters.</span>
+            }
+          </div>
+        }
+        <div class="form-text">Used only to slugify the URL path below - not saved as part of the SEO record.</div>
+      </div>
+    }
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-end">
+        <label for="urlPath" class="form-label mb-0">URL Path</label>
+        <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="generatingSlug" (click)="onGenerateSlug()">
+          @if (generatingSlug) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          } @else {
+            <i class="bi bi-magic me-1"></i>
+          }
+          Generate
+        </button>
+      </div>
+      <input id="urlPath" type="text" class="form-control mt-1" placeholder="/products/example-product" formControlName="urlPath" />
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <label for="metaTitle" class="form-label">Meta Title</label>
+        <span class="small text-muted" [class.text-danger]="metaTitle.value.length > 70">{{ metaTitle.value.length }}/70</span>
+      </div>
+      <input
+        id="metaTitle"
+        type="text"
+        class="form-control"
+        formControlName="metaTitle"
+        [class.is-invalid]="metaTitle.invalid && metaTitle.touched"
+      />
+      @if (metaTitle.invalid && metaTitle.touched) {
+        <div class="invalid-feedback">Meta title cannot exceed 70 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <label for="metaDescription" class="form-label">Meta Description</label>
+        <span class="small text-muted" [class.text-danger]="metaDescription.value.length > 160">
+          {{ metaDescription.value.length }}/160
+        </span>
+      </div>
+      <textarea
+        id="metaDescription"
+        class="form-control"
+        rows="3"
+        formControlName="metaDescription"
+        [class.is-invalid]="metaDescription.invalid && metaDescription.touched"
+      ></textarea>
+      @if (metaDescription.invalid && metaDescription.touched) {
+        <div class="invalid-feedback">Meta description cannot exceed 160 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="metaKeywords" class="form-label">Keywords <span class="text-muted">(comma-separated)</span></label>
+      <input id="metaKeywords" type="text" class="form-control" formControlName="metaKeywords" />
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-end">
+        <label for="canonicalUrl" class="form-label mb-0">Canonical URL</label>
+        <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="generatingCanonical" (click)="onGenerateCanonical()">
+          @if (generatingCanonical) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          } @else {
+            <i class="bi bi-magic me-1"></i>
+          }
+          Generate
+        </button>
+      </div>
+      <input
+        id="canonicalUrl"
+        type="text"
+        class="form-control mt-1"
+        placeholder="https://example.com/..."
+        formControlName="canonicalUrl"
+        [class.is-invalid]="canonicalUrl.invalid && canonicalUrl.touched"
+      />
+      @if (canonicalUrl.invalid && canonicalUrl.touched) {
+        <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+      }
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-sm-6">
+        <div class="form-check form-switch">
+          <input id="robotsIndex" type="checkbox" class="form-check-input" formControlName="robotsIndex" role="switch" />
+          <label for="robotsIndex" class="form-check-label">Allow search engines to index</label>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <div class="form-check form-switch">
+          <input id="robotsFollow" type="checkbox" class="form-check-input" formControlName="robotsFollow" role="switch" />
+          <label for="robotsFollow" class="form-check-label">Allow search engines to follow links</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button type="button" class="btn btn-sm btn-outline-secondary" [disabled]="checkingDuplicate" (click)="onCheckDuplicate()">
+        @if (checkingDuplicate) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="bi bi-search me-1"></i>
+        }
+        Check Duplicate
+      </button>
+      @if (canUseAi) {
+        <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="aiGenerating" (click)="onAiGenerate()">
+          @if (aiGenerating) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          } @else {
+            <i class="bi bi-stars me-1"></i>
+          }
+          AI Suggest Title &amp; Description
+        </button>
+      }
+    </div>
+
+    @if (duplicateResult !== null) {
+      @if (duplicateResult) {
+        <div class="alert alert-warning py-2">
+          <i class="bi bi-exclamation-triangle me-1"></i>Another SEO metadata record already exists for this entity/URL path.
+        </div>
+      } @else {
+        <div class="alert alert-success py-2">
+          <i class="bi bi-check-circle me-1"></i>No duplicate found.
+        </div>
+      }
+    }
+
+    @if (aiSuggestion) {
+      <div class="card card-body mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <h3 class="h6 mb-2"><i class="bi bi-stars me-1"></i>AI Suggestion</h3>
+          @if (aiSuggestion.title || aiSuggestion.description) {
+            <button type="button" class="btn btn-sm btn-primary" (click)="onApplyAiSuggestion()">Apply</button>
+          }
+        </div>
+        @if (aiSuggestion.error) {
+          <div class="text-danger small">{{ aiSuggestion.error }}</div>
+        } @else {
+          @if (aiSuggestion.title) {
+            <div class="small"><strong>Title:</strong> {{ aiSuggestion.title }}</div>
+          }
+          @if (aiSuggestion.description) {
+            <div class="small"><strong>Description:</strong> {{ aiSuggestion.description }}</div>
+          }
+          @if (!aiSuggestion.title && !aiSuggestion.description && aiSuggestion.raw) {
+            <pre class="small mb-0" style="white-space: pre-wrap;">{{ aiSuggestion.raw }}</pre>
+          }
+        }
+      </div>
+    }
+
+    <hr class="my-4" />
+    <h2 class="h6 mb-3">Open Graph</h2>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="ogTitle" class="form-label">OG Title</label>
+        <input id="ogTitle" type="text" class="form-control" formControlName="ogTitle" [class.is-invalid]="ogTitle.invalid && ogTitle.touched" />
+        @if (ogTitle.invalid && ogTitle.touched) {
+          <div class="invalid-feedback">OG title cannot exceed 70 characters.</div>
+        }
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="ogImageUrl" class="form-label">OG Image URL</label>
+        <input
+          id="ogImageUrl"
+          type="text"
+          class="form-control"
+          formControlName="ogImageUrl"
+          [class.is-invalid]="ogImageUrl.invalid && ogImageUrl.touched"
+        />
+        @if (ogImageUrl.invalid && ogImageUrl.touched) {
+          <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+        }
+        @if (ogImageUrl.value && !ogImageUrl.invalid) {
+          <img [src]="ogImageUrl.value" alt="OG preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+        }
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label for="ogDescription" class="form-label">OG Description</label>
+      <textarea
+        id="ogDescription"
+        class="form-control"
+        rows="2"
+        formControlName="ogDescription"
+        [class.is-invalid]="ogDescription.invalid && ogDescription.touched"
+      ></textarea>
+      @if (ogDescription.invalid && ogDescription.touched) {
+        <div class="invalid-feedback">OG description cannot exceed 160 characters.</div>
+      }
+    </div>
+
+    <h2 class="h6 mb-3">Twitter Card</h2>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="twitterTitle" class="form-label">Twitter Title</label>
+        <input
+          id="twitterTitle"
+          type="text"
+          class="form-control"
+          formControlName="twitterTitle"
+          [class.is-invalid]="twitterTitle.invalid && twitterTitle.touched"
+        />
+        @if (twitterTitle.invalid && twitterTitle.touched) {
+          <div class="invalid-feedback">Twitter title cannot exceed 70 characters.</div>
+        }
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="twitterImageUrl" class="form-label">Twitter Image URL</label>
+        <input
+          id="twitterImageUrl"
+          type="text"
+          class="form-control"
+          formControlName="twitterImageUrl"
+          [class.is-invalid]="twitterImageUrl.invalid && twitterImageUrl.touched"
+        />
+        @if (twitterImageUrl.invalid && twitterImageUrl.touched) {
+          <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+        }
+        @if (twitterImageUrl.value && !twitterImageUrl.invalid) {
+          <img [src]="twitterImageUrl.value" alt="Twitter preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+        }
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label for="twitterDescription" class="form-label">Twitter Description</label>
+      <textarea
+        id="twitterDescription"
+        class="form-control"
+        rows="2"
+        formControlName="twitterDescription"
+        [class.is-invalid]="twitterDescription.invalid && twitterDescription.touched"
+      ></textarea>
+      @if (twitterDescription.invalid && twitterDescription.touched) {
+        <div class="invalid-feedback">Twitter description cannot exceed 160 characters.</div>
+      }
+    </div>
+
+    <div class="mb-4 p-3 border rounded bg-body-tertiary">
+      <div class="text-muted small mb-1">Search engine preview</div>
+      <div class="text-truncate" style="color: #1a0dab; font-size: 1.1rem;">{{ serpTitle }}</div>
+      <div class="small" style="color: #006621;">{{ serpUrl }}</div>
+      <div class="small text-muted">{{ metaDescription.value || 'No meta description provided.' }}</div>
+    </div>
+
+    @if (validation && !validation.valid) {
+      <div class="alert alert-danger">
+        <div class="fw-semibold mb-1"><i class="bi bi-x-circle me-1"></i>Fix these before saving:</div>
+        <ul class="mb-0 small">
+          @for (error of validation.errors; track error) {
+            <li>{{ error }}</li>
+          }
+        </ul>
+      </div>
+    }
+    @if (validation && validation.warnings.length > 0) {
+      <div class="alert alert-warning">
+        <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle me-1"></i>Advisory warnings:</div>
+        <ul class="mb-0 small">
+          @for (warning of validation.warnings; track warning) {
+            <li>{{ warning }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      @if (saving) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      {{ existing ? 'Save Changes' : 'Create SEO Metadata' }}
+    </button>
+  </form>
+}

@@ -1,0 +1,28 @@
+<form [formGroup]="form" class="row g-2 align-items-center mb-3">
+  <div class="col-12 col-md-7">
+    <div class="input-group">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by name or slug..."
+        formControlName="search"
+        aria-label="Search brands"
+      />
+    </div>
+  </div>
+
+  <div class="col-8 col-md-3">
+    <select class="form-select" formControlName="status" aria-label="Filter by status">
+      <option value="all">All statuses</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div class="col-4 col-md-2 d-grid">
+    <button type="button" class="btn btn-outline-secondary" (click)="onClear()" title="Clear filters">
+      <i class="bi bi-x-circle"></i>
+    </button>
+  </div>
+</form>

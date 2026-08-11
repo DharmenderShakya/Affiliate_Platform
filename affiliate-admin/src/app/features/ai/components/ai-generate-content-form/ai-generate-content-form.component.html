@@ -1,0 +1,81 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="contentType" class="form-label">Content Type</label>
+      <select id="contentType" class="form-select" formControlName="contentType">
+        @for (option of contentTypeOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="aiProviderId" class="form-label">AI Provider <span class="text-muted">(optional - uses the default provider if left blank)</span></label>
+      <select id="aiProviderId" class="form-select" formControlName="aiProviderId" [disabled]="loadingProviders">
+        <option value="">Default provider</option>
+        @for (provider of providerOptions; track provider.id) {
+          <option [value]="provider.id">{{ provider.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="referenceId" class="form-label">Reference ID <span class="text-muted">(optional)</span></label>
+    <input id="referenceId" type="text" class="form-control" placeholder="Related entity id, if any" formControlName="referenceId" />
+  </div>
+
+  <div class="mb-3">
+    <div class="d-flex justify-content-between">
+      <label for="prompt" class="form-label">Prompt <span class="text-danger">*</span></label>
+      <span class="small text-muted" [class.text-danger]="prompt.value.length > 4000">{{ prompt.value.length }}/4000</span>
+    </div>
+    <textarea
+      id="prompt"
+      class="form-control"
+      rows="6"
+      formControlName="prompt"
+      [class.is-invalid]="prompt.invalid && prompt.touched"
+    ></textarea>
+    @if (prompt.invalid && prompt.touched) {
+      <div class="invalid-feedback">
+        @if (prompt.errors?.['required']) {
+          <span>Prompt is required.</span>
+        }
+        @if (prompt.errors?.['maxlength']) {
+          <span>Prompt cannot exceed 4000 characters.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="generating">
+    @if (generating) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    } @else {
+      <i class="bi bi-stars me-2"></i>
+    }
+    Generate
+  </button>
+</form>
+
+@if (result) {
+  <hr class="my-4" />
+  <h2 class="h6 mb-2">Result</h2>
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <app-ai-status-badge [status]="result.status"></app-ai-status-badge>
+    @if (result.tokensUsed != null) {
+      <span class="text-muted small">{{ result.tokensUsed }} tokens</span>
+    }
+  </div>
+
+  @if (result.status === 'FAILED') {
+    <div class="alert alert-danger small mb-0">{{ result.errorMessage }}</div>
+  } @else if (result.generatedContent) {
+    <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap;">{{ result.generatedContent }}</pre>
+  }
+}

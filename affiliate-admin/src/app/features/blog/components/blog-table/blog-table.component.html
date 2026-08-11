@@ -1,0 +1,80 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th role="button" (click)="onSortBy('title')">
+          Title <i class="bi" [ngClass]="sortIcon('title')"></i>
+        </th>
+        <th>Category</th>
+        <th>Author</th>
+        <th>Tags</th>
+        <th class="text-center">Status</th>
+        <th role="button" (click)="onSortBy('viewCount')" class="text-center">
+          Views <i class="bi" [ngClass]="sortIcon('viewCount')"></i>
+        </th>
+        <th role="button" (click)="onSortBy('createdAt')">
+          Created <i class="bi" [ngClass]="sortIcon('createdAt')"></i>
+        </th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (article of articles; track article.id) {
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              @if (article.featuredImageUrl) {
+                <img [src]="article.featuredImageUrl" [alt]="article.title" class="rounded" width="36" height="36" style="object-fit: cover;" />
+              }
+              <div>
+                <div class="fw-semibold">
+                  {{ article.title }}
+                  @if (article.featured) {
+                    <i class="bi bi-star-fill text-warning ms-1" title="Featured"></i>
+                  }
+                  @if (article.aiGenerated) {
+                    <span class="badge text-bg-light border ms-1">AI</span>
+                  }
+                </div>
+                <div class="text-muted small">{{ article.readingTimeMinutes }} min read</div>
+              </div>
+            </div>
+          </td>
+          <td>{{ article.categoryName ?? '—' }}</td>
+          <td>{{ article.authorName ?? '—' }}</td>
+          <td>
+            @for (tag of article.tags; track tag.id) {
+              <span class="badge text-bg-light border me-1">{{ tag.name }}</span>
+            } @empty {
+              <span class="text-muted">—</span>
+            }
+          </td>
+          <td class="text-center">
+            <span class="badge rounded-pill" [ngClass]="statusBadgeClass(article.status)">
+              {{ statusLabel(article.status) }}
+            </span>
+          </td>
+          <td class="text-center">{{ article.viewCount }}</td>
+          <td>{{ article.createdAt | date: 'mediumDate' }}</td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary" title="View" (click)="view.emit(article)">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button type="button" class="btn btn-outline-primary" title="Edit" (click)="edit.emit(article)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button type="button" class="btn btn-outline-danger" title="Delete" (click)="deleteRequested.emit(article)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="text-center text-muted py-4">No articles found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

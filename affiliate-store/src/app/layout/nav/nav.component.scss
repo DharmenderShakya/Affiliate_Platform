@@ -1,0 +1,16 @@
+@import 'variables';
+
+.app-nav {
+  .nav-link {
+    font-weight: 500;
+    color: $body-color;
+
+    &.active {
+      color: $primary;
+    }
+
+    &:hover {
+      color: $primary;
+    }
+  }
+}

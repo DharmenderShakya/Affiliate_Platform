@@ -1,0 +1,14 @@
+@if (tags.length > 0) {
+  <div class="app-blog-tags">
+    @if (title) {
+      <h2 class="h6 fw-bold mb-2">{{ title }}</h2>
+    }
+    <div class="d-flex flex-wrap gap-2">
+      @for (tag of tags; track trackById($index, tag)) {
+        <a [routerLink]="['/blog/tag', tag.slug]" class="app-blog-tags-chip" [attr.title]="tag.description || tag.name">
+          #{{ tag.name }}
+        </a>
+      }
+    </div>
+  </div>
+}

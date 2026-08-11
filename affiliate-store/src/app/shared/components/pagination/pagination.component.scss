@@ -1,0 +1,10 @@
+@import 'variables';
+
+.page-link {
+  color: $body-color;
+}
+
+.page-item.active .page-link {
+  background-color: $primary;
+  border-color: $primary;
+}

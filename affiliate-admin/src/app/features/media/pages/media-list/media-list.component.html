@@ -1,0 +1,84 @@
+<div class="container-fluid p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Media Library</h1>
+    <button type="button" class="btn btn-primary" (click)="onUploadNew()">
+      <i class="bi bi-cloud-upload me-1"></i> Upload
+    </button>
+  </div>
+
+  <app-media-filter (filterChange)="onFilterChange($event)"></app-media-filter>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading media..."></app-loading-spinner>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <app-media-grid
+      [items]="items"
+      [sort]="sort"
+      [busyId]="restoreBusyId"
+      (sortChange)="onSortChange($event)"
+      (view)="onView($event)"
+      (download)="onDownload($event)"
+      (rename)="onRenameRequest($event)"
+      (deleteRequested)="onDeleteRequest($event)"
+      (restoreRequested)="onRestore($event)"
+    >
+    </app-media-grid>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-muted small">Items per page</span>
+        <select
+          class="form-select form-select-sm w-auto"
+          [ngModel]="pageSize"
+          (ngModelChange)="onPageSizeChange($event)"
+        >
+          @for (size of pageSizeOptions; track size) {
+            <option [ngValue]="size">{{ size }}</option>
+          }
+        </select>
+        <span class="text-muted small">{{ totalElements }} total</span>
+      </div>
+
+      @if (totalPages > 1) {
+        <nav aria-label="Media pagination">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" [class.disabled]="page === 0">
+              <button type="button" class="page-link" (click)="onPageChange(page - 1)">Previous</button>
+            </li>
+            @for (pageNumber of pageNumbers; track pageNumber) {
+              <li class="page-item" [class.active]="pageNumber === page">
+                <button type="button" class="page-link" (click)="onPageChange(pageNumber)">
+                  {{ pageNumber + 1 }}
+                </button>
+              </li>
+            }
+            <li class="page-item" [class.disabled]="page === totalPages - 1">
+              <button type="button" class="page-link" (click)="onPageChange(page + 1)">Next</button>
+            </li>
+          </ul>
+        </nav>
+      }
+    </div>
+  }
+</div>
+
+<app-delete-confirmation-modal
+  [visible]="!!deleteTarget"
+  title="Move to Trash"
+  [itemName]="deleteTarget?.originalFileName ?? ''"
+  [busy]="deleteBusy"
+  (confirmed)="onDeleteConfirm()"
+  (cancelled)="onDeleteCancel()"
+>
+</app-delete-confirmation-modal>
+
+<app-media-rename-modal
+  [visible]="!!renameTarget"
+  [currentName]="renameTarget?.originalFileName ?? ''"
+  [busy]="renameBusy"
+  (confirmed)="onRenameConfirm($event)"
+  (cancelled)="onRenameCancel()"
+>
+</app-media-rename-modal>

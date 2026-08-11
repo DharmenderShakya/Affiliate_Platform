@@ -1,0 +1,125 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">AI</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h4 mb-0">AI Content Generation</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a routerLink="/ai/generate" class="btn btn-primary"><i class="bi bi-stars me-1"></i> Generate Content</a>
+      <a routerLink="/ai/history" class="btn btn-outline-secondary"><i class="bi bi-clock-history me-1"></i> History</a>
+      <a routerLink="/ai/providers" class="btn btn-outline-secondary"><i class="bi bi-hdd-network me-1"></i> Providers</a>
+      <a routerLink="/ai/reports" class="btn btn-outline-secondary"><i class="bi bi-graph-up me-1"></i> Reports</a>
+    </div>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading usage statistics..."></app-loading-spinner>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else if (statistics) {
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Total Requests</div>
+            <div class="fs-3 fw-bold">{{ statistics.totalRequests }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Success Rate</div>
+            <div class="fs-3 fw-bold">{{ statistics.successRatePercent | number: '1.0-1' }}%</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Failed</div>
+            <div class="fs-3 fw-bold text-danger">{{ statistics.failedRequests }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Total Tokens Used</div>
+            <div class="fs-3 fw-bold">{{ statistics.totalTokensUsed }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small mb-2">By Status</div>
+            <div class="d-flex justify-content-between small mb-1"><span>Completed</span><span>{{ statistics.completedRequests }}</span></div>
+            <div class="progress mb-2" style="height: 6px;"><div class="progress-bar bg-success" [style.width.%]="statistics.totalRequests ? (statistics.completedRequests / statistics.totalRequests) * 100 : 0"></div></div>
+            <div class="d-flex justify-content-between small mb-1"><span>Failed</span><span>{{ statistics.failedRequests }}</span></div>
+            <div class="progress mb-2" style="height: 6px;"><div class="progress-bar bg-danger" [style.width.%]="statistics.totalRequests ? (statistics.failedRequests / statistics.totalRequests) * 100 : 0"></div></div>
+            <div class="d-flex justify-content-between small mb-1"><span>Processing</span><span>{{ statistics.processingRequests }}</span></div>
+            <div class="progress mb-2" style="height: 6px;"><div class="progress-bar bg-info" [style.width.%]="statistics.totalRequests ? (statistics.processingRequests / statistics.totalRequests) * 100 : 0"></div></div>
+            <div class="d-flex justify-content-between small mb-1"><span>Pending</span><span>{{ statistics.pendingRequests }}</span></div>
+            <div class="progress" style="height: 6px;"><div class="progress-bar bg-secondary" [style.width.%]="statistics.totalRequests ? (statistics.pendingRequests / statistics.totalRequests) * 100 : 0"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small mb-2">By Content Type</div>
+            <ul class="list-group list-group-flush">
+              @for (item of statistics.requestsByContentType; track item.contentType) {
+                <li class="list-group-item d-flex justify-content-between px-0 py-1">
+                  <span>{{ contentTypeLabels[item.contentType] }}</span>
+                  <span class="text-muted">{{ item.requestCount }}</span>
+                </li>
+              } @empty {
+                <li class="list-group-item px-0 py-1 text-muted small">No requests yet.</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="text-muted small mb-2">By Provider</div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th class="text-end">Requests</th>
+                <th class="text-end">Tokens Used</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of statistics.requestsByProvider; track item.providerId) {
+                <tr>
+                  <td>{{ item.providerName }}</td>
+                  <td class="text-end">{{ item.requestCount }}</td>
+                  <td class="text-end">{{ item.tokensUsed }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="3" class="text-muted small">No requests yet.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

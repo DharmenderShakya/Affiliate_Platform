@@ -1,0 +1,28 @@
+@import 'variables';
+
+.app-blog-toc {
+  border-radius: $border-radius-lg;
+}
+
+.app-blog-toc-link {
+  display: block;
+  padding: 0.3rem 0;
+  color: $body-color;
+  text-decoration: none;
+  font-size: 0.9rem;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.app-blog-toc-sub {
+  padding-left: 1rem;
+}
+
+@media (min-width: 992px) {
+  .app-blog-toc {
+    position: sticky;
+    top: 88px;
+  }
+}

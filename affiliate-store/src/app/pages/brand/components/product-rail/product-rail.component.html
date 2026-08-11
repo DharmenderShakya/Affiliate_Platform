@@ -1,0 +1,12 @@
+@if (products.length > 0) {
+  <section class="app-product-rail">
+    <h2 class="h5 fw-bold mb-3"><i class="bi" [class]="icon + ' me-2 text-primary'"></i>{{ title }}</h2>
+    <div class="d-flex gap-3 overflow-auto app-product-rail-track">
+      @for (product of products; track trackById($index, product)) {
+        <div class="app-product-rail-item">
+          <app-product-card-compact [product]="product"></app-product-card-compact>
+        </div>
+      }
+    </div>
+  </section>
+}

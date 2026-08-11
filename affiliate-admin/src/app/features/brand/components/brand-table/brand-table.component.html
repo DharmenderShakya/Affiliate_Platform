@@ -1,0 +1,97 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th role="button" (click)="onSortBy('name')">
+          Name <i class="bi" [ngClass]="sortIcon('name')"></i>
+        </th>
+        <th role="button" (click)="onSortBy('slug')">
+          Slug <i class="bi" [ngClass]="sortIcon('slug')"></i>
+        </th>
+        <th>Website</th>
+        <th role="button" (click)="onSortBy('displayOrder')" class="text-center">
+          Order <i class="bi" [ngClass]="sortIcon('displayOrder')"></i>
+        </th>
+        <th class="text-center">Status</th>
+        <th role="button" (click)="onSortBy('createdAt')">
+          Created <i class="bi" [ngClass]="sortIcon('createdAt')"></i>
+        </th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (brand of brands; track brand.id) {
+        <tr>
+          <td class="fw-semibold">
+            <div class="d-flex align-items-center gap-2">
+              @if (brand.logoUrl) {
+                <img [src]="brand.logoUrl" [alt]="brand.name" class="rounded" width="28" height="28" style="object-fit: contain;" />
+              }
+              {{ brand.name }}
+            </div>
+          </td>
+          <td class="text-muted">{{ brand.slug }}</td>
+          <td>
+            @if (brand.websiteUrl) {
+              <a [href]="brand.websiteUrl" target="_blank" rel="noopener noreferrer">
+                Visit <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            } @else {
+              —
+            }
+          </td>
+          <td class="text-center">{{ brand.displayOrder }}</td>
+          <td class="text-center">
+            <!-- <app-status-badge [active]="brand.active"></app-status-badge> -->
+          </td>
+          <td>{{ brand.createdAt | date: 'mediumDate' }}</td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                title="View"
+                (click)="view.emit(brand)"
+              >
+                <i class="bi bi-eye"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                title="Edit"
+                (click)="edit.emit(brand)"
+              >
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-warning"
+                title="Toggle status"
+                [disabled]="busyId === brand.id"
+                (click)="toggleStatus.emit(brand)"
+              >
+                @if (busyId === brand.id) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                } @else {
+                  <i class="bi" [class.bi-toggle-on]="brand.active" [class.bi-toggle-off]="!brand.active"></i>
+                }
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-danger"
+                title="Delete"
+                (click)="deleteRequested.emit(brand)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center text-muted py-4">No brands found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

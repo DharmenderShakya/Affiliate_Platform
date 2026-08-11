@@ -1,0 +1,22 @@
+<div class="app-blog-author d-flex align-items-center flex-wrap gap-3">
+  @if (authorName) {
+    <div class="d-flex align-items-center gap-2">
+      <span class="app-blog-author-avatar d-flex align-items-center justify-content-center">
+        <i class="bi bi-person-fill"></i>
+      </span>
+      <span class="fw-semibold">{{ authorName }}</span>
+    </div>
+  }
+
+  <ul class="list-unstyled d-flex flex-wrap gap-3 small text-body-secondary mb-0">
+    @if (publishedAt) {
+      <li><i class="bi bi-calendar-event me-1"></i>Published {{ publishedAt | date: 'mediumDate' }}</li>
+    }
+    @if (updatedAt && updatedAt !== publishedAt) {
+      <li><i class="bi bi-calendar-check me-1"></i>Updated {{ updatedAt | date: 'mediumDate' }}</li>
+    }
+    @if (readingTimeMinutes) {
+      <li><i class="bi bi-clock-history me-1"></i>{{ readingTimeMinutes }} min read</li>
+    }
+  </ul>
+</div>

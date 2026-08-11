@@ -1,0 +1,45 @@
+<section class="py-5">
+  <div class="container">
+    <app-section-header title="Trending Products" subtitle="What shoppers are loving right now."></app-section-header>
+
+    @if (loading) {
+      <div class="d-flex gap-4 overflow-hidden">
+        @for (item of skeletonItems; track $index) {
+          <div class="app-trending-item">
+            <div class="skeleton-block app-trending-skeleton"></div>
+          </div>
+        }
+      </div>
+    } @else if (products.length > 0) {
+      <div class="app-trending-carousel position-relative">
+        <button
+          type="button"
+          class="btn btn-light app-trending-nav app-trending-nav-prev shadow-sm d-none d-md-flex"
+          (click)="scroll('prev')"
+          aria-label="Scroll left"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="app-trending-track d-flex gap-4 overflow-auto" #scrollTrack>
+          @for (product of products; track product.id) {
+            <div class="app-trending-item">
+              <app-product-card [product]="product"></app-product-card>
+            </div>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-light app-trending-nav app-trending-nav-next shadow-sm d-none d-md-flex"
+          (click)="scroll('next')"
+          aria-label="Scroll right"
+        >
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    } @else {
+      <app-empty-state icon="bi-graph-up-arrow" message="No trending products right now — check back soon."></app-empty-state>
+    }
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<div class="app-compare-button-wrap position-relative d-inline-block">
+  <button
+    type="button"
+    class="app-compare-button"
+    [class.app-compare-button-labeled]="variant === 'labeled'"
+    [class.active]="inCompare"
+    (click)="toggle()"
+    [attr.aria-label]="ariaLabel"
+    [attr.aria-pressed]="inCompare"
+  >
+    <i class="bi bi-arrow-left-right"></i>
+    @if (variant === 'labeled') {
+      <span class="app-compare-button-label">{{ inCompare ? 'Remove from Compare' : 'Compare' }}</span>
+    }
+  </button>
+
+  @if (limitMessageVisible) {
+    <div class="app-compare-button-limit-message" role="alert">You can compare up to {{ maxCompare }} products.</div>
+  }
+</div>

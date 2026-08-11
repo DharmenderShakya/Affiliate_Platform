@@ -1,0 +1,141 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/buying-guides">Buying Guides</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ guide?.title ?? 'View' }}</li>
+    </ol>
+  </nav>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading buying guide..."></app-loading-spinner>
+  } @else if (!guide) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h5 mb-0">{{ guide.title }}</h1>
+        <div class="d-flex align-items-center gap-2">
+          @if (guide.featured) {
+            <span class="badge rounded-pill text-bg-warning"><i class="bi bi-star-fill me-1"></i>Featured</span>
+          }
+          @if (guide.aiGenerated) {
+            <span class="badge rounded-pill text-bg-light border">AI-generated</span>
+          }
+          <app-buying-guide-status-badge [status]="guide.status"></app-buying-guide-status-badge>
+        </div>
+      </div>
+
+      @if (guide.featuredImageUrl) {
+        <img [src]="guide.featuredImageUrl" [alt]="guide.title" class="w-100" style="max-height: 220px; object-fit: cover;" />
+      }
+
+      <div class="card-body pb-0">
+        <dl class="row mb-3">
+          <dt class="col-sm-2">Slug</dt>
+          <dd class="col-sm-10">{{ guide.slug }}</dd>
+
+          <dt class="col-sm-2">Category</dt>
+          <dd class="col-sm-4">{{ guide.categoryName ?? '—' }}</dd>
+
+          <dt class="col-sm-2">Author</dt>
+          <dd class="col-sm-4">{{ guide.authorName ?? '—' }}</dd>
+
+          <dt class="col-sm-2">Views</dt>
+          <dd class="col-sm-4">{{ guide.viewCount }} · {{ guide.readingTimeMinutes }} min read</dd>
+
+          <dt class="col-sm-2">Tags</dt>
+          <dd class="col-sm-10">
+            @for (tag of guide.tags; track tag.id) {
+              <span class="badge text-bg-light border me-1">{{ tag.name }}</span>
+            } @empty {
+              —
+            }
+          </dd>
+        </dl>
+      </div>
+
+      <div class="card-footer">
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-primary btn-sm" (click)="onEdit()">
+            <i class="bi bi-pencil me-1"></i> Edit
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="onOpenPreview()">
+            <i class="bi bi-eye me-1"></i> Preview
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs">
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'overview'" (click)="onSelectTab('overview')">
+              <i class="bi bi-file-text me-1"></i>Overview
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'sections'" (click)="onSelectTab('sections')">
+              <i class="bi bi-layout-text-window-reverse me-1"></i>Sections
+              <span class="badge text-bg-light border ms-1">{{ guide.sections.length }}</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'products'" (click)="onSelectTab('products')">
+              <i class="bi bi-bag me-1"></i>Recommended Products
+              <span class="badge text-bg-light border ms-1">{{ guide.products.length }}</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'seo'" (click)="onSelectTab('seo')">
+              <i class="bi bi-search me-1"></i>SEO
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link" [class.active]="activeTab === 'publishing'" (click)="onSelectTab('publishing')">
+              <i class="bi bi-send me-1"></i>Publishing
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card-body">
+        @switch (activeTab) {
+          @case ('overview') {
+            @if (guide.excerpt) {
+              <h2 class="h6">Excerpt</h2>
+              <p class="text-muted">{{ guide.excerpt }}</p>
+            }
+            <h2 class="h6">Introduction</h2>
+            <div class="border rounded p-3 bg-body-tertiary" style="white-space: pre-wrap;">{{ guide.content }}</div>
+
+            <dl class="row mt-3 mb-0">
+              <dt class="col-sm-3">Created</dt>
+              <dd class="col-sm-9">{{ guide.createdAt | date: 'medium' }}</dd>
+              <dt class="col-sm-3">Last updated</dt>
+              <dd class="col-sm-9">{{ guide.updatedAt | date: 'medium' }}</dd>
+            </dl>
+          }
+          @case ('sections') {
+            <app-buying-guide-sections [guideId]="guide.id" [sections]="guide.sections" (updated)="onGuideUpdated($event)">
+            </app-buying-guide-sections>
+          }
+          @case ('products') {
+            <app-buying-guide-products [guideId]="guide.id" [products]="guide.products" (updated)="onGuideUpdated($event)">
+            </app-buying-guide-products>
+          }
+          @case ('seo') {
+            <app-buying-guide-seo-tab [guide]="guide"></app-buying-guide-seo-tab>
+          }
+          @case ('publishing') {
+            <app-buying-guide-publishing-tab [guide]="guide" (updated)="onGuideUpdated($event)"> </app-buying-guide-publishing-tab>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<app-buying-guide-preview-dialog [visible]="previewVisible" [guide]="guide" (closed)="onClosePreview()">
+</app-buying-guide-preview-dialog>

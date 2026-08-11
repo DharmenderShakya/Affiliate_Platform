@@ -1,0 +1,163 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-buying-guide-detail-skeleton-hero mb-4"></div>
+    <div class="skeleton-block app-buying-guide-detail-skeleton-line mb-2"></div>
+    <div class="skeleton-block app-buying-guide-detail-skeleton-line mb-4" style="width: 60%"></div>
+    <div class="skeleton-block app-buying-guide-detail-skeleton-block"></div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this buying guide. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (guide) {
+  <app-buying-guide-hero [guide]="guide" [rating]="averageRating"></app-buying-guide-hero>
+
+  <div class="container py-4">
+    <app-breadcrumb [items]="breadcrumbItems" class="d-block mb-4"></app-breadcrumb>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        @if (guide.sections.length > 0) {
+          <div id="guide-content" class="app-buying-guide-detail-section">
+            @for (section of guide.sections; track trackBySectionId($index, section)) {
+              <app-buying-guide-factors [section]="section" class="d-block mb-4"></app-buying-guide-factors>
+            }
+          </div>
+        }
+
+        @if (guide.products.length > 0) {
+          <div id="recommended-products" class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3"><i class="bi bi-trophy-fill me-2 text-primary"></i>Recommended Products</h2>
+            <div class="d-flex flex-column gap-4">
+              @for (view of guide.products; track trackByProductId($index, view)) {
+                <app-buying-guide-product [view]="view" [rank]="rankOf(view)"></app-buying-guide-product>
+              }
+            </div>
+          </div>
+        }
+
+        @if (guide.products.length > 1) {
+          <div id="comparison-table" class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3"><i class="bi bi-table me-2 text-primary"></i>Product Comparison Table</h2>
+            <app-buying-guide-comparison [products]="guide.products"></app-buying-guide-comparison>
+          </div>
+        }
+
+        @if (guide.expertReview) {
+          <div id="expert-review" class="app-buying-guide-detail-section">
+            <app-buying-guide-verdict [review]="guide.expertReview"></app-buying-guide-verdict>
+          </div>
+        }
+
+        @if (guide.faqs.length > 0) {
+          <div id="faq" class="app-buying-guide-detail-section">
+            <app-buying-guide-faq [faqs]="guide.faqs"></app-buying-guide-faq>
+          </div>
+        }
+
+        @if (guide.relatedProducts.length > 0) {
+          <div class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Products</h2>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+              @for (product of guide.relatedProducts; track product.id) {
+                <div class="col">
+                  <app-product-card-compact [product]="product"></app-product-card-compact>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="app-buying-guide-detail-section">
+          <app-related-buying-guides [guides]="relatedGuides"></app-related-buying-guides>
+        </div>
+
+        @if (relatedComparisons.length > 0) {
+          <div class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Comparisons</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+              @for (item of relatedComparisons; track item.id) {
+                <div class="col">
+                  <app-content-card [item]="item" routePrefix="/comparison" readLabel="Read Comparison"></app-content-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (relatedBlogs.length > 0) {
+          <div class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3">Latest Articles</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+              @for (item of relatedBlogs; track item.id) {
+                <div class="col">
+                  <app-content-card [item]="item" routePrefix="/blog" readLabel="Read More"></app-content-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (guide.relatedCategories.length > 0) {
+          <div class="app-buying-guide-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Categories</h2>
+            <div class="d-flex flex-wrap gap-2">
+              @for (category of guide.relatedCategories; track category.id) {
+                <a [routerLink]="['/category', category.slug]" class="app-buying-guide-detail-category-chip">
+                  {{ category.name }}
+                </a>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="col-lg-4 d-none d-lg-block">
+        <div class="app-buying-guide-detail-sidebar">
+          @if (tocEntries.length > 0) {
+            <nav class="app-buying-guide-detail-toc card border-0 shadow-sm mb-3" aria-label="Table of contents">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-2">On This Page</h2>
+                <ul class="list-unstyled mb-0">
+                  @for (entry of tocEntries; track entry.id) {
+                    <li><a [href]="'#' + entry.id" class="app-buying-guide-detail-toc-link">{{ entry.label }}</a></li>
+                  }
+                </ul>
+              </div>
+            </nav>
+          }
+
+          @if (topPick) {
+            <div class="app-buying-guide-detail-top-pick card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-2">Top Pick</h2>
+                <a [routerLink]="['/product', topPick.product.slug]" class="d-flex align-items-center gap-2 text-body text-decoration-none mb-2">
+                  @if (topPick.product.imageUrl) {
+                    <img [src]="topPick.product.imageUrl" [alt]="topPick.product.name" loading="lazy" class="app-buying-guide-detail-top-pick-image" />
+                  }
+                  <span class="small fw-semibold">{{ topPick.product.name }}</span>
+                </a>
+                <div class="app-buying-guide-detail-top-pick-price mb-2">
+                  {{ (topPick.product.discountPrice ?? topPick.product.price) | currency }}
+                </div>
+                <a
+                  [href]="topPick.product.affiliateUrl"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="btn btn-primary btn-sm w-100"
+                >
+                  <i class="bi bi-bag-check-fill me-2"></i>Buy Now
+                </a>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-newsletter></app-newsletter>
+}

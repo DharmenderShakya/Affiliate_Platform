@@ -1,0 +1,75 @@
+@import 'variables';
+
+.app-buying-guide-detail-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  &:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.app-buying-guide-detail-skeleton-hero {
+  height: 320px;
+  border-radius: 0.75rem;
+}
+
+.app-buying-guide-detail-skeleton-line {
+  height: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.app-buying-guide-detail-skeleton-block {
+  height: 220px;
+  border-radius: 0.75rem;
+}
+
+.app-buying-guide-detail-sidebar {
+  position: sticky;
+  top: 88px;
+}
+
+.app-buying-guide-detail-toc-link {
+  display: block;
+  padding: 0.3rem 0;
+  color: $body-color;
+  text-decoration: none;
+  font-size: 0.9rem;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.app-buying-guide-detail-top-pick-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+}
+
+.app-buying-guide-detail-top-pick-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.app-buying-guide-detail-category-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50rem;
+  background-color: #f1f3f5;
+  color: $body-color;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: $primary;
+    color: #fff;
+  }
+}

@@ -1,0 +1,15 @@
+@import 'variables';
+
+.app-brand-statistics-card {
+  border-radius: $border-radius-lg;
+}
+
+.app-brand-statistics-icon {
+  font-size: 1.5rem;
+  color: $primary;
+}
+
+.app-brand-statistics-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}

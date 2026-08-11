@@ -1,0 +1,36 @@
+<div class="app-price-filter" [formGroup]="form">
+  <h3 class="h6 fw-semibold mb-2">Price Range</h3>
+
+  <div class="row g-2 mb-3">
+    <div class="col-6">
+      <label class="form-label small text-body-secondary mb-1" for="minPriceInput">Min</label>
+      <input id="minPriceInput" type="number" min="0" class="form-control form-control-sm" formControlName="minPrice" />
+    </div>
+    <div class="col-6">
+      <label class="form-label small text-body-secondary mb-1" for="maxPriceInput">Max</label>
+      <input id="maxPriceInput" type="number" min="0" class="form-control form-control-sm" formControlName="maxPrice" />
+    </div>
+  </div>
+
+  <label class="form-label small text-body-secondary mb-1" for="minPriceRange">Minimum price</label>
+  <input
+    id="minPriceRange"
+    type="range"
+    class="form-range"
+    [min]="sliderMin"
+    [max]="sliderMax"
+    step="10"
+    formControlName="minPrice"
+  />
+
+  <label class="form-label small text-body-secondary mb-1" for="maxPriceRange">Maximum price</label>
+  <input
+    id="maxPriceRange"
+    type="range"
+    class="form-range"
+    [min]="sliderMin"
+    [max]="sliderMax"
+    step="10"
+    formControlName="maxPrice"
+  />
+</div>

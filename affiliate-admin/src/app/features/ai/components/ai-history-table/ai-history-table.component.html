@@ -1,0 +1,78 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Content Type</th>
+        <th>Provider</th>
+        <th class="text-center">Status</th>
+        <th class="text-center">Tokens</th>
+        <th class="text-center">Retries</th>
+        <th>Requested By</th>
+        <th>Created</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading) {
+        @for (row of skeletonRows; track $index) {
+          <tr class="placeholder-glow">
+            <td><span class="placeholder col-8"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td class="text-center"><span class="placeholder col-6"></span></td>
+            <td class="text-center"><span class="placeholder col-4"></span></td>
+            <td class="text-center"><span class="placeholder col-4"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td class="text-end"><span class="placeholder col-6"></span></td>
+          </tr>
+        }
+      } @else {
+        @for (request of requests; track request.id) {
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ contentTypeLabels[request.contentType] }}</div>
+              @if (request.referenceId) {
+                <div class="text-muted small">ref: {{ request.referenceId }}</div>
+              }
+            </td>
+            <td>{{ request.aiProviderName ?? '—' }}</td>
+            <td class="text-center"><app-ai-status-badge [status]="request.status"></app-ai-status-badge></td>
+            <td class="text-center">{{ request.tokensUsed ?? '—' }}</td>
+            <td class="text-center">{{ request.retryCount }}</td>
+            <td>{{ request.requestedByName ?? '—' }}</td>
+            <td>{{ request.createdAt | date: 'medium' }}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-secondary" title="View details" (click)="rowSelected.emit(request)">
+                  <i class="bi bi-eye"></i>
+                </button>
+                @if (showRetryAction) {
+                  <button
+                    type="button"
+                    class="btn btn-outline-warning"
+                    title="Retry"
+                    [disabled]="retryingId === request.id"
+                    (click)="retryRequested.emit(request)"
+                  >
+                    @if (retryingId === request.id) {
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    } @else {
+                      <i class="bi bi-arrow-clockwise"></i>
+                    }
+                  </button>
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center text-muted py-5">
+              <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+              <p class="mb-0">No generation requests found.</p>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

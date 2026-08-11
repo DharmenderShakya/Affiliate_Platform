@@ -1,0 +1,12 @@
+@if (categories.length > 0) {
+  <section class="app-brand-categories">
+    <h2 class="h5 fw-bold mb-3">Shop by Category</h2>
+    <div class="d-flex flex-wrap gap-2">
+      @for (category of categories; track trackById($index, category)) {
+        <a [routerLink]="['/category', category.slug]" class="app-brand-categories-chip">
+          {{ category.name }} <span class="app-brand-categories-count">{{ category.productCount }}</span>
+        </a>
+      }
+    </div>
+  </section>
+}

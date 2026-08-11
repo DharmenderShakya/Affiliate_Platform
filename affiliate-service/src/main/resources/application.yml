@@ -1,0 +1,72 @@
+server:
+  port: 8989
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/affiliate_service
+    username: root
+    password: AdminUser@1#
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  flyway:
+    enabled: false
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+# ← OUTSIDE spring
+jwt:
+  secret: "MySuperSecretKeyForAffiliateApplicationJWT2026@123456"
+  access-token-expiration-ms: 3600000
+  refresh-token-expiration-ms: 604800000
+
+cors:
+  allowed-origins:
+    - http://localhost:4200
+    - http://localhost:4300
+
+seo:
+  base-url: ${SEO_BASE_URL:http://localhost:4200}
+
+storage:
+  active-provider: ${STORAGE_ACTIVE_PROVIDER:LOCAL}
+  local:
+    base-path: ${STORAGE_LOCAL_BASE_PATH:./uploads/media}
+    public-url-prefix: ${STORAGE_LOCAL_PUBLIC_URL_PREFIX:/media}
+    signed-url-secret: ${STORAGE_LOCAL_SIGNED_URL_SECRET:change-me-local-signed-url-secret}
+  s3:
+    bucket: ${STORAGE_S3_BUCKET:}
+    region: ${STORAGE_S3_REGION:}
+    access-key-id: ${STORAGE_S3_ACCESS_KEY_ID:}
+    secret-access-key: ${STORAGE_S3_SECRET_ACCESS_KEY:}
+    public-url-prefix: ${STORAGE_S3_PUBLIC_URL_PREFIX:}
+  azure:
+    connection-string: ${STORAGE_AZURE_CONNECTION_STRING:}
+    container-name: ${STORAGE_AZURE_CONTAINER_NAME:}
+  gcs:
+    bucket: ${STORAGE_GCS_BUCKET:}
+    project-id: ${STORAGE_GCS_PROJECT_ID:}
+    credentials-location: ${STORAGE_GCS_CREDENTIALS_LOCATION:}
+
+media:
+  cleanup:
+    retention-days: ${MEDIA_CLEANUP_RETENTION_DAYS:30}
+
+settings:
+  encryption:
+    secret: ${SETTINGS_ENCRYPTION_SECRET:change-me-settings-encryption-secret}

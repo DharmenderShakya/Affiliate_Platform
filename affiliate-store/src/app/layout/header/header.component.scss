@@ -1,0 +1,23 @@
+.app-header {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .app-header-icon-link {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .app-header-icon-badge {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    font-size: 0.65rem;
+    padding: 0.25em 0.45em;
+  }
+}

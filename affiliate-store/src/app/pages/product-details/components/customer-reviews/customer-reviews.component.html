@@ -1,0 +1,23 @@
+<section class="app-customer-reviews">
+  <h2 class="h4 fw-bold mb-3">Customer Reviews</h2>
+
+  @if (loading) {
+    @for (item of [1, 2, 3]; track item) {
+      <div class="skeleton-block app-customer-reviews-skeleton mb-3"></div>
+    }
+  } @else if (reviews.length > 0) {
+    @for (review of reviews; track review.id) {
+      <app-review-card [review]="review"></app-review-card>
+    }
+
+    <app-pagination
+      [page]="page"
+      [size]="5"
+      [totalPages]="totalPages"
+      [totalElements]="totalElements"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+  } @else {
+    <app-empty-state icon="bi-chat-square-text" message="No customer reviews yet."></app-empty-state>
+  }
+</section>

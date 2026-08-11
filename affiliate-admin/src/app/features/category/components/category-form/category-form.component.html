@@ -1,0 +1,125 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-8 mb-3">
+      <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [class.is-invalid]="name.invalid && name.touched"
+      />
+      @if (name.invalid && name.touched) {
+        <div class="invalid-feedback">
+          @if (name.errors?.['required']) {
+            <span>Name is required.</span>
+          }
+          @if (name.errors?.['maxlength']) {
+            <span>Name cannot exceed 150 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="slug" class="form-label">Slug <span class="text-muted">(optional)</span></label>
+      <input
+        id="slug"
+        type="text"
+        class="form-control"
+        placeholder="auto-generated from name"
+        formControlName="slug"
+        [class.is-invalid]="slug.invalid && slug.touched"
+      />
+      @if (slug.invalid && slug.touched) {
+        <div class="invalid-feedback">
+          @if (slug.errors?.['pattern']) {
+            <span>Use lowercase letters, numbers and hyphens only.</span>
+          }
+          @if (slug.errors?.['maxlength']) {
+            <span>Slug cannot exceed 180 characters.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description <span class="text-muted">(optional)</span></label>
+    <textarea
+      id="description"
+      class="form-control"
+      rows="3"
+      formControlName="description"
+      [class.is-invalid]="description.invalid && description.touched"
+    ></textarea>
+    @if (description.invalid && description.touched) {
+      <div class="invalid-feedback">Description cannot exceed 1000 characters.</div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="imageUrl" class="form-label">Image URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="imageUrl"
+        type="text"
+        class="form-control"
+        formControlName="imageUrl"
+        [class.is-invalid]="imageUrl.invalid && imageUrl.touched"
+      />
+      @if (imageUrl.invalid && imageUrl.touched) {
+        <div class="invalid-feedback">Image URL cannot exceed 500 characters.</div>
+      }
+      @if (imageUrl.value) {
+        <img [src]="imageUrl.value" alt="Preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="parentId" class="form-label">Parent category</label>
+      <select id="parentId" class="form-select" formControlName="parentId" [disabled]="loadingParents">
+        <option [ngValue]="null">None (top-level)</option>
+        @for (parent of parentOptions; track parent.id) {
+          <option [ngValue]="parent.id">{{ parent.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="displayOrder" class="form-label">Display order</label>
+      <input
+        id="displayOrder"
+        type="number"
+        min="0"
+        class="form-control"
+        formControlName="displayOrder"
+        [class.is-invalid]="displayOrder.invalid && displayOrder.touched"
+      />
+      @if (displayOrder.invalid && displayOrder.touched) {
+        <div class="invalid-feedback">Display order must be 0 or greater.</div>
+      }
+    </div>
+  </div>
+
+  <div class="form-check form-switch mb-4">
+    <input id="active" type="checkbox" class="form-check-input" formControlName="active" role="switch" />
+    <label for="active" class="form-check-label">Active</label>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      @if (submitting) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save
+    </button>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="submitting" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</form>

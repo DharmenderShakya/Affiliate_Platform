@@ -1,0 +1,28 @@
+@if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load the home page. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="loadHome()">Retry</button>
+    </div>
+  </div>
+} @else {
+  <app-hero-banner [banners]="data?.banners ?? []" [loading]="loading"></app-hero-banner>
+
+  <app-featured-categories [categories]="data?.featuredCategories ?? []" [loading]="loading"></app-featured-categories>
+
+  <app-featured-products [products]="data?.featuredProducts ?? []" [loading]="loading"></app-featured-products>
+
+  <app-trending-products [products]="data?.trendingProducts ?? []" [loading]="loading"></app-trending-products>
+
+  <app-top-categories [categories]="data?.topCategories ?? []" [loading]="loading"></app-top-categories>
+
+  <app-popular-brands [brands]="data?.popularBrands ?? []" [loading]="loading"></app-popular-brands>
+
+  <app-latest-blogs [posts]="data?.latestBlogs ?? []" [loading]="loading"></app-latest-blogs>
+
+  <app-buying-guides [guides]="data?.buyingGuides ?? []" [loading]="loading"></app-buying-guides>
+
+  <app-comparison-section [comparisons]="data?.comparisons ?? []" [loading]="loading"></app-comparison-section>
+
+  <app-newsletter></app-newsletter>
+}

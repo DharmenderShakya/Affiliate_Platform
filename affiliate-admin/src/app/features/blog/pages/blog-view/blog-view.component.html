@@ -1,0 +1,132 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" (click)="onBack()">
+      <i class="bi bi-arrow-left"></i> Back to Articles
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading article..."></app-loading-spinner>
+  } @else if (!article) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card mb-3">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h5 mb-0">{{ article.title }}</h1>
+        <div class="d-flex align-items-center gap-2">
+          @if (article.featured) {
+            <span class="badge rounded-pill text-bg-warning"><i class="bi bi-star-fill me-1"></i>Featured</span>
+          }
+          @if (article.aiGenerated) {
+            <span class="badge rounded-pill text-bg-light border">AI-generated</span>
+          }
+          <span
+            class="badge rounded-pill"
+            [class.text-bg-secondary]="article.status === 'DRAFT'"
+            [class.text-bg-warning]="article.status === 'IN_REVIEW'"
+            [class.text-bg-info]="article.status === 'SCHEDULED'"
+            [class.text-bg-success]="article.status === 'PUBLISHED'"
+          >
+            {{ article.status }}
+          </span>
+        </div>
+      </div>
+
+      @if (article.featuredImageUrl) {
+        <img [src]="article.featuredImageUrl" [alt]="article.title" class="w-100" style="max-height: 260px; object-fit: cover;" />
+      }
+
+      <div class="card-body">
+        <dl class="row mb-3">
+          <dt class="col-sm-3">Slug</dt>
+          <dd class="col-sm-9">{{ article.slug }}</dd>
+
+          <dt class="col-sm-3">Category</dt>
+          <dd class="col-sm-9">{{ article.categoryName ?? '—' }}</dd>
+
+          <dt class="col-sm-3">Author</dt>
+          <dd class="col-sm-9">{{ article.authorName ?? '—' }}</dd>
+
+          <dt class="col-sm-3">Tags</dt>
+          <dd class="col-sm-9">
+            @for (tag of article.tags; track tag.id) {
+              <span class="badge text-bg-light border me-1">{{ tag.name }}</span>
+            } @empty {
+              —
+            }
+          </dd>
+
+          <dt class="col-sm-3">Excerpt</dt>
+          <dd class="col-sm-9">{{ article.excerpt ?? '—' }}</dd>
+
+          <dt class="col-sm-3">Views</dt>
+          <dd class="col-sm-9">{{ article.viewCount }} · {{ article.readingTimeMinutes }} min read</dd>
+
+          <dt class="col-sm-3">Published at</dt>
+          <dd class="col-sm-9">{{ article.publishedAt ? (article.publishedAt | date: 'medium') : '—' }}</dd>
+
+          <dt class="col-sm-3">Scheduled for</dt>
+          <dd class="col-sm-9">{{ article.scheduledPublishAt ? (article.scheduledPublishAt | date: 'medium') : '—' }}</dd>
+
+          <dt class="col-sm-3">Created</dt>
+          <dd class="col-sm-9">{{ article.createdAt | date: 'medium' }}</dd>
+
+          <dt class="col-sm-3">Last updated</dt>
+          <dd class="col-sm-9">{{ article.updatedAt | date: 'medium' }}</dd>
+        </dl>
+
+        <h2 class="h6">Content</h2>
+        <div class="border rounded p-3 bg-body-tertiary" style="white-space: pre-wrap;">{{ article.content }}</div>
+      </div>
+
+      <div class="card-footer">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <button type="button" class="btn btn-primary btn-sm" (click)="onEdit()">
+            <i class="bi bi-pencil me-1"></i> Edit
+          </button>
+
+          @if (canSubmitForReview) {
+            <button type="button" class="btn btn-outline-warning btn-sm" [disabled]="workflowBusy" (click)="onSubmitForReview()">
+              <i class="bi bi-send me-1"></i> Submit for Review
+            </button>
+          }
+
+          @if (canPublish) {
+            <button type="button" class="btn btn-outline-success btn-sm" [disabled]="workflowBusy" (click)="onPublish()">
+              <i class="bi bi-cloud-upload me-1"></i> Publish now
+            </button>
+          }
+
+          @if (canSchedule) {
+            <button type="button" class="btn btn-outline-info btn-sm" [disabled]="workflowBusy" (click)="onToggleScheduleForm()">
+              <i class="bi bi-calendar-event me-1"></i> Schedule
+            </button>
+          }
+
+          @if (canRevertToDraft) {
+            <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="workflowBusy" (click)="onRevertToDraft()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Revert to Draft
+            </button>
+          }
+        </div>
+
+        @if (showScheduleForm) {
+          <div class="d-flex align-items-center gap-2">
+            <input type="datetime-local" class="form-control form-control-sm w-auto" [(ngModel)]="scheduleDate" />
+            <button
+              type="button"
+              class="btn btn-info btn-sm"
+              [disabled]="!scheduleDate || workflowBusy"
+              (click)="onConfirmSchedule()"
+            >
+              @if (workflowBusy) {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+              }
+              Confirm
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

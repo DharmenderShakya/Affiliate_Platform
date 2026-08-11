@@ -1,0 +1,11 @@
+@import 'variables';
+
+.app-product-grid-search {
+  width: auto;
+  min-width: 220px;
+}
+
+.app-product-grid-skeleton {
+  height: 260px;
+  border-radius: $border-radius-lg;
+}

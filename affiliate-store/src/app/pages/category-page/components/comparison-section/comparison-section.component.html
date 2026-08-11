@@ -1,0 +1,12 @@
+@if (section.items.length > 0) {
+  <section class="app-category-comparisons">
+    <h2 class="h5 fw-bold mb-3">{{ section.title || 'Product Comparisons' }}</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (item of section.items; track item.id) {
+        <div class="col">
+          <app-content-card [item]="item" routePrefix="/comparison" readLabel="Read Comparison"></app-content-card>
+        </div>
+      }
+    </div>
+  </section>
+}

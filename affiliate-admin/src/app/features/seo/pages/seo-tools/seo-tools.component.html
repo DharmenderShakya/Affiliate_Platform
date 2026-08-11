@@ -1,0 +1,75 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/seo">SEO</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Sitemap &amp; Robots</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/seo">
+      <i class="bi bi-arrow-left"></i> Back to SEO
+    </button>
+  </div>
+
+  <h1 class="h4 mb-3">Sitemap &amp; Robots</h1>
+
+  <div class="alert alert-light border d-flex align-items-start gap-2 mb-3">
+    <i class="bi bi-info-circle text-primary mt-1"></i>
+    <div class="small">
+      Read-only previews of what's currently generated from active sitemap entries and robots rules in the
+      database. There's no admin screen to add/edit those entries yet - this only reflects what's already there.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <ul class="nav nav-tabs card-header-tabs">
+        <li class="nav-item">
+          <button type="button" class="nav-link" [class.active]="activeTab === 'sitemap'" (click)="onSelectTab('sitemap')">
+            <i class="bi bi-diagram-3 me-1"></i>sitemap.xml
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" [class.active]="activeTab === 'robots'" (click)="onSelectTab('robots')">
+            <i class="bi bi-robot me-1"></i>robots.txt
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-body">
+      @switch (activeTab) {
+        @case ('sitemap') {
+          @if (sitemapLoading) {
+            <app-loading-spinner message="Loading sitemap.xml..."></app-loading-spinner>
+          } @else if (sitemapError) {
+            <div class="alert alert-danger mb-0">{{ sitemapError }}</div>
+          } @else {
+            <div class="d-flex justify-content-end mb-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onCopy(sitemapXml)">
+                <i class="bi bi-clipboard me-1"></i> Copy
+              </button>
+            </div>
+            <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap; max-height: 60vh; overflow-y: auto;">{{ sitemapXml }}</pre>
+          }
+        }
+        @case ('robots') {
+          @if (robotsLoading) {
+            <app-loading-spinner message="Loading robots.txt..."></app-loading-spinner>
+          } @else if (robotsError) {
+            <div class="alert alert-danger mb-0">{{ robotsError }}</div>
+          } @else {
+            <div class="d-flex justify-content-end mb-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onCopy(robotsTxt)">
+                <i class="bi bi-clipboard me-1"></i> Copy
+              </button>
+            </div>
+            <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap; max-height: 60vh; overflow-y: auto;">{{ robotsTxt }}</pre>
+          }
+        }
+      }
+    </div>
+  </div>
+</div>

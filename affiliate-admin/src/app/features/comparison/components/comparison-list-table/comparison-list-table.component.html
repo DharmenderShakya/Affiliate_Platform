@@ -1,0 +1,104 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th role="button" (click)="onSortBy('title')">
+          Title <i class="bi" [ngClass]="sortIcon('title')"></i>
+        </th>
+        <th>Category</th>
+        <th>Winner</th>
+        <th class="text-center">Products</th>
+        <th class="text-center">Status</th>
+        <th role="button" (click)="onSortBy('viewCount')" class="text-center">
+          Views <i class="bi" [ngClass]="sortIcon('viewCount')"></i>
+        </th>
+        <th role="button" (click)="onSortBy('createdAt')">
+          Created <i class="bi" [ngClass]="sortIcon('createdAt')"></i>
+        </th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (loading) {
+        @for (row of skeletonRows; track $index) {
+          <tr class="placeholder-glow">
+            <td><span class="placeholder col-8"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td class="text-center"><span class="placeholder col-4"></span></td>
+            <td class="text-center"><span class="placeholder col-6"></span></td>
+            <td class="text-center"><span class="placeholder col-4"></span></td>
+            <td><span class="placeholder col-6"></span></td>
+            <td class="text-end"><span class="placeholder col-8"></span></td>
+          </tr>
+        }
+      } @else {
+        @for (comparison of comparisons; track comparison.id) {
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                @if (comparison.featuredImageUrl) {
+                  <img [src]="comparison.featuredImageUrl" [alt]="comparison.title" class="rounded" width="36" height="36" style="object-fit: cover;" />
+                }
+                <div>
+                  <div class="fw-semibold">
+                    {{ comparison.title }}
+                    @if (comparison.aiGenerated) {
+                      <span class="badge text-bg-light border ms-1">AI</span>
+                    }
+                  </div>
+                  <div class="text-muted small">{{ comparison.readingTimeMinutes }} min read</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ comparison.categoryName ?? '—' }}</td>
+            <td>
+              @if (comparison.winnerProductName) {
+                <span class="badge text-bg-success"><i class="bi bi-trophy me-1"></i>{{ comparison.winnerProductName }}</span>
+              } @else {
+                <span class="text-muted">—</span>
+              }
+            </td>
+            <td class="text-center">{{ comparison.products.length }}</td>
+            <td class="text-center">
+              <app-comparison-status-badge [status]="comparison.status"></app-comparison-status-badge>
+            </td>
+            <td class="text-center">{{ comparison.viewCount }}</td>
+            <td>{{ comparison.createdAt | date: 'mediumDate' }}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm" role="group">
+                <button
+                  type="button"
+                  class="btn"
+                  [class.btn-warning]="comparison.featured"
+                  [class.btn-outline-secondary]="!comparison.featured"
+                  [title]="comparison.featured ? 'Unfeature' : 'Feature'"
+                  (click)="featureToggled.emit(comparison)"
+                >
+                  <i class="bi" [class.bi-star-fill]="comparison.featured" [class.bi-star]="!comparison.featured"></i>
+                </button>
+                <button type="button" class="btn btn-outline-secondary" title="View" (click)="view.emit(comparison)">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button type="button" class="btn btn-outline-primary" title="Edit" (click)="edit.emit(comparison)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button type="button" class="btn btn-outline-danger" title="Delete" (click)="deleteRequested.emit(comparison)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center text-muted py-5">
+              <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+              <p class="mb-1">No comparisons found.</p>
+              <span class="small">Try adjusting your filters, or create a new comparison to get started.</span>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

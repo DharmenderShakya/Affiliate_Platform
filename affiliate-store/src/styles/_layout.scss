@@ -1,0 +1,45 @@
+// Global, cross-page layout helpers used by the layout shell (header/footer) and pages.
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1 0 auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 0;
+  z-index: 1080;
+  padding: 0.5rem 1rem;
+  background-color: $primary;
+  color: #fff;
+  border-radius: 0 0 $border-radius-sm 0;
+  transition: top 0.15s ease-in-out;
+
+  &:focus {
+    top: 0;
+    color: #fff;
+  }
+}

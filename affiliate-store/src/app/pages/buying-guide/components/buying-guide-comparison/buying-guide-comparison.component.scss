@@ -1,0 +1,16 @@
+.app-buying-guide-comparison-table {
+  min-width: 900px;
+
+  th,
+  td {
+    vertical-align: middle;
+  }
+}
+
+.app-buying-guide-comparison-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+}

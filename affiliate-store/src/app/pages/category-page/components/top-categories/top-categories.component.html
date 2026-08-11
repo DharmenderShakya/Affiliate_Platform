@@ -1,0 +1,12 @@
+@if (section.categories.length > 0) {
+  <section class="app-category-top-categories">
+    <h2 class="h5 fw-bold mb-3">{{ section.title || 'Top Categories' }}</h2>
+    <div class="d-flex flex-wrap gap-2">
+      @for (category of section.categories; track trackById($index, category)) {
+        <a [routerLink]="['/category', category.slug]" class="app-category-top-categories-chip">
+          {{ category.name }} <span class="app-category-top-categories-count">{{ category.productCount }}</span>
+        </a>
+      }
+    </div>
+  </section>
+}

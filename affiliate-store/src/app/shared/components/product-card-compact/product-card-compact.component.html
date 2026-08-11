@@ -1,0 +1,43 @@
+<article class="app-pd-product-card card h-100 border-0 shadow-sm">
+  <div class="app-pd-product-card-media">
+    @if (product.discountPercent > 0) {
+      <span class="badge text-bg-danger app-pd-product-card-badge">-{{ product.discountPercent }}%</span>
+    }
+
+    <div class="app-pd-product-card-actions">
+      <app-wishlist-button [product]="product"></app-wishlist-button>
+      <app-compare-button [product]="product"></app-compare-button>
+    </div>
+
+    @if (product.imageUrl) {
+      <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" class="app-pd-product-card-image" />
+    } @else {
+      <div class="app-pd-product-card-image app-pd-product-card-image-placeholder d-flex align-items-center justify-content-center">
+        <i class="bi bi-image text-body-secondary fs-2"></i>
+      </div>
+    }
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <h3 class="h6 fw-semibold mb-1">
+      <a [routerLink]="['/product', product.slug]" class="text-body text-decoration-none">{{ product.name }}</a>
+    </h3>
+
+    @if (product.rating != null) {
+      <div class="app-pd-product-card-rating mb-1">
+        @for (i of starIndexes; track i) {
+          <i class="bi" [class.bi-star-fill]="i < filledStars" [class.bi-star]="i >= filledStars"></i>
+        }
+      </div>
+    }
+
+    <div class="mt-auto d-flex align-items-baseline gap-2">
+      <span class="fw-bold">{{ (product.discountPrice ?? product.price) | currency }}</span>
+      @if (product.discountPercent > 0) {
+        <span class="text-body-secondary text-decoration-line-through small">{{ product.price | currency }}</span>
+      }
+    </div>
+
+    <a [routerLink]="['/product', product.slug]" class="btn btn-outline-secondary btn-sm w-100 mt-2">View Details</a>
+  </div>
+</article>

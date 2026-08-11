@@ -1,0 +1,12 @@
+@if (guides.length > 0) {
+  <section class="app-related-buying-guides">
+    <h2 class="h4 fw-bold mb-3">{{ title }}</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (guide of guides; track trackById($index, guide)) {
+        <div class="col">
+          <app-buying-guide-card [guide]="guide"></app-buying-guide-card>
+        </div>
+      }
+    </div>
+  </section>
+}

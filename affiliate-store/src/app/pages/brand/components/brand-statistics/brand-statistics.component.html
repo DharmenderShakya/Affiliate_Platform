@@ -1,0 +1,41 @@
+<div class="row row-cols-2 row-cols-md-4 g-3 app-brand-statistics">
+  <div class="col">
+    <div class="app-brand-statistics-card card border-0 shadow-sm text-center h-100">
+      <div class="card-body">
+        <i class="bi bi-box-seam-fill app-brand-statistics-icon mb-2"></i>
+        <div class="app-brand-statistics-value">{{ productCount }}</div>
+        <div class="small text-body-secondary">Products</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="app-brand-statistics-card card border-0 shadow-sm text-center h-100">
+      <div class="card-body">
+        <i class="bi bi-star-fill app-brand-statistics-icon mb-2"></i>
+        <div class="app-brand-statistics-value">{{ brand.rating != null ? brand.rating.toFixed(1) : '—' }}</div>
+        <div class="small text-body-secondary">{{ brand.reviewCount }} reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="app-brand-statistics-card card border-0 shadow-sm text-center h-100">
+      <div class="card-body">
+        <i class="bi bi-grid-fill app-brand-statistics-icon mb-2"></i>
+        <div class="app-brand-statistics-value">{{ categoryCount }}</div>
+        <div class="small text-body-secondary">Categories</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="app-brand-statistics-card card border-0 shadow-sm text-center h-100">
+      <div class="card-body">
+        <i class="bi bi-calendar-check-fill app-brand-statistics-icon mb-2"></i>
+        <div class="app-brand-statistics-value">{{ yearsInBusiness != null ? yearsInBusiness : '—' }}</div>
+        <div class="small text-body-secondary">Years in Business</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+@if (products.length > 0) {
+  <div class="app-buying-guide-comparison table-responsive">
+    <table class="table table-bordered align-middle app-buying-guide-comparison-table" aria-label="Product comparison table">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Rating</th>
+          <th scope="col">Price</th>
+          <th scope="col">Best For</th>
+          <th scope="col">Key Feature</th>
+          <th scope="col">Pros</th>
+          <th scope="col">Cons</th>
+          <th scope="col">Overall Score</th>
+          <th scope="col">Affiliate Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (view of products; track trackById($index, view)) {
+          <tr>
+            <th scope="row">
+              <a [routerLink]="['/product', view.product.slug]" class="d-flex align-items-center gap-2 text-body text-decoration-none">
+                @if (view.product.imageUrl) {
+                  <img [src]="view.product.imageUrl" [alt]="view.product.name" loading="lazy" class="app-buying-guide-comparison-thumb" />
+                }
+                <span>{{ view.product.name }}</span>
+              </a>
+            </th>
+            <td>
+              @if (view.product.rating != null) {
+                <i class="bi bi-star-fill text-warning me-1"></i>{{ view.product.rating }}
+              } @else {
+                <span class="text-body-secondary">—</span>
+              }
+            </td>
+            <td class="fw-semibold">{{ (view.product.discountPrice ?? view.product.price) | currency }}</td>
+            <td>{{ view.bestFor || '—' }}</td>
+            <td>{{ view.keyFeature || '—' }}</td>
+            <td>
+              <ul class="list-unstyled mb-0 small">
+                @for (item of pros(view); track item.id) {
+                  <li class="text-success"><i class="bi bi-check-circle-fill me-1"></i>{{ item.text }}</li>
+                }
+              </ul>
+            </td>
+            <td>
+              <ul class="list-unstyled mb-0 small">
+                @for (item of cons(view); track item.id) {
+                  <li class="text-danger"><i class="bi bi-x-circle-fill me-1"></i>{{ item.text }}</li>
+                }
+              </ul>
+            </td>
+            <td>
+              @if (view.editorScore != null) {
+                <span class="fw-semibold">{{ view.editorScore }}/10</span>
+              } @else {
+                <span class="text-body-secondary">—</span>
+              }
+            </td>
+            <td>
+              <a
+                [href]="view.product.affiliateUrl"
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn btn-sm btn-primary"
+              >
+                Buy Now
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

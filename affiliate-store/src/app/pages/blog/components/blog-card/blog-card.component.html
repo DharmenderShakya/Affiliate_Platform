@@ -1,0 +1,57 @@
+<article class="app-blog-card card h-100 border-0 shadow-sm">
+  <a [routerLink]="['/blog', blog.slug]" class="app-blog-card-image-link">
+    @if (blog.featuredImageUrl) {
+      <img [src]="blog.featuredImageUrl" [alt]="blog.title" loading="lazy" class="app-blog-card-image" />
+    } @else {
+      <div class="app-blog-card-image app-blog-card-image-fallback d-flex align-items-center justify-content-center">
+        <i class="bi bi-journal-text"></i>
+      </div>
+    }
+    @if (blog.featured) {
+      <span class="badge text-bg-warning app-blog-card-featured-badge">
+        <i class="bi bi-star-fill me-1"></i>Featured
+      </span>
+    }
+  </a>
+
+  <div class="card-body d-flex flex-column">
+    @if (blog.categoryName) {
+      <a [routerLink]="['/blog/category', blog.categorySlug]" class="app-blog-card-category small fw-semibold text-uppercase mb-2">
+        {{ blog.categoryName }}
+      </a>
+    }
+
+    <h3 class="h6 fw-bold mb-2">
+      <a [routerLink]="['/blog', blog.slug]" class="text-body text-decoration-none stretched-link">{{ blog.title }}</a>
+    </h3>
+
+    @if (blog.excerpt) {
+      <p class="small text-body-secondary app-blog-card-excerpt">{{ blog.excerpt }}</p>
+    }
+
+    @if (blog.tags.length > 0) {
+      <div class="d-flex flex-wrap gap-1 mb-2">
+        @for (tag of blog.tags; track trackByTagId($index, tag)) {
+          <a [routerLink]="['/blog/tag', tag.slug]" class="app-blog-card-tag badge text-bg-light">#{{ tag.name }}</a>
+        }
+      </div>
+    }
+
+    <ul class="list-unstyled small text-body-secondary app-blog-card-meta mt-auto mb-3">
+      @if (blog.authorName) {
+        <li><i class="bi bi-person-fill me-1"></i>{{ blog.authorName }}</li>
+      }
+      <li><i class="bi bi-clock-history me-1"></i>{{ blog.readingTimeMinutes }} min read</li>
+      @if (blog.publishedAt) {
+        <li><i class="bi bi-calendar-event me-1"></i>{{ blog.publishedAt | date: 'mediumDate' }}</li>
+      }
+      @if (blog.updatedAt && blog.updatedAt !== blog.publishedAt) {
+        <li><i class="bi bi-calendar-check me-1"></i>Updated {{ blog.updatedAt | date: 'mediumDate' }}</li>
+      }
+    </ul>
+
+    <a [routerLink]="['/blog', blog.slug]" class="btn btn-outline-primary btn-sm mt-auto">
+      Read More <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</article>

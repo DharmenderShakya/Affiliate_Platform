@@ -1,0 +1,47 @@
+<section class="app-comparison-winner" aria-labelledby="comparisonWinnerHeading">
+  <h2 id="comparisonWinnerHeading" class="h4 fw-bold mb-3"><i class="bi bi-trophy-fill me-2 text-warning"></i>Winner</h2>
+
+  <div class="app-comparison-winner-banner card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      @if (winner.productName) {
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge text-bg-success app-comparison-winner-badge"><i class="bi bi-trophy-fill me-1"></i>Winner</span>
+          @if (winnerProductSlug) {
+            <a [routerLink]="['/product', winnerProductSlug]" class="h5 fw-bold mb-0 text-body text-decoration-none">
+              {{ winner.productName }}
+            </a>
+          } @else {
+            <span class="h5 fw-bold mb-0">{{ winner.productName }}</span>
+          }
+          @if (winner.rating != null) {
+            <span class="small text-body-secondary"><i class="bi bi-star-fill text-warning me-1"></i>{{ winner.rating }}/5</span>
+          }
+          @if (winner.price != null) {
+            <span class="small text-body-secondary">{{ winner.price | currency }}</span>
+          }
+        </div>
+      }
+      <p class="mb-0 app-comparison-winner-reason">{{ winner.reason }}</p>
+    </div>
+  </div>
+
+  @if (badgedProducts.length > 0) {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      @for (item of badgedProducts; track trackByBadge($index, item)) {
+        <div class="col">
+          <div class="app-comparison-winner-pick card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">{{ item.label }}</span>
+              @if (item.view.product.imageUrl) {
+                <img [src]="item.view.product.imageUrl" [alt]="item.view.product.name" loading="lazy" class="app-comparison-winner-pick-image mb-2" />
+              }
+              <p class="small fw-semibold mb-0">
+                <a [routerLink]="['/product', item.view.product.slug]" class="text-body text-decoration-none">{{ item.view.product.name }}</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

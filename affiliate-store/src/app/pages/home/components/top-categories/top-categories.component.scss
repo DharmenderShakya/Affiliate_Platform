@@ -1,0 +1,34 @@
+@import 'variables';
+
+.app-top-category-skeleton {
+  height: 76px;
+  border-radius: $border-radius-lg;
+}
+
+.app-top-category-card {
+  border-radius: $border-radius-lg;
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+.app-top-category-image {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: $border-radius;
+  flex-shrink: 0;
+}
+
+.app-top-category-icon-wrap {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: $border-radius;
+  background-color: rgba($primary, 0.1);
+  color: $primary;
+  font-size: 1.25rem;
+}

@@ -1,0 +1,42 @@
+<div class="app-affiliate-purchase-box card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex align-items-baseline flex-wrap gap-2 mb-2">
+      <span class="app-affiliate-purchase-box-price">{{ (product.discountPrice ?? product.price) | currency }}</span>
+      @if (hasDiscount) {
+        <span class="text-decoration-line-through text-body-secondary">{{ product.price | currency }}</span>
+      }
+    </div>
+
+    @if (hasDiscount) {
+      <span class="badge text-bg-danger mb-3">Save {{ product.discountPercent }}%</span>
+    }
+
+    <div class="app-affiliate-purchase-box-row">
+      <span class="text-body-secondary">Availability</span>
+      <span [class.text-success]="product.active" [class.text-danger]="!product.active" class="fw-semibold">
+        <i class="bi" [class.bi-check-circle-fill]="product.active" [class.bi-x-circle-fill]="!product.active"></i>
+        {{ product.active ? 'In Stock' : 'Out of Stock' }}
+      </span>
+    </div>
+
+    @if (product.affiliateStoreName) {
+      <div class="app-affiliate-purchase-box-row">
+        <span class="text-body-secondary">Sold via</span>
+        <span class="fw-semibold"><i class="bi bi-shop me-1"></i>{{ product.affiliateStoreName }}</span>
+      </div>
+    }
+
+    <a
+      [href]="product.affiliateUrl"
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class="btn btn-primary btn-lg w-100 mt-3"
+    >
+      <i class="bi bi-bag-check-fill me-2"></i>{{ buyButtonLabel }}
+    </a>
+
+    <p class="small text-body-secondary text-center mt-2 mb-0">
+      Price last updated {{ product.updatedAt | date: 'mediumDate' }}
+    </p>
+  </div>
+</div>

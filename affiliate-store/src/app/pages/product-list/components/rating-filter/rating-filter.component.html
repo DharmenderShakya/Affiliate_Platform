@@ -1,0 +1,20 @@
+<div class="app-rating-filter">
+  <h3 class="h6 fw-semibold mb-2">Customer Rating</h3>
+  <ul class="list-unstyled mb-0">
+    @for (rating of ratingOptions; track rating) {
+      <li>
+        <button
+          type="button"
+          class="app-rating-filter-item btn btn-link text-decoration-none px-0 d-flex align-items-center gap-1"
+          [class.active]="selectedRating === rating"
+          (click)="select(rating)"
+        >
+          @for (filled of starIndexes(rating); track $index) {
+            <i class="bi" [class.bi-star-fill]="filled" [class.bi-star]="!filled"></i>
+          }
+          <span class="small ms-1">&amp; Up</span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>

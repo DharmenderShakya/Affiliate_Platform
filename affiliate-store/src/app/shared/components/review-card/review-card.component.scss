@@ -1,0 +1,24 @@
+@import 'variables';
+
+.app-review-card {
+  border-radius: $border-radius-lg;
+
+  &-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: rgba($primary, 0.12);
+    color: $primary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  &-stars {
+    color: #f5a623;
+    font-size: 0.85rem;
+  }
+}

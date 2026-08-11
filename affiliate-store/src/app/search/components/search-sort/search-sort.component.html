@@ -1,0 +1,16 @@
+@if (options.length > 0) {
+  <div class="app-search-sort d-flex align-items-center gap-2">
+    <label for="searchSortSelect" class="small text-body-secondary text-nowrap mb-0">Sort by</label>
+    <select
+      id="searchSortSelect"
+      class="form-select form-select-sm"
+      [ngModel]="sort"
+      (ngModelChange)="onChange($event)"
+      aria-label="Sort search results"
+    >
+      @for (option of options; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  </div>
+}

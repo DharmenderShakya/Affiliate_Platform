@@ -1,0 +1,47 @@
+<form [formGroup]="form" class="row g-2 align-items-center mb-3">
+  <div class="col-12 col-md-4">
+    <div class="input-group">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input type="text" class="form-control" placeholder="Search by key or label..." formControlName="keyword" aria-label="Search settings" />
+    </div>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <select class="form-select" formControlName="settingType" aria-label="Filter by type">
+      <option value="all">All types</option>
+      @for (type of typeOptions; track type) {
+        <option [value]="type">{{ type }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <select class="form-select" formControlName="active" aria-label="Filter by active state">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <select class="form-select" formControlName="required" aria-label="Filter by required state">
+      <option value="all">Required + Optional</option>
+      <option value="required">Required</option>
+      <option value="optional">Optional</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <select class="form-select" formControlName="encrypted" aria-label="Filter by encrypted state">
+      <option value="all">Encrypted + Plain</option>
+      <option value="encrypted">Encrypted</option>
+      <option value="plain">Plain</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-2">
+    <button type="button" class="btn btn-outline-secondary w-100" (click)="onClear()" title="Clear filters">
+      <i class="bi bi-x-circle me-1"></i> Clear
+    </button>
+  </div>
+</form>

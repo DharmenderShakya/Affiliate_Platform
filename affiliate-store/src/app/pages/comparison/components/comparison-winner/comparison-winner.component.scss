@@ -1,0 +1,22 @@
+@import 'variables';
+
+.app-comparison-winner-banner {
+  border-radius: $border-radius-lg;
+  border-left: 4px solid #198754;
+}
+
+.app-comparison-winner-reason {
+  color: $body-color;
+}
+
+.app-comparison-winner-pick {
+  border-radius: $border-radius-lg;
+}
+
+.app-comparison-winner-pick-image {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+}

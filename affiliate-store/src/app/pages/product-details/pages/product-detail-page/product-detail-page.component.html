@@ -1,0 +1,115 @@
+<div class="container py-4">
+  @if (loading) {
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="skeleton-block app-pdp-skeleton-gallery"></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="skeleton-block app-pdp-skeleton-line mb-2"></div>
+        <div class="skeleton-block app-pdp-skeleton-line mb-2" style="width: 60%"></div>
+        <div class="skeleton-block app-pdp-skeleton-block"></div>
+      </div>
+    </div>
+  } @else if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this product. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  } @else if (product && detail) {
+    <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6">
+        <app-product-gallery
+          [images]="detail.gallery"
+          [fallbackImageUrl]="product.imageUrl"
+          [productName]="product.name"
+        ></app-product-gallery>
+      </div>
+
+      <div class="col-lg-6">
+        <app-product-summary [product]="product"></app-product-summary>
+
+        <div class="mt-4">
+          <app-sticky-affiliate-sidebar [product]="product" [shareUrl]="shareUrl"></app-sticky-affiliate-sidebar>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-product-features [features]="detail.features"></app-product-features>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-specifications-table [specifications]="detail.specifications"></app-specifications-table>
+    </div>
+
+    @if (pros.length > 0 || cons.length > 0) {
+      <div class="app-pdp-section">
+        <h2 class="h4 fw-bold mb-3">Pros &amp; Cons</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <app-pros-list [items]="pros"></app-pros-list>
+          </div>
+          <div class="col-md-6">
+            <app-cons-list [items]="cons"></app-cons-list>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="app-pdp-section">
+      <app-rating-breakdown [breakdown]="detail.ratingBreakdown"></app-rating-breakdown>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-expert-verdict [review]="detail.expertReview"></app-expert-verdict>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-customer-reviews [slug]="slug" [overallRating]="product.rating" [reviewCount]="product.reviewCount"></app-customer-reviews>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-faq-accordion [faqs]="faqs"></app-faq-accordion>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-related-products [products]="related"></app-related-products>
+    </div>
+
+    <div class="app-pdp-section">
+      <app-recently-viewed [currentSlug]="slug"></app-recently-viewed>
+    </div>
+
+    @if (buyingGuides.length > 0) {
+      <div class="app-pdp-section">
+        <h2 class="h4 fw-bold mb-3">Related Buying Guides</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          @for (guide of buyingGuides; track guide.id) {
+            <div class="col">
+              <app-content-card [item]="guide" routePrefix="/buying-guide" readLabel="Read Guide"></app-content-card>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (comparisons.length > 0) {
+      <div class="app-pdp-section">
+        <h2 class="h4 fw-bold mb-3">Product Comparisons</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          @for (comparison of comparisons; track comparison.id) {
+            <div class="col">
+              <app-content-card [item]="comparison" routePrefix="/comparison" readLabel="Read Comparison"></app-content-card>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>
+
+@if (!loading && !error && product) {
+  <app-newsletter></app-newsletter>
+}

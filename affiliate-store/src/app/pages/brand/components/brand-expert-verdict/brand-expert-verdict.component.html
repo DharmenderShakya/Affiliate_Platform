@@ -1,0 +1,58 @@
+@if (review) {
+  <section class="app-brand-expert-verdict">
+    <h2 class="h5 fw-bold mb-3"><i class="bi bi-patch-check-fill text-primary me-2"></i>Expert Review</h2>
+
+    <p class="app-brand-expert-verdict-overview">{{ review.overview }}</p>
+
+    <div class="row g-4 my-2">
+      @if (review.productQuality) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Product Quality</h3>
+          <p class="text-body-secondary mb-0">{{ review.productQuality }}</p>
+        </div>
+      }
+      @if (review.customerService) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Customer Service</h3>
+          <p class="text-body-secondary mb-0">{{ review.customerService }}</p>
+        </div>
+      }
+      @if (review.valueForMoney) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Value for Money</h3>
+          <p class="text-body-secondary mb-0">{{ review.valueForMoney }}</p>
+        </div>
+      }
+      @if (review.reputation) {
+        <div class="col-md-6">
+          <h3 class="h6 fw-semibold">Brand Reputation</h3>
+          <p class="text-body-secondary mb-0">{{ review.reputation }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="row g-4 my-2">
+      @if (review.whoShouldBuy) {
+        <div class="col-md-6">
+          <div class="app-brand-expert-verdict-callout app-brand-expert-verdict-callout-positive">
+            <h3 class="h6 fw-semibold"><i class="bi bi-person-check-fill me-1"></i>Who Should Buy</h3>
+            <p class="mb-0">{{ review.whoShouldBuy }}</p>
+          </div>
+        </div>
+      }
+      @if (review.whoShouldAvoid) {
+        <div class="col-md-6">
+          <div class="app-brand-expert-verdict-callout app-brand-expert-verdict-callout-negative">
+            <h3 class="h6 fw-semibold"><i class="bi bi-person-dash-fill me-1"></i>Who Should Avoid</h3>
+            <p class="mb-0">{{ review.whoShouldAvoid }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="app-brand-expert-verdict-final mt-3">
+      <h3 class="h6 fw-bold"><i class="bi bi-trophy-fill text-warning me-1"></i>Final Verdict</h3>
+      <p class="mb-0 fw-medium">{{ review.finalVerdict }}</p>
+    </div>
+  </section>
+}

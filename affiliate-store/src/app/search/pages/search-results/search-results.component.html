@@ -1,0 +1,99 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+  <div class="mb-3">
+    @if (hasQuery) {
+      <h1 class="h3 fw-bold mb-1">Search results for &quot;{{ params.q }}&quot;</h1>
+    } @else {
+      <h1 class="h3 fw-bold mb-1">Search</h1>
+    }
+  </div>
+
+  @if (hasQuery && !error) {
+    <app-search-filters
+      class="d-block mb-4"
+      [active]="params.type"
+      [counts]="tabCounts"
+      (typeSelected)="onTypeChange($event)"
+    ></app-search-filters>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load search results. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  } @else if (!hasQuery) {
+    <app-empty-state
+      icon="bi-search"
+      message="Start typing in the search box above to find products, brands, categories, blogs, buying guides and comparisons."
+    ></app-empty-state>
+  } @else {
+    <div class="row gy-4">
+      @if (showFilterPanel) {
+        <div class="col-lg-3">
+          <app-search-filter-panel
+            [params]="params"
+            [categories]="categories"
+            [brands]="brands"
+            [open]="mobileFiltersOpen"
+            (filterChange)="onFilterChange($event)"
+            (clearAll)="clearAllFilters()"
+            (closeDrawer)="closeMobileFilters()"
+          ></app-search-filter-panel>
+        </div>
+      }
+
+      <div [class.col-lg-9]="showFilterPanel" [class.col-lg-12]="!showFilterPanel">
+        <div class="app-search-toolbar d-flex align-items-center justify-content-between gap-3 py-2 px-3 bg-white border rounded-3 mb-3">
+          <div class="d-flex align-items-center gap-3">
+            @if (showFilterPanel) {
+              <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" (click)="openMobileFilters()">
+                <i class="bi bi-funnel me-1"></i>Filters
+              </button>
+            }
+            <span class="small text-body-secondary">
+              @if (!loading) {
+                {{ response?.totalResults ?? 0 }} {{ (response?.totalResults ?? 0) === 1 ? 'result' : 'results' }}
+              }
+            </span>
+          </div>
+          <app-search-sort [type]="params.type" [sort]="params.sort" (sortChange)="onSortChange($event)"></app-search-sort>
+        </div>
+
+        @if (loading) {
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4">
+            @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+              <div class="col">
+                <div class="skeleton-block app-search-skeleton"></div>
+              </div>
+            }
+          </div>
+        } @else if (isEmpty) {
+          <app-search-empty
+            [query]="params.q"
+            [categories]="categories"
+            [hasActiveFilters]="!!(params.category || params.brand || params.minPrice || params.maxPrice || params.rating || params.availability || params.discount)"
+          ></app-search-empty>
+        } @else if (response) {
+          <app-search-result-groups [response]="response" [activeType]="params.type" [brands]="brands"></app-search-result-groups>
+
+          @if (params.type !== 'all' && activeGroup && activeGroup.totalPages > 1) {
+            <app-pagination
+              [page]="activeGroup.page"
+              [size]="activeGroup.size"
+              [totalPages]="activeGroup.totalPages"
+              [totalElements]="activeGroup.totalElements"
+              (pageChange)="onPageChange($event)"
+              (sizeChange)="onSizeChange($event)"
+            ></app-pagination>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (mobileFiltersOpen) {
+  <div class="app-search-backdrop" (click)="closeMobileFilters()"></div>
+}

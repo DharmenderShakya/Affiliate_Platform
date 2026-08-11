@@ -1,0 +1,54 @@
+<div class="app-blog-sidebar">
+  @if (categories.length > 0) {
+    <div class="app-blog-sidebar-widget card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 fw-bold mb-3">Blog Categories</h2>
+        <ul class="list-unstyled mb-0">
+          @for (category of categories; track trackByCategoryId($index, category)) {
+            <li>
+              <a [routerLink]="['/blog/category', category.categorySlug]" class="app-blog-sidebar-link d-flex justify-content-between">
+                <span>{{ category.categoryName }}</span>
+                <span class="small text-body-secondary">({{ category.articleCount }})</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+
+  @if (tags.length > 0) {
+    <div class="app-blog-sidebar-widget card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <h2 class="h6 fw-bold mb-3">Blog Tags</h2>
+        <div class="d-flex flex-wrap gap-2">
+          @for (tag of tags; track trackByTagId($index, tag)) {
+            <a [routerLink]="['/blog/tag', tag.tagSlug]" class="app-blog-sidebar-tag">
+              #{{ tag.tagName }} <span class="small">({{ tag.articleCount }})</span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (popularBlogs.length > 0) {
+    <div class="app-blog-sidebar-widget card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 fw-bold mb-3">Popular Blogs</h2>
+        <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+          @for (blog of popularBlogs; track trackByBlogId($index, blog)) {
+            <li>
+              <a [routerLink]="['/blog', blog.slug]" class="d-flex gap-2 text-body text-decoration-none">
+                @if (blog.featuredImageUrl) {
+                  <img [src]="blog.featuredImageUrl" [alt]="blog.title" loading="lazy" class="app-blog-sidebar-thumb" />
+                }
+                <span class="small fw-semibold">{{ blog.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  }
+</div>

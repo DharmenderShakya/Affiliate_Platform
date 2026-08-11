@@ -1,0 +1,44 @@
+@if (visible) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Rename File</h5>
+          <button type="button" class="btn-close" (click)="onCancel()" [disabled]="busy" aria-label="Close"></button>
+        </div>
+        <form [formGroup]="form" (ngSubmit)="onConfirm()">
+          <div class="modal-body">
+            <label for="rename-name" class="form-label">File name</label>
+            <input
+              id="rename-name"
+              type="text"
+              class="form-control"
+              formControlName="name"
+              [class.is-invalid]="name.invalid && name.touched"
+            />
+            @if (name.invalid && name.touched) {
+              <div class="invalid-feedback">
+                @if (name.errors?.['required']) {
+                  <span>File name is required.</span>
+                }
+                @if (name.errors?.['maxlength']) {
+                  <span>File name cannot exceed 255 characters.</span>
+                }
+              </div>
+            }
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="busy">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="busy">
+              @if (busy) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              }
+              Rename
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}

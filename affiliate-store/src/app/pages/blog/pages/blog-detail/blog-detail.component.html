@@ -1,0 +1,124 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-blog-detail-skeleton-hero mb-4"></div>
+    <div class="skeleton-block app-blog-detail-skeleton-line mb-2"></div>
+    <div class="skeleton-block app-blog-detail-skeleton-line mb-4" style="width: 60%"></div>
+    <div class="skeleton-block app-blog-detail-skeleton-block"></div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this article. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (blog) {
+  <app-blog-hero [blog]="blog"></app-blog-hero>
+
+  <div class="container py-4">
+    <app-breadcrumb [items]="breadcrumbItems" class="d-block mb-4"></app-breadcrumb>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="app-blog-detail-section app-blog-detail-section-first d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <app-blog-author
+            [authorName]="blog.authorName"
+            [publishedAt]="blog.publishedAt"
+            [updatedAt]="blog.updatedAt"
+            [readingTimeMinutes]="blog.readingTimeMinutes"
+          ></app-blog-author>
+          <app-social-share [url]="shareUrl" [title]="blog.title"></app-social-share>
+        </div>
+
+        <div class="app-blog-detail-section d-lg-none">
+          <app-blog-table-of-contents [entries]="tocEntries"></app-blog-table-of-contents>
+        </div>
+
+        <div class="app-blog-detail-section">
+          <app-blog-content [content]="blog.content" (tocGenerated)="onTocGenerated($event)"></app-blog-content>
+        </div>
+
+        @if (blog.tags.length > 0) {
+          <div class="app-blog-detail-section">
+            <app-blog-tags [tags]="blog.tags"></app-blog-tags>
+          </div>
+        }
+
+        @if (relatedProducts.length > 0) {
+          <div class="app-blog-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Products</h2>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+              @for (product of relatedProducts; track product.id) {
+                <div class="col">
+                  <app-product-card-compact [product]="product"></app-product-card-compact>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (relatedBuyingGuides.length > 0) {
+          <div class="app-blog-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Buying Guides</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+              @for (item of relatedBuyingGuides; track item.id) {
+                <div class="col">
+                  <app-content-card [item]="item" routePrefix="/buying-guide" readLabel="Read Guide"></app-content-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (relatedComparisons.length > 0) {
+          <div class="app-blog-detail-section">
+            <h2 class="h4 fw-bold mb-3">Related Comparisons</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+              @for (item of relatedComparisons; track item.id) {
+                <div class="col">
+                  <app-content-card [item]="item" routePrefix="/comparison" readLabel="Read Comparison"></app-content-card>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (blog.faqs.length > 0) {
+          <div class="app-blog-detail-section">
+            <h2 class="h4 fw-bold mb-3">Frequently Asked Questions</h2>
+            <app-faq-accordion [faqs]="blog.faqs" accordionId="blogFaqAccordion"></app-faq-accordion>
+          </div>
+        }
+
+        <div class="app-blog-detail-section">
+          <app-related-blogs [blogs]="relatedBlogs"></app-related-blogs>
+        </div>
+      </div>
+
+      <div class="col-lg-4 d-none d-lg-block">
+        <div class="app-blog-detail-sidebar">
+          <div class="mb-3">
+            <app-blog-table-of-contents [entries]="tocEntries"></app-blog-table-of-contents>
+          </div>
+
+          @if (blog.relatedCategories.length > 0) {
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Related Categories</h2>
+                <div class="d-flex flex-wrap gap-2">
+                  @for (category of blog.relatedCategories; track category.id) {
+                    <a [routerLink]="['/category', category.slug]" class="app-blog-detail-category-chip">
+                      {{ category.name }}
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-newsletter></app-newsletter>
+}

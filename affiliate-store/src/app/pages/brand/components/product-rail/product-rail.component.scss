@@ -1,0 +1,17 @@
+.app-product-rail-item {
+  flex: 0 0 auto;
+  width: 200px;
+}
+
+.app-product-rail-track {
+  padding-bottom: 0.5rem;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+  }
+}

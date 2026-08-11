@@ -1,0 +1,33 @@
+<h2 class="h6 mb-2">SEO Score</h2>
+
+@if (loading) {
+  <app-loading-spinner message="Calculating score..."></app-loading-spinner>
+} @else if (!score) {
+  <div class="alert alert-light border d-flex align-items-center gap-2 mb-0">
+    <i class="bi bi-info-circle text-primary"></i>
+    <span>Save this record to calculate its SEO score.</span>
+  </div>
+} @else {
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <div class="display-6 fw-bold">{{ score.score }}</div>
+    <div>
+      <span class="badge fs-6" [ngClass]="barClass">Grade {{ score.grade }}</span>
+    </div>
+  </div>
+  <div class="progress mb-3" role="progressbar" [attr.aria-valuenow]="score.score" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+    <div class="progress-bar" [ngClass]="barClass" [style.width.%]="score.score"></div>
+  </div>
+
+  <ul class="list-group list-group-flush">
+    @for (check of score.checks; track check.rule) {
+      <li class="list-group-item d-flex justify-content-between align-items-start px-0">
+        <div>
+          <i class="bi me-2" [class.bi-check-circle-fill]="check.passed" [class.text-success]="check.passed" [class.bi-x-circle-fill]="!check.passed" [class.text-danger]="!check.passed"></i>
+          <span class="fw-semibold">{{ check.rule }}</span>
+          <div class="text-muted small ms-4">{{ check.message }}</div>
+        </div>
+        <span class="badge text-bg-light border">{{ check.weight }} pts</span>
+      </li>
+    }
+  </ul>
+}

@@ -1,0 +1,62 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-category-detail-skeleton-hero mb-4"></div>
+    <div class="skeleton-block app-category-detail-skeleton-line mb-2"></div>
+    <div class="skeleton-block app-category-detail-skeleton-line mb-4" style="width: 60%"></div>
+    <div class="skeleton-block app-category-detail-skeleton-block"></div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this category. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (page) {
+  <div class="container pt-4">
+    <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+  </div>
+
+  @for (section of orderedSections; track section.displayOrder) {
+    @if (section.sectionType === 'HERO_BANNER') {
+      <app-category-hero-banner [section]="section"></app-category-hero-banner>
+    } @else {
+      <div class="container app-category-detail-section">
+        @switch (section.sectionType) {
+          @case ('FEATURED_PRODUCTS') {
+            <app-category-featured-products [section]="section"></app-category-featured-products>
+          }
+          @case ('TRENDING_PRODUCTS') {
+            <app-category-trending-products [section]="section"></app-category-trending-products>
+          }
+          @case ('TOP_CATEGORIES') {
+            <app-category-top-categories [section]="section"></app-category-top-categories>
+          }
+          @case ('POPULAR_BRANDS') {
+            <app-category-popular-brands [section]="section"></app-category-popular-brands>
+          }
+          @case ('LATEST_BLOGS') {
+            <app-category-latest-blogs [section]="section"></app-category-latest-blogs>
+          }
+          @case ('BUYING_GUIDES') {
+            <app-category-buying-guides [section]="section"></app-category-buying-guides>
+          }
+          @case ('COMPARISONS') {
+            <app-category-comparisons [section]="section"></app-category-comparisons>
+          }
+          @case ('PRODUCT_GRID') {
+            <app-category-product-grid [slug]="slug" [filters]="filters"></app-category-product-grid>
+          }
+          @case ('SEO_CONTENT') {
+            <app-category-seo-content [section]="section"></app-category-seo-content>
+          }
+          @case ('FAQ') {
+            <app-category-faq [section]="section"></app-category-faq>
+          }
+        }
+      </div>
+    }
+  }
+
+  <app-newsletter></app-newsletter>
+}

@@ -1,0 +1,12 @@
+@if (score != null) {
+  <div class="app-comparison-score">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <span class="small fw-semibold">{{ label }}</span>
+      <span class="small text-body-secondary">{{ score }}/10</span>
+    </div>
+    <div class="progress app-comparison-score-bar" role="progressbar" [attr.aria-label]="label + ' score'"
+         [attr.aria-valuenow]="score" aria-valuemin="0" aria-valuemax="10">
+      <div class="progress-bar" [style.width.%]="percent"></div>
+    </div>
+  </div>
+}

@@ -1,0 +1,181 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/settings">Settings</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ isEditMode ? 'Edit' : 'Add' }}</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/settings/list">
+      <i class="bi bi-arrow-left"></i> Back to All Settings
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading setting..."></app-loading-spinner>
+  } @else {
+    <div class="card">
+      <div class="card-header">
+        <h1 class="h5 mb-0">{{ isEditMode ? 'Edit Setting' : 'Add Setting' }}</h1>
+      </div>
+      <div class="card-body">
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2">{{ errorMessage }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="settingGroupName" class="form-label">Group <span class="text-danger">*</span></label>
+              <input
+                id="settingGroupName"
+                type="text"
+                class="form-control"
+                list="settingGroupOptions"
+                formControlName="settingGroupName"
+                [class.is-invalid]="settingGroupName.invalid && settingGroupName.touched"
+              />
+              <datalist id="settingGroupOptions">
+                @for (group of groupOptions; track group.id) {
+                  <option [value]="group.groupName"></option>
+                }
+              </datalist>
+              @if (settingGroupName.invalid && settingGroupName.touched) {
+                <div class="invalid-feedback">Group is required.</div>
+              }
+              <div class="form-text">Pick an existing group or type a new name - it's created automatically.</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="settingKey" class="form-label">Key <span class="text-danger">*</span></label>
+              <input
+                id="settingKey"
+                type="text"
+                class="form-control font-monospace"
+                placeholder="e.g. email.smtp_host"
+                formControlName="settingKey"
+                [class.is-invalid]="settingKey.invalid && settingKey.touched"
+              />
+              @if (settingKey.invalid && settingKey.touched) {
+                <div class="invalid-feedback">
+                  @if (settingKey.errors?.['pattern']) {
+                    <span>Use lowercase letters, numbers, dots and underscores only.</span>
+                  }
+                  @if (settingKey.errors?.['required']) {
+                    <span>Key is required.</span>
+                  }
+                </div>
+              }
+              @if (isEditMode) {
+                <div class="form-text">The key identifies this setting and can't be changed.</div>
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="settingLabel" class="form-label">Label <span class="text-danger">*</span></label>
+            <input
+              id="settingLabel"
+              type="text"
+              class="form-control"
+              formControlName="settingLabel"
+              [class.is-invalid]="settingLabel.invalid && settingLabel.touched"
+            />
+            @if (settingLabel.invalid && settingLabel.touched) {
+              <div class="invalid-feedback">Label is required.</div>
+            }
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label for="settingType" class="form-label">Type</label>
+              <select id="settingType" class="form-select" formControlName="settingType">
+                @for (type of typeOptions; track type) {
+                  <option [value]="type">{{ type }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="displayOrder" class="form-label">Display Order</label>
+              <input id="displayOrder" type="number" min="0" class="form-control" formControlName="displayOrder" />
+            </div>
+            <div class="col-md-4 mb-3 d-flex align-items-end">
+              <div class="form-check form-switch me-3">
+                <input id="required" type="checkbox" class="form-check-input" formControlName="required" role="switch" />
+                <label for="required" class="form-check-label">Required</label>
+              </div>
+              <div class="form-check form-switch me-3">
+                <input id="editable" type="checkbox" class="form-check-input" formControlName="editable" role="switch" />
+                <label for="editable" class="form-check-label">Editable</label>
+              </div>
+              <div class="form-check form-switch">
+                <input id="encrypted" type="checkbox" class="form-check-input" formControlName="encrypted" role="switch" />
+                <label for="encrypted" class="form-check-label">Encrypted</label>
+              </div>
+            </div>
+          </div>
+
+          @if (isEditMode && isEncrypted) {
+            <div class="alert alert-light border d-flex justify-content-between align-items-center py-2 mb-3">
+              <span><i class="bi bi-shield-lock me-1"></i>This setting's stored value is encrypted and hidden.</span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onToggleChangeSecret()">
+                {{ changeSecretValue ? 'Cancel' : 'Change value' }}
+              </button>
+            </div>
+          }
+
+          @if (!isEditMode || !isEncrypted || changeSecretValue) {
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="settingValueInput" class="form-label">Value</label>
+                <app-setting-value-field
+                  [control]="settingValueControl"
+                  [type]="form.value.settingType"
+                  inputId="settingValueInput"
+                  [placeholder]="form.value.placeholder"
+                >
+                </app-setting-value-field>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="defaultValueInput" class="form-label">Default Value</label>
+                <app-setting-value-field
+                  [control]="defaultValueControl"
+                  [type]="form.value.settingType"
+                  inputId="defaultValueInput"
+                >
+                </app-setting-value-field>
+                <div class="form-text">Restored by "Reset to default" in the All Settings list.</div>
+              </div>
+            </div>
+          } @else {
+            <div class="alert alert-light border small mb-3">
+              Value and default value are hidden while editing an encrypted setting - click "Change value" above to set a new secret.
+            </div>
+          }
+
+          <div class="mb-3">
+            <label for="placeholder" class="form-label">Placeholder <span class="text-muted">(optional)</span></label>
+            <input id="placeholder" type="text" class="form-control" formControlName="placeholder" />
+          </div>
+
+          <div class="mb-4">
+            <label for="helpText" class="form-label">Help Text <span class="text-muted">(optional)</span></label>
+            <textarea id="helpText" class="form-control" rows="2" formControlName="helpText"></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" [disabled]="saving">
+              @if (saving) {
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              }
+              {{ isEditMode ? 'Save Changes' : 'Create Setting' }}
+            </button>
+            <button type="button" class="btn btn-outline-secondary" [disabled]="saving" (click)="onCancel()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,74 @@
+<form [formGroup]="form" class="mb-3">
+  <div class="row g-2 align-items-center mb-2">
+    <div class="col-12 col-md-4">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by name, description or SKU..."
+          formControlName="keyword"
+          aria-label="Search products"
+        />
+      </div>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="categoryId" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        @for (category of categoryOptions; track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="brandId" aria-label="Filter by brand">
+        <option value="all">All brands</option>
+        @for (brand of brandOptions; track brand.id) {
+          <option [value]="brand.id">{{ brand.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="status" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="published" aria-label="Filter by publish state">
+        <option value="all">All publish states</option>
+        <option value="published">Published</option>
+        <option value="draft">Draft</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-2 align-items-center">
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="featured" aria-label="Filter by featured">
+        <option value="all">All products</option>
+        <option value="featured">Featured</option>
+        <option value="not-featured">Not featured</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <input type="number" min="0" class="form-control" placeholder="Min price" formControlName="minPrice" aria-label="Minimum price" />
+    </div>
+
+    <div class="col-6 col-md-2">
+      <input type="number" min="0" class="form-control" placeholder="Max price" formControlName="maxPrice" aria-label="Maximum price" />
+    </div>
+
+    <div class="col-6 col-md-2">
+      <button type="button" class="btn btn-outline-secondary w-100" (click)="onClear()" title="Clear filters">
+        <i class="bi bi-x-circle me-1"></i> Clear
+      </button>
+    </div>
+  </div>
+</form>

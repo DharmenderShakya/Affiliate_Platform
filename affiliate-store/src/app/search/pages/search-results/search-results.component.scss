@@ -1,0 +1,17 @@
+.app-search-skeleton {
+  height: 320px;
+  border-radius: 0.5rem;
+}
+
+.app-search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 992px) {
+  .app-search-backdrop {
+    display: none;
+  }
+}

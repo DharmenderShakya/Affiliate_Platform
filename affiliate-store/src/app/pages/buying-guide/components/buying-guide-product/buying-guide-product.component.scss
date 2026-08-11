@@ -1,0 +1,35 @@
+@import 'variables';
+
+.app-buying-guide-product {
+  border-radius: $border-radius-lg;
+  scroll-margin-top: 88px;
+}
+
+.app-buying-guide-product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border-radius: $border-radius;
+  background-color: #f8f9fa;
+
+  &-fallback {
+    color: $primary;
+    font-size: 2rem;
+  }
+}
+
+.app-buying-guide-product-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.app-buying-guide-product-score {
+  font-weight: 600;
+  color: $primary;
+}
+
+.app-buying-guide-product-note {
+  color: $body-color;
+  font-size: 0.9rem;
+}

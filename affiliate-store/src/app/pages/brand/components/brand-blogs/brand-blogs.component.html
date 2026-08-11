@@ -1,0 +1,12 @@
+@if (posts.length > 0) {
+  <section class="app-brand-blogs">
+    <h2 class="h5 fw-bold mb-3">From the Blog</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (post of posts; track post.id) {
+        <div class="col">
+          <app-content-card [item]="post" routePrefix="/blog" readLabel="Read More"></app-content-card>
+        </div>
+      }
+    </div>
+  </section>
+}

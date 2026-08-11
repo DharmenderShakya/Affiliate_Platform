@@ -1,0 +1,38 @@
+<form [formGroup]="form" class="row g-2 align-items-center mb-3">
+  <div class="col-12 col-md-5">
+    <div class="input-group">
+      <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by name or slug..."
+        formControlName="search"
+        aria-label="Search categories"
+      />
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <select class="form-select" formControlName="status" aria-label="Filter by status">
+      <option value="all">All statuses</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <select class="form-select" formControlName="parentId" aria-label="Filter by parent category">
+      <option value="all">All parents</option>
+      <option value="">Top-level only</option>
+      @for (parent of parentOptions; track parent.id) {
+        <option [value]="parent.id">{{ parent.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-12 col-md-1 d-grid">
+    <button type="button" class="btn btn-outline-secondary" (click)="onClear()" title="Clear filters">
+      <i class="bi bi-x-circle"></i>
+    </button>
+  </div>
+</form>

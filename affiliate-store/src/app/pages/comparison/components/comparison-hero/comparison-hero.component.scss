@@ -1,0 +1,65 @@
+@import 'variables';
+
+.app-comparison-hero {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+
+  &-banner {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+
+    &-fallback {
+      background: linear-gradient(135deg, $primary 0%, darken($primary, 15%) 100%);
+    }
+  }
+
+  &-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.65) 100%);
+  }
+
+  &-content {
+    position: relative;
+    padding: 2.5rem 1rem;
+  }
+
+  &-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+  }
+
+  &-excerpt {
+    max-width: 720px;
+    font-size: 1.05rem;
+  }
+
+  &-category {
+    text-decoration: none;
+  }
+
+  &-vs {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+}
+
+.app-comparison-hero-product {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-radius: 50rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+}
+
+.app-comparison-hero-product-image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 2px;
+}

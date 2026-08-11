@@ -1,0 +1,50 @@
+<div class="app-global-search position-relative">
+  <form class="input-group" role="search" (ngSubmit)="submit()">
+    <span class="input-group-text bg-white border-end-0">
+      @if (suggestionsLoading) {
+        <span class="spinner-border spinner-border-sm text-secondary" role="status" aria-hidden="true"></span>
+      } @else {
+        <i class="bi bi-search"></i>
+      }
+    </span>
+    <input
+      type="search"
+      class="form-control border-start-0"
+      [class.border-end-0]="!!queryControl.value"
+      role="combobox"
+      [formControl]="queryControl"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeydown($event)"
+      placeholder="Search products, brands, categories, blogs…"
+      aria-label="Search the store"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="isOpen"
+      aria-controls="globalSearchListbox"
+      [attr.aria-activedescendant]="activeIndex >= 0 ? 'global-search-option-' + activeIndex : null"
+      autocomplete="off"
+    />
+    @if (queryControl.value) {
+      <button type="button" class="btn btn-outline-secondary border-start-0" (click)="clear()" aria-label="Clear search">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    }
+    <button class="btn btn-primary" type="submit" aria-label="Search">
+      <i class="bi bi-search d-lg-none"></i>
+      <span class="d-none d-lg-inline">Search</span>
+    </button>
+  </form>
+
+  @if (isOpen && (suggestions.length > 0 || recentSearches.length > 0 || suggestionsLoading || queryControl.value.trim().length >= 2)) {
+    <app-search-suggestions
+      [suggestions]="suggestions"
+      [recentSearches]="recentSearches"
+      [loading]="suggestionsLoading"
+      [query]="queryControl.value"
+      [activeIndex]="activeIndex"
+      (suggestionSelected)="selectSuggestion($event)"
+      (recentSelected)="selectRecent($event)"
+      (recentCleared)="clearRecent()"
+    ></app-search-suggestions>
+  }
+</div>

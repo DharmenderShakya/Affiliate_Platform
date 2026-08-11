@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h6 mb-0">Sections</h2>
+  @if (!addFormVisible && !editingSectionId) {
+    <button type="button" class="btn btn-sm btn-outline-primary" (click)="onOpenAddForm()">
+      <i class="bi bi-plus-lg me-1"></i> Add Section
+    </button>
+  }
+</div>
+
+@if (addFormVisible || editingSectionId) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card card-body mb-3">
+    <div class="row g-2">
+      <div class="col-md-9">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" formControlName="title" />
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Display order</label>
+        <input type="number" min="0" class="form-control" formControlName="displayOrder" />
+      </div>
+      <div class="col-12">
+        <label class="form-label">Content</label>
+        <textarea class="form-control" rows="4" formControlName="content"></textarea>
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button type="submit" class="btn btn-primary btn-sm" [disabled]="busy">
+        @if (busy) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        }
+        {{ editingSectionId ? 'Save' : 'Add' }}
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="busy" (click)="onCancel()">Cancel</button>
+    </div>
+  </form>
+}
+
+@if (sortedSections.length > 1) {
+  <div class="form-text mb-2"><i class="bi bi-info-circle me-1"></i>Drag sections by the handle to reorder them.</div>
+}
+
+<div class="list-group">
+  @for (section of sortedSections; track section.id; let i = $index) {
+    <div
+      class="list-group-item"
+      [class.opacity-50]="busy"
+      draggable="true"
+      (dragstart)="onDragStart(i)"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop(i)"
+    >
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="d-flex align-items-start gap-2">
+          <i class="bi bi-grip-vertical text-muted mt-1" style="cursor: grab;" title="Drag to reorder"></i>
+          <div>
+            <div class="fw-semibold">{{ section.title }}</div>
+            <div class="text-muted small" style="white-space: pre-wrap;">{{ section.content }}</div>
+          </div>
+        </div>
+        <div class="btn-group btn-group-sm">
+          <button type="button" class="btn btn-outline-primary" [disabled]="busy" (click)="onEdit(section)">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button type="button" class="btn btn-outline-danger" [disabled]="busy" (click)="onRemove(section)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="list-group-item text-center text-muted py-4">
+      <i class="bi bi-layout-text-window-reverse fs-3 d-block mb-2"></i>
+      No sections yet. Add sections like "How We Tested", "Pros &amp; Cons" or "Final Verdict".
+    </div>
+  }
+</div>

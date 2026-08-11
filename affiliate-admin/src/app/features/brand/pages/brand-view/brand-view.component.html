@@ -1,0 +1,63 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" (click)="onBack()">
+      <i class="bi bi-arrow-left"></i> Back to Brands
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading brand..."></app-loading-spinner>
+  } @else if (!brand) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h1 class="h5 mb-0">{{ brand.name }}</h1>
+        <div class="d-flex align-items-center gap-2">
+          <app-status-badge [active]="brand.active"></app-status-badge>
+          <button type="button" class="btn btn-primary btn-sm" (click)="onEdit()">
+            <i class="bi bi-pencil me-1"></i> Edit
+          </button>
+        </div>
+      </div>
+
+      @if (brand.bannerUrl) {
+        <img [src]="brand.bannerUrl" [alt]="brand.name + ' banner'" class="w-100" style="max-height: 220px; object-fit: cover;" />
+      }
+
+      <div class="card-body">
+        @if (brand.logoUrl) {
+          <img [src]="brand.logoUrl" [alt]="brand.name + ' logo'" class="img-thumbnail mb-3" style="max-height: 100px;" />
+        }
+
+        <dl class="row mb-0">
+          <dt class="col-sm-3">Slug</dt>
+          <dd class="col-sm-9">{{ brand.slug }}</dd>
+
+          <dt class="col-sm-3">Description</dt>
+          <dd class="col-sm-9">{{ brand.description ?? '—' }}</dd>
+
+          <dt class="col-sm-3">Website</dt>
+          <dd class="col-sm-9">
+            @if (brand.websiteUrl) {
+              <a [href]="brand.websiteUrl" target="_blank" rel="noopener noreferrer">
+                {{ brand.websiteUrl }} <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            } @else {
+              —
+            }
+          </dd>
+
+          <dt class="col-sm-3">Display order</dt>
+          <dd class="col-sm-9">{{ brand.displayOrder }}</dd>
+
+          <dt class="col-sm-3">Created</dt>
+          <dd class="col-sm-9">{{ brand.createdAt | date: 'medium' }}</dd>
+
+          <dt class="col-sm-3">Last updated</dt>
+          <dd class="col-sm-9">{{ brand.updatedAt | date: 'medium' }}</dd>
+        </dl>
+      </div>
+    </div>
+  }
+</div>

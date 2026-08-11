@@ -1,0 +1,23 @@
+<article class="app-content-card card h-100 border-0 shadow-sm">
+  @if (item.imageUrl) {
+    <img [src]="item.imageUrl" [alt]="item.title" loading="lazy" class="app-content-card-image" />
+  } @else {
+    <div class="app-content-card-image app-content-card-image-placeholder d-flex align-items-center justify-content-center">
+      <i class="bi bi-file-earmark-text text-body-secondary fs-1"></i>
+    </div>
+  }
+
+  <div class="card-body d-flex flex-column">
+    <h3 class="h6 fw-semibold mb-2">
+      <a [routerLink]="[routePrefix, item.slug]" class="text-body text-decoration-none">{{ item.title }}</a>
+    </h3>
+
+    @if (item.excerpt) {
+      <p class="small text-body-secondary app-content-card-excerpt mb-3">{{ item.excerpt }}</p>
+    }
+
+    <a [routerLink]="[routePrefix, item.slug]" class="mt-auto link-primary text-decoration-none small fw-semibold">
+      {{ readLabel }} <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,118 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-comparison-detail-skeleton-hero mb-4"></div>
+    <div class="skeleton-block app-comparison-detail-skeleton-line mb-2"></div>
+    <div class="skeleton-block app-comparison-detail-skeleton-line mb-4" style="width: 60%"></div>
+    <div class="skeleton-block app-comparison-detail-skeleton-block"></div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this comparison. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (comparison) {
+  <app-comparison-hero [comparison]="comparison"></app-comparison-hero>
+
+  <div class="container py-4">
+    <app-breadcrumb [items]="breadcrumbItems" class="d-block mb-4"></app-breadcrumb>
+
+    @if (comparison.sections.length > 0) {
+      <div class="app-comparison-detail-section">
+        @for (section of comparison.sections; track trackBySectionId($index, section)) {
+          <section class="app-comparison-detail-content-block mb-4">
+            <h2 class="h4 fw-bold mb-3">{{ section.title }}</h2>
+            <div class="app-comparison-detail-content-body" [innerHTML]="section.content"></div>
+          </section>
+        }
+      </div>
+    }
+
+    @if (comparison.products.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3"><i class="bi bi-table me-2 text-primary"></i>Product Comparison Table</h2>
+        <app-comparison-table [products]="comparison.products" [attributes]="comparison.attributes"></app-comparison-table>
+      </div>
+    }
+
+    <div class="app-comparison-detail-section">
+      <app-comparison-winner [winner]="comparison.winner" [products]="comparison.products"></app-comparison-winner>
+    </div>
+
+    @if (comparison.products.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3"><i class="bi bi-hand-thumbs-up me-2 text-primary"></i>Pros &amp; Cons</h2>
+        <div class="d-flex flex-column gap-4">
+          @for (view of comparison.products; track trackByProductId($index, view)) {
+            <app-comparison-pros-cons [view]="view"></app-comparison-pros-cons>
+          }
+        </div>
+      </div>
+    }
+
+    @if (comparison.faqs.length > 0) {
+      <div class="app-comparison-detail-section">
+        <app-comparison-faq [faqs]="comparison.faqs"></app-comparison-faq>
+      </div>
+    }
+
+    @if (comparison.relatedProducts.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3">Related Products</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+          @for (product of comparison.relatedProducts; track product.id) {
+            <div class="col">
+              <app-product-card-compact [product]="product"></app-product-card-compact>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="app-comparison-detail-section">
+      <app-related-comparisons [comparisons]="relatedComparisons"></app-related-comparisons>
+    </div>
+
+    @if (relatedBuyingGuides.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3">Related Buying Guides</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          @for (item of relatedBuyingGuides; track item.id) {
+            <div class="col">
+              <app-content-card [item]="item" routePrefix="/buying-guide" readLabel="Read Guide"></app-content-card>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (relatedBlogs.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3">Latest Articles</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          @for (item of relatedBlogs; track item.id) {
+            <div class="col">
+              <app-content-card [item]="item" routePrefix="/blog" readLabel="Read More"></app-content-card>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (comparison.relatedCategories.length > 0) {
+      <div class="app-comparison-detail-section">
+        <h2 class="h4 fw-bold mb-3">Related Categories</h2>
+        <div class="d-flex flex-wrap gap-2">
+          @for (category of comparison.relatedCategories; track category.id) {
+            <a [routerLink]="['/category', category.slug]" class="app-comparison-detail-category-chip">
+              {{ category.name }}
+            </a>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <app-newsletter></app-newsletter>
+}

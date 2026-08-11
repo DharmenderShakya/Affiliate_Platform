@@ -1,0 +1,174 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-8 mb-3">
+      <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [class.is-invalid]="name.invalid && name.touched"
+      />
+      @if (name.invalid && name.touched) {
+        <div class="invalid-feedback">
+          @if (name.errors?.['required']) {
+            <span>Name is required.</span>
+          }
+          @if (name.errors?.['maxlength']) {
+            <span>Name cannot exceed 150 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="slug" class="form-label">Slug <span class="text-muted">(optional)</span></label>
+      <input
+        id="slug"
+        type="text"
+        class="form-control"
+        placeholder="auto-generated from name"
+        formControlName="slug"
+        [class.is-invalid]="slug.invalid && slug.touched"
+      />
+      @if (slug.invalid && slug.touched) {
+        <div class="invalid-feedback">
+          @if (slug.errors?.['pattern']) {
+            <span>Use lowercase letters, numbers and hyphens only.</span>
+          }
+          @if (slug.errors?.['maxlength']) {
+            <span>Slug cannot exceed 180 characters.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description <span class="text-muted">(optional)</span></label>
+    <textarea
+      id="description"
+      class="form-control"
+      rows="3"
+      formControlName="description"
+      [class.is-invalid]="description.invalid && description.touched"
+    ></textarea>
+    @if (description.invalid && description.touched) {
+      <div class="invalid-feedback">Description cannot exceed 1000 characters.</div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="logoUrl" class="form-label">Logo URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="logoUrl"
+        type="text"
+        class="form-control"
+        placeholder="https://example.com/logo.png"
+        formControlName="logoUrl"
+        [class.is-invalid]="logoUrl.invalid && logoUrl.touched"
+      />
+      @if (logoUrl.invalid && logoUrl.touched) {
+        <div class="invalid-feedback">
+          @if (logoUrl.errors?.['pattern']) {
+            <span>Must be a valid image URL (.jpg, .jpeg, .png, .gif, .svg, .webp).</span>
+          }
+          @if (logoUrl.errors?.['maxlength']) {
+            <span>Logo URL cannot exceed 500 characters.</span>
+          }
+        </div>
+      }
+      @if (logoUrl.value && !logoUrl.invalid) {
+        <img [src]="logoUrl.value" alt="Logo preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="bannerUrl" class="form-label">Banner URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="bannerUrl"
+        type="text"
+        class="form-control"
+        placeholder="https://example.com/banner.jpg"
+        formControlName="bannerUrl"
+        [class.is-invalid]="bannerUrl.invalid && bannerUrl.touched"
+      />
+      @if (bannerUrl.invalid && bannerUrl.touched) {
+        <div class="invalid-feedback">
+          @if (bannerUrl.errors?.['pattern']) {
+            <span>Must be a valid image URL (.jpg, .jpeg, .png, .gif, .svg, .webp).</span>
+          }
+          @if (bannerUrl.errors?.['maxlength']) {
+            <span>Banner URL cannot exceed 500 characters.</span>
+          }
+        </div>
+      }
+      @if (bannerUrl.value && !bannerUrl.invalid) {
+        <img [src]="bannerUrl.value" alt="Banner preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+      }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="websiteUrl" class="form-label">Website URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="websiteUrl"
+        type="text"
+        class="form-control"
+        placeholder="https://example.com"
+        formControlName="websiteUrl"
+        [class.is-invalid]="websiteUrl.invalid && websiteUrl.touched"
+      />
+      @if (websiteUrl.invalid && websiteUrl.touched) {
+        <div class="invalid-feedback">
+          @if (websiteUrl.errors?.['pattern']) {
+            <span>Enter a valid URL starting with http:// or https://.</span>
+          }
+          @if (websiteUrl.errors?.['maxlength']) {
+            <span>Website URL cannot exceed 500 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="displayOrder" class="form-label">Display order</label>
+      <input
+        id="displayOrder"
+        type="number"
+        min="0"
+        class="form-control"
+        formControlName="displayOrder"
+        [class.is-invalid]="displayOrder.invalid && displayOrder.touched"
+      />
+      @if (displayOrder.invalid && displayOrder.touched) {
+        <div class="invalid-feedback">Display order must be 0 or greater.</div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3 d-flex align-items-end">
+      <div class="form-check form-switch">
+        <input id="active" type="checkbox" class="form-check-input" formControlName="active" role="switch" />
+        <label for="active" class="form-check-label">Active</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      @if (submitting) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save
+    </button>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="submitting" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</form>

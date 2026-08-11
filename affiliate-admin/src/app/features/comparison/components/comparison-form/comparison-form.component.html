@@ -1,0 +1,179 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-8 mb-3">
+      <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+      <input
+        id="title"
+        type="text"
+        class="form-control"
+        formControlName="title"
+        [class.is-invalid]="title.invalid && title.touched"
+      />
+      @if (title.invalid && title.touched) {
+        <div class="invalid-feedback">
+          @if (title.errors?.['required']) {
+            <span>Title is required.</span>
+          }
+          @if (title.errors?.['maxlength']) {
+            <span>Title cannot exceed 250 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label for="slug" class="form-label">Slug <span class="text-muted">(optional)</span></label>
+      <input
+        id="slug"
+        type="text"
+        class="form-control"
+        placeholder="auto-generated from title"
+        formControlName="slug"
+        [class.is-invalid]="slug.invalid && slug.touched"
+      />
+      @if (slug.invalid && slug.touched) {
+        <div class="invalid-feedback">
+          @if (slug.errors?.['pattern']) {
+            <span>Use lowercase letters, numbers and hyphens only.</span>
+          }
+          @if (slug.errors?.['maxlength']) {
+            <span>Slug cannot exceed 280 characters.</span>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="excerpt" class="form-label">Excerpt <span class="text-muted">(optional)</span></label>
+    <textarea
+      id="excerpt"
+      class="form-control"
+      rows="2"
+      formControlName="excerpt"
+      [class.is-invalid]="excerpt.invalid && excerpt.touched"
+    ></textarea>
+    @if (excerpt.invalid && excerpt.touched) {
+      <div class="invalid-feedback">Excerpt cannot exceed 500 characters.</div>
+    }
+  </div>
+
+  @if (comparison?.authorName) {
+    <div class="mb-3">
+      <label class="form-label d-block">Author</label>
+      <span class="form-control-plaintext py-0 text-muted">
+        <i class="bi bi-person me-1"></i>{{ comparison?.authorName }}
+        <span class="small">(set automatically from the creator; not editable)</span>
+      </span>
+    </div>
+  }
+
+  <div class="mb-3">
+    <label for="content" class="form-label">Introduction <span class="text-danger">*</span></label>
+    <textarea
+      id="content"
+      class="form-control"
+      rows="10"
+      formControlName="content"
+      [class.is-invalid]="content.invalid && content.touched"
+    ></textarea>
+    @if (content.invalid && content.touched) {
+      <div class="invalid-feedback">Introduction is required.</div>
+    }
+    <div class="form-text">
+      This is the comparison's opening narrative and body copy. Compared products, the comparison table and the
+      winner recommendation are managed from the comparison's detail page after saving.
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="categoryId" class="form-label">Category</label>
+      <select id="categoryId" class="form-select" formControlName="categoryId" [disabled]="loadingOptions">
+        <option [ngValue]="null">None</option>
+        @for (category of categoryOptions; track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label for="featuredImageUrl" class="form-label">Featured image URL <span class="text-muted">(optional)</span></label>
+      <input
+        id="featuredImageUrl"
+        type="text"
+        class="form-control"
+        formControlName="featuredImageUrl"
+        [class.is-invalid]="featuredImageUrl.invalid && featuredImageUrl.touched"
+      />
+      @if (featuredImageUrl.invalid && featuredImageUrl.touched) {
+        <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+      }
+      @if (featuredImageUrl.value && !featuredImageUrl.invalid) {
+        <img [src]="featuredImageUrl.value" alt="Preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label d-block">Tags <span class="text-muted">(optional)</span></label>
+    <div class="form-text mb-1">
+      Only tags already used on a published blog article are listed here (Comparisons share the same tag pool, but
+      have no tag catalog endpoint of their own).
+    </div>
+    @if (loadingOptions) {
+      <span class="text-muted small">Loading tags...</span>
+    } @else if (tagOptions.length === 0) {
+      <span class="text-muted small">No tags available yet.</span>
+    } @else {
+      <div class="d-flex flex-wrap gap-3">
+        @for (tag of tagOptions; track tag.tagId) {
+          <div class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [id]="'cmp-tag-' + tag.tagId"
+              [checked]="isTagSelected(tag.tagId)"
+              (change)="onTagToggle(tag.tagId, $any($event.target).checked)"
+            />
+            <label class="form-check-label" [for]="'cmp-tag-' + tag.tagId">{{ tag.tagName }}</label>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="form-check form-switch mb-4">
+    <input id="featured" type="checkbox" class="form-check-input" formControlName="featured" role="switch" />
+    <label for="featured" class="form-check-label">Featured</label>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting || savingDraft">
+      @if (submitting) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save
+    </button>
+    @if (showSaveAsDraft) {
+      <button
+        type="button"
+        class="btn btn-outline-warning"
+        [disabled]="submitting || savingDraft"
+        (click)="onSaveAsDraft()"
+      >
+        @if (savingDraft) {
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        }
+        Save as Draft
+      </button>
+    }
+    <button type="button" class="btn btn-outline-secondary" [disabled]="submitting || savingDraft" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</form>

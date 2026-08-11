@@ -1,0 +1,101 @@
+@import 'variables';
+
+.app-blog-content {
+  color: var(--bs-body-color);
+  line-height: 1.8;
+  font-size: 1.05rem;
+
+  // ::ng-deep - [innerHTML] content bypasses Angular's template compiler, so
+  // it never receives the emulated-encapsulation attribute a normal
+  // descendant selector relies on.
+  ::ng-deep {
+    h2,
+    h3,
+    h4 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      scroll-margin-top: 88px;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+    }
+
+    ul,
+    ol {
+      margin-bottom: 1.25rem;
+      padding-left: 1.75rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: $border-radius;
+      margin: 1.5rem 0;
+    }
+
+    a {
+      color: $primary;
+      text-decoration: underline;
+    }
+
+    blockquote {
+      border-left: 4px solid $primary;
+      background-color: rgba($primary, 0.05);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      border-radius: 0 $border-radius $border-radius 0;
+    }
+
+    table {
+      width: 100%;
+      margin: 1.5rem 0;
+      border-collapse: collapse;
+
+      th,
+      td {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 0.6rem 0.75rem;
+      }
+
+      th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+      }
+    }
+
+    pre {
+      background-color: #1e1e2f;
+      color: #f1f1f1;
+      padding: 1rem 1.25rem;
+      border-radius: $border-radius;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+
+    code {
+      background-color: rgba(0, 0, 0, 0.06);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.25rem;
+      font-size: 0.9em;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    video {
+      max-width: 100%;
+      border-radius: $border-radius;
+      margin: 1.5rem 0;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/categories">
+      <i class="bi bi-arrow-left"></i> Back to Categories
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading category..."></app-loading-spinner>
+  } @else if (!category) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <div class="card-header">
+        <h1 class="h5 mb-0">Edit Category</h1>
+      </div>
+      <div class="card-body">
+        <app-category-form
+          [category]="category"
+          [submitting]="submitting"
+          [serverError]="errorMessage"
+          (formSubmit)="onSubmit($event)"
+          (cancelled)="onCancel()"
+        >
+        </app-category-form>
+      </div>
+    </div>
+  }
+</div>

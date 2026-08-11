@@ -1,0 +1,22 @@
+@import 'variables';
+
+.app-brand-filter-list {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.app-brand-filter-item {
+  color: $body-color;
+  font-size: 0.9rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+
+  &:hover {
+    color: $primary;
+  }
+
+  &.active {
+    color: $primary;
+    font-weight: 600;
+  }
+}

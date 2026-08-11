@@ -1,0 +1,88 @@
+@if (loading) {
+  <div class="container py-4">
+    <div class="skeleton-block app-brand-detail-skeleton-hero mb-4"></div>
+    <div class="skeleton-block app-brand-detail-skeleton-line mb-2"></div>
+    <div class="skeleton-block app-brand-detail-skeleton-line mb-4" style="width: 60%"></div>
+    <div class="skeleton-block app-brand-detail-skeleton-block"></div>
+  </div>
+} @else if (error) {
+  <div class="container py-5">
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load this brand. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry()">Retry</button>
+    </div>
+  </div>
+} @else if (brand && detail) {
+  <app-brand-hero-banner [brand]="brand"></app-brand-hero-banner>
+
+  <div class="container py-4">
+    <app-breadcrumb [items]="breadcrumbItems" class="d-block mb-4"></app-breadcrumb>
+
+    <div class="app-brand-detail-section">
+      <app-brand-information [brand]="brand"></app-brand-information>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-statistics
+        [brand]="brand"
+        [productCount]="detail.productCount"
+        [categoryCount]="detail.categories.length"
+      ></app-brand-statistics>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-product-rail title="Featured Products" icon="bi-stars" [products]="detail.featuredProducts"></app-product-rail>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-product-rail title="Latest Products" icon="bi-clock-history" [products]="detail.latestProducts"></app-product-rail>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-product-rail title="Best Selling Products" icon="bi-graph-up-arrow" [products]="detail.bestSellingProducts"></app-product-rail>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-product-rail title="Top Rated Products" icon="bi-award" [products]="detail.topRatedProducts"></app-product-rail>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-product-grid [slug]="slug"></app-product-grid>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-categories [categories]="detail.categories"></app-brand-categories>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-buying-guides [guides]="buyingGuides"></app-brand-buying-guides>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-comparisons [comparisons]="comparisons"></app-brand-comparisons>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-blogs [posts]="blogs"></app-brand-blogs>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-related-brands [brands]="detail.relatedBrands"></app-related-brands>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-faq [faqs]="faqs"></app-brand-faq>
+    </div>
+
+    <div class="app-brand-detail-section">
+      <app-brand-reviews-section
+        [brand]="brand"
+        [expertReview]="detail.expertReview"
+        [prosAndCons]="detail.prosAndCons"
+        [slug]="slug"
+      ></app-brand-reviews-section>
+    </div>
+  </div>
+
+  <app-newsletter></app-newsletter>
+}

@@ -1,0 +1,40 @@
+<section class="py-5 bg-primary bg-gradient text-white">
+  <div class="container text-center py-3">
+    <h2 class="fw-bold mb-3">Never miss a deal</h2>
+    <p class="mb-4 opacity-75">Subscribe for curated deals, new buying guides and comparison drops.</p>
+
+    <form
+      class="app-newsletter-form d-flex justify-content-center gap-2 flex-wrap mx-auto"
+      novalidate
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+    >
+      <div class="app-newsletter-input-wrap text-start">
+        <input
+          type="email"
+          class="form-control"
+          [class.is-invalid]="emailControl.invalid && emailControl.touched"
+          formControlName="email"
+          placeholder="Enter your email"
+          aria-label="Email address for newsletter"
+        />
+        @if (emailControl.invalid && emailControl.touched) {
+          <div class="app-newsletter-feedback small mt-1">
+            @if (emailControl.hasError('required')) {
+              Email is required.
+            } @else if (emailControl.hasError('email')) {
+              Enter a valid email address.
+            }
+          </div>
+        }
+      </div>
+      <button class="btn btn-light text-primary fw-semibold" type="submit">Subscribe</button>
+    </form>
+
+    @if (state === 'success') {
+      <div class="alert alert-success app-newsletter-alert mx-auto mt-3 mb-0 py-2" role="status">
+        <i class="bi bi-check-circle-fill me-1"></i> You're subscribed! Watch your inbox for deals.
+      </div>
+    }
+  </div>
+</section>

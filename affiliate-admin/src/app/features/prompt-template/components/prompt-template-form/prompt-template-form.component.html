@@ -1,0 +1,104 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverError) {
+    <div class="alert alert-danger py-2" role="alert">{{ serverError }}</div>
+  }
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [class.is-invalid]="name.invalid && name.touched"
+      />
+      @if (name.invalid && name.touched) {
+        <div class="invalid-feedback">
+          @if (name.errors?.['required']) {
+            <span>Name is required.</span>
+          }
+          @if (name.errors?.['maxlength']) {
+            <span>Name cannot exceed 150 characters.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="contentType" class="form-label">Content Type <span class="text-danger">*</span></label>
+      <select id="contentType" class="form-select" formControlName="contentType">
+        @for (option of contentTypeOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <label for="providerType" class="form-label">Provider <span class="text-muted">(optional)</span></label>
+      <select id="providerType" class="form-select" formControlName="providerType">
+        <option value="">Any provider</option>
+        @for (type of providerTypeOptions; track type) {
+          <option [value]="type">{{ type }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label">Description <span class="text-muted">(optional)</span></label>
+    <textarea id="description" class="form-control" rows="2" formControlName="description"></textarea>
+  </div>
+
+  @if (showPromptText) {
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <label for="promptText" class="form-label">Prompt Text <span class="text-danger">*</span></label>
+        <span class="small text-muted" [class.text-danger]="promptText.value.length > 8000">{{ promptText.value.length }}/8000</span>
+      </div>
+      <textarea
+        id="promptText"
+        class="form-control font-monospace"
+        rows="10"
+        formControlName="promptText"
+        [class.is-invalid]="promptText.invalid && promptText.touched"
+      ></textarea>
+      @if (promptText.invalid && promptText.touched) {
+        <div class="invalid-feedback">
+          @if (promptText.errors?.['required']) {
+            <span>Prompt text is required.</span>
+          }
+          @if (promptText.errors?.['maxlength']) {
+            <span>Prompt text cannot exceed 8000 characters.</span>
+          }
+        </div>
+      }
+      <div class="form-text">This becomes version 1. Use the template's detail page afterward to add new versions.</div>
+    </div>
+  } @else {
+    <div class="alert alert-light border small mb-3">
+      <i class="bi bi-info-circle me-1"></i>Prompt text isn't edited here - open the template and add a new version instead.
+    </div>
+  }
+
+  <div class="d-flex gap-4 mb-4">
+    <div class="form-check form-switch">
+      <input id="active" type="checkbox" class="form-check-input" formControlName="active" role="switch" />
+      <label for="active" class="form-check-label">Active</label>
+    </div>
+    <div class="form-check form-switch">
+      <input id="defaultTemplate" type="checkbox" class="form-check-input" formControlName="defaultTemplate" role="switch" />
+      <label for="defaultTemplate" class="form-check-label">Default for this content type</label>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      @if (submitting) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save
+    </button>
+    <button type="button" class="btn btn-outline-secondary" [disabled]="submitting" (click)="onCancel()">Cancel</button>
+  </div>
+</form>

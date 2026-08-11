@@ -1,0 +1,11 @@
+.app-faq-accordion {
+  .accordion-button:not(.collapsed) {
+    color: inherit;
+    background-color: rgba(0, 0, 0, 0.03);
+    box-shadow: none;
+  }
+
+  .accordion-button:focus {
+    box-shadow: none;
+  }
+}

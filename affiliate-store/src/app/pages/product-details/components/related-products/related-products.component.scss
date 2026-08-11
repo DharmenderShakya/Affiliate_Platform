@@ -1,0 +1,47 @@
+@import 'variables';
+
+.app-related-products-item {
+  flex: 0 0 auto;
+  width: 220px;
+  scroll-snap-align: start;
+}
+
+.app-related-products-skeleton {
+  height: 300px;
+  border-radius: $border-radius-lg;
+}
+
+.app-related-products-track {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+  }
+}
+
+.app-related-products-nav {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+
+  &-prev {
+    left: -1.25rem;
+  }
+
+  &-next {
+    right: -1.25rem;
+  }
+}

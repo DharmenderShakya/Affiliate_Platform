@@ -1,0 +1,25 @@
+<section class="py-5 bg-body-tertiary">
+  <div class="container">
+    <app-section-header title="Latest from the Blog" subtitle="Tips, guides and news from our editorial team." viewAllLink="/blog"></app-section-header>
+
+    @if (loading) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @for (item of skeletonItems; track $index) {
+          <div class="col">
+            <div class="skeleton-block app-latest-blogs-skeleton"></div>
+          </div>
+        }
+      </div>
+    } @else if (posts.length > 0) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @for (post of posts; track post.id) {
+          <div class="col">
+            <app-content-card [item]="post" routePrefix="/blog" readLabel="Read More"></app-content-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <app-empty-state icon="bi-journal-text" message="No blog posts published yet."></app-empty-state>
+    }
+  </div>
+</section>

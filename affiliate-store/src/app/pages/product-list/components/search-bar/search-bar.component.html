@@ -1,0 +1,70 @@
+<div class="app-product-search-bar position-relative">
+  <form class="input-group" role="search" (ngSubmit)="submit()">
+    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+    <input
+      type="search"
+      class="form-control border-start-0"
+      [formControl]="searchControl"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      placeholder="Search products, brands, categories…"
+      aria-label="Search products"
+    />
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  @if (showDropdown) {
+    <div class="app-product-search-dropdown card shadow-sm">
+      @if (suggestionsLoading) {
+        <div class="p-3 small text-body-secondary">Searching…</div>
+      } @else if (suggestions.length > 0) {
+        <div class="app-product-search-section">
+          <h6 class="app-product-search-section-title">Suggestions</h6>
+          <ul class="list-unstyled mb-0">
+            @for (product of suggestions; track product.id) {
+              <li>
+                <button type="button" class="app-product-search-item btn btn-link text-decoration-none d-flex align-items-center gap-2 w-100" (click)="selectSuggestion(product)">
+                  @if (product.imageUrl) {
+                    <img [src]="product.imageUrl" [alt]="product.name" loading="lazy" class="app-product-search-item-image" />
+                  } @else {
+                    <i class="bi bi-image text-body-secondary"></i>
+                  }
+                  <span class="text-truncate">{{ product.name }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (recentSearches.length > 0) {
+        <div class="app-product-search-section">
+          <div class="d-flex justify-content-between align-items-center">
+            <h6 class="app-product-search-section-title mb-0">Recent Searches</h6>
+            <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" (click)="clearRecent()">Clear</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            @for (term of recentSearches; track term) {
+              <button type="button" class="badge rounded-pill text-bg-light border app-product-search-chip" (click)="submit(term)">
+                <i class="bi bi-clock-history me-1"></i>{{ term }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      @if (popularCategories.length > 0) {
+        <div class="app-product-search-section">
+          <h6 class="app-product-search-section-title">Popular Searches</h6>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            @for (category of popularCategories; track category.id) {
+              <button type="button" class="badge rounded-pill text-bg-light border app-product-search-chip" (click)="submit(category.name)">
+                <i class="bi bi-fire me-1"></i>{{ category.name }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

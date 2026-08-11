@@ -1,0 +1,26 @@
+@if (entries.length > 0) {
+  <nav class="app-blog-toc card border-0 shadow-sm" aria-label="Table of contents">
+    <div class="card-body">
+      <button
+        type="button"
+        class="app-blog-toc-toggle btn btn-link text-decoration-none px-0 d-lg-none w-100 d-flex justify-content-between align-items-center"
+        [attr.aria-expanded]="!collapsed"
+        aria-controls="blogTocList"
+        (click)="toggle()"
+      >
+        <span class="h6 fw-bold mb-0 text-body">On This Page</span>
+        <i class="bi" [class.bi-chevron-down]="collapsed" [class.bi-chevron-up]="!collapsed"></i>
+      </button>
+
+      <h2 class="h6 fw-bold mb-2 d-none d-lg-block">On This Page</h2>
+
+      <ul id="blogTocList" class="list-unstyled mb-0" [class.d-none]="collapsed" [class.d-lg-block]="true">
+        @for (entry of entries; track trackById($index, entry)) {
+          <li [class.app-blog-toc-sub]="entry.level === 3">
+            <a [href]="'#' + entry.id" class="app-blog-toc-link">{{ entry.label }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </nav>
+}

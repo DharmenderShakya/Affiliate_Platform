@@ -1,0 +1,22 @@
+<div class="app-search-filters">
+  <ul class="nav nav-pills flex-nowrap overflow-auto" role="tablist" aria-label="Filter search results by content type">
+    @for (option of options; track option.value) {
+      <li class="nav-item flex-shrink-0" role="presentation">
+        <button
+          type="button"
+          class="nav-link d-flex align-items-center gap-2"
+          role="tab"
+          [class.active]="active === option.value"
+          [attr.aria-selected]="active === option.value"
+          (click)="select(option.value)"
+        >
+          <i class="bi" [class]="option.icon"></i>
+          {{ option.label }}
+          @if (countFor(option) !== null) {
+            <span class="badge rounded-pill text-bg-light">{{ countFor(option) }}</span>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+</div>

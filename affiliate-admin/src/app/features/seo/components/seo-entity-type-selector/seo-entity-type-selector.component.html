@@ -1,0 +1,14 @@
+<ul class="nav nav-pills mb-3 flex-wrap gap-1">
+  @for (option of options; track option.value) {
+    <li class="nav-item">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="selected === option.value"
+        (click)="onSelect(option.value)"
+      >
+        <i class="bi me-1" [ngClass]="option.icon"></i>{{ option.label }}
+      </button>
+    </li>
+  }
+</ul>

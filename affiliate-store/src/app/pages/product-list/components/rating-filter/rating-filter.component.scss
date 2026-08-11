@@ -1,0 +1,24 @@
+@import 'variables';
+
+.app-rating-filter-item {
+  color: $body-color;
+  font-size: 0.9rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+
+  .bi-star-fill {
+    color: #f5a623;
+  }
+
+  .bi-star {
+    color: #c9c9c9;
+  }
+
+  &.active {
+    font-weight: 600;
+
+    span {
+      color: $primary;
+    }
+  }
+}

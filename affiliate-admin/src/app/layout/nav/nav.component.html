@@ -1,0 +1,14 @@
+<ul class="navbar-nav app-nav me-auto mb-2 mb-lg-0">
+  @for (link of navLinks; track link.path) {
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: !!link.exact }"
+      >
+        {{ link.label }}
+      </a>
+    </li>
+  }
+</ul>

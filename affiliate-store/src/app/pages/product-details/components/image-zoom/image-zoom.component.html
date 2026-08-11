@@ -1,0 +1,24 @@
+<div
+  #zoomContainer
+  class="app-image-zoom"
+  (mousemove)="onMouseMove($event, zoomContainer)"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()"
+  (click)="imageClick.emit()"
+  role="button"
+  tabindex="0"
+  [attr.aria-label]="'View fullscreen: ' + alt"
+>
+  <img [src]="imageUrl" [alt]="alt" class="app-image-zoom-base" loading="eager" fetchpriority="high" />
+
+  <div
+    class="app-image-zoom-lens d-none d-lg-block"
+    [class.app-image-zoom-lens-active]="zoomActive"
+    [style.background-image]="'url(' + imageUrl + ')'"
+    [style.background-position]="backgroundPosition"
+  ></div>
+
+  <span class="app-image-zoom-hint d-none d-lg-inline-flex">
+    <i class="bi bi-zoom-in me-1"></i>Hover to zoom
+  </span>
+</div>

@@ -1,0 +1,125 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" (click)="onBack()">
+      <i class="bi bi-arrow-left"></i> Back to Media Library
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading media..."></app-loading-spinner>
+  } @else if (!media) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h5 mb-0 text-truncate">{{ media.originalFileName }}</h1>
+        <div class="d-flex align-items-center gap-2">
+          @if (media.deleted) {
+            <span class="badge rounded-pill text-bg-danger">In Trash</span>
+          } @else {
+            <app-status-badge [active]="media.active"></app-status-badge>
+          }
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-5 mb-3">
+            <div class="d-flex align-items-center justify-content-center bg-body-tertiary rounded" style="min-height: 260px;">
+              @if (media.mimeType.startsWith('image/') && media.publicUrl) {
+                <img [src]="media.publicUrl" [alt]="media.originalFileName" class="img-fluid rounded" style="max-height: 320px;" />
+              } @else if (media.mimeType.startsWith('video/') && media.publicUrl) {
+                <video [src]="media.publicUrl" controls class="w-100" style="max-height: 320px;"></video>
+              } @else {
+                <i class="bi bi-file-earmark fs-1 text-muted"></i>
+              }
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <dl class="row mb-0">
+              <dt class="col-sm-4">Original file name</dt>
+              <dd class="col-sm-8">{{ media.originalFileName }}</dd>
+
+              <dt class="col-sm-4">Type</dt>
+              <dd class="col-sm-8">{{ media.mimeType }} ({{ media.fileExtension }})</dd>
+
+              <dt class="col-sm-4">Size</dt>
+              <dd class="col-sm-8">{{ (media.fileSize / 1024).toFixed(1) }} KB</dd>
+
+              @if (media.width && media.height) {
+                <dt class="col-sm-4">Dimensions</dt>
+                <dd class="col-sm-8">{{ media.width }} × {{ media.height }} px</dd>
+              }
+
+              <dt class="col-sm-4">Entity type</dt>
+              <dd class="col-sm-8">{{ media.moduleType }}</dd>
+
+              @if (media.referenceId) {
+                <dt class="col-sm-4">Linked entity id</dt>
+                <dd class="col-sm-8">{{ media.referenceId }}</dd>
+              }
+
+              @if (media.folder) {
+                <dt class="col-sm-4">Folder</dt>
+                <dd class="col-sm-8">{{ media.folder.folderPath }}</dd>
+              }
+
+              <dt class="col-sm-4">Storage provider</dt>
+              <dd class="col-sm-8">{{ media.storageProvider }}</dd>
+
+              <dt class="col-sm-4">Uploaded by</dt>
+              <dd class="col-sm-8">{{ media.uploadedByName ?? '—' }}</dd>
+
+              <dt class="col-sm-4">Uploaded at</dt>
+              <dd class="col-sm-8">{{ media.uploadedAt | date: 'medium' }}</dd>
+
+              <dt class="col-sm-4">Last updated</dt>
+              <dd class="col-sm-8">{{ media.updatedAt | date: 'medium' }}</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-sm" (click)="onDownload()">
+          <i class="bi bi-download me-1"></i> Download
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="onRenameRequest()">
+          <i class="bi bi-pencil me-1"></i> Rename
+        </button>
+        @if (media.deleted) {
+          <button type="button" class="btn btn-outline-success btn-sm" [disabled]="restoreBusy" (click)="onRestore()">
+            @if (restoreBusy) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            Restore
+          </button>
+        } @else {
+          <button type="button" class="btn btn-outline-danger btn-sm" (click)="onDeleteRequest()">
+            <i class="bi bi-trash me-1"></i> Move to Trash
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<app-delete-confirmation-modal
+  [visible]="deleteConfirmVisible"
+  title="Move to Trash"
+  [itemName]="media?.originalFileName ?? ''"
+  [busy]="deleteBusy"
+  (confirmed)="onDeleteConfirm()"
+  (cancelled)="onDeleteCancel()"
+>
+</app-delete-confirmation-modal>
+
+<app-media-rename-modal
+  [visible]="renameModalVisible"
+  [currentName]="media?.originalFileName ?? ''"
+  [busy]="renameBusy"
+  (confirmed)="onRenameConfirm($event)"
+  (cancelled)="onRenameCancel()"
+>
+</app-media-rename-modal>

@@ -1,0 +1,27 @@
+<div class="app-product-summary">
+  <div class="d-flex flex-wrap gap-2 mb-2">
+    @if (product.brandName) {
+      <span class="badge text-bg-light border">{{ product.brandName }}</span>
+    }
+    @if (product.categoryName) {
+      <span class="badge text-bg-light border">{{ product.categoryName }}</span>
+    }
+  </div>
+
+  <h1 class="h3 fw-bold mb-2">{{ product.name }}</h1>
+
+  @if (product.shortDescription) {
+    <p class="text-body-secondary mb-3">{{ product.shortDescription }}</p>
+  }
+
+  <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+    <app-rating-card [rating]="product.rating" [reviewCount]="product.reviewCount"></app-rating-card>
+
+    <span class="app-product-summary-availability" [class.text-success]="product.active" [class.text-danger]="!product.active">
+      <i class="bi" [class.bi-check-circle-fill]="product.active" [class.bi-x-circle-fill]="!product.active"></i>
+      {{ product.active ? 'In Stock' : 'Out of Stock' }}
+    </span>
+  </div>
+
+  <app-price-card [product]="product"></app-price-card>
+</div>

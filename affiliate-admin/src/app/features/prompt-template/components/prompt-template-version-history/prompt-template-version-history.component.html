@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h6 mb-0">Version History</h2>
+  @if (!addFormVisible) {
+    <button type="button" class="btn btn-sm btn-outline-primary" (click)="onOpenAddForm()">
+      <i class="bi bi-plus-lg me-1"></i> New Version
+    </button>
+  }
+</div>
+
+@if (addFormVisible) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card card-body mb-3">
+    <div class="mb-2">
+      <label class="form-label">Prompt Text</label>
+      <textarea class="form-control font-monospace" rows="8" formControlName="promptText"></textarea>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Change Notes <span class="text-muted">(optional)</span></label>
+      <input type="text" class="form-control" formControlName="changeNotes" />
+    </div>
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary btn-sm" [disabled]="submitting">
+        @if (submitting) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        }
+        Create Version
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="submitting" (click)="onCancelAdd()">Cancel</button>
+    </div>
+  </form>
+}
+
+@if (loading) {
+  <app-loading-spinner message="Loading versions..."></app-loading-spinner>
+} @else {
+  <div class="list-group">
+    @for (version of versions; track version.id) {
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-start" role="button" (click)="onToggleExpand(version)">
+          <div>
+            <span class="fw-semibold">Version {{ version.versionNumber }}</span>
+            @if (version.versionNumber === currentVersionNumber) {
+              <span class="badge text-bg-success ms-1">Current</span>
+            }
+            @if (version.changeNotes) {
+              <div class="text-muted small">{{ version.changeNotes }}</div>
+            }
+            <div class="text-muted small">{{ version.createdByName ?? 'Unknown' }} · {{ version.createdAt | date: 'medium' }}</div>
+          </div>
+          <i class="bi" [class.bi-chevron-down]="expandedVersionId !== version.id" [class.bi-chevron-up]="expandedVersionId === version.id"></i>
+        </div>
+        @if (expandedVersionId === version.id) {
+          <pre class="border rounded p-3 bg-body-tertiary small mt-2 mb-0" style="white-space: pre-wrap;">{{ version.promptText }}</pre>
+        }
+      </div>
+    } @empty {
+      <div class="list-group-item text-center text-muted py-4">No versions found.</div>
+    }
+  </div>
+}

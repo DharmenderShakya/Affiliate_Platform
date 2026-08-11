@@ -1,0 +1,13 @@
+.app-global-search {
+  width: 100%;
+  max-width: 480px;
+
+  .form-control:focus {
+    box-shadow: none;
+  }
+
+  .input-group-text,
+  .form-control {
+    border-color: #ced4da;
+  }
+}

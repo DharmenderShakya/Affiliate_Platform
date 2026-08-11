@@ -1,0 +1,55 @@
+<header class="app-header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/">
+        <i class="bi bi-bag-heart-fill text-primary me-2 fs-4"></i>
+        <span>{{ siteName }}</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#appNavbarContent"
+        aria-controls="appNavbarContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="appNavbarContent">
+        <app-nav class="flex-grow-1"></app-nav>
+        <app-global-search class="my-3 my-lg-0 ms-lg-3"></app-global-search>
+
+        <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
+          <a
+            routerLink="/compare"
+            class="app-header-icon-link btn btn-outline-secondary position-relative"
+            [attr.aria-label]="'Compare list (' + ((compareCount$ | async) ?? 0) + ' products)'"
+          >
+            <i class="bi bi-arrow-left-right"></i>
+            @if ((compareCount$ | async); as compareCount) {
+              @if (compareCount > 0) {
+                <span class="badge rounded-pill text-bg-primary app-header-icon-badge">{{ compareCount }}</span>
+              }
+            }
+          </a>
+
+          <a
+            routerLink="/wishlist"
+            class="app-header-icon-link btn btn-outline-secondary position-relative"
+            [attr.aria-label]="'Wishlist (' + ((wishlistCount$ | async) ?? 0) + ' products)'"
+          >
+            <i class="bi bi-heart"></i>
+            @if ((wishlistCount$ | async); as wishlistCount) {
+              @if (wishlistCount > 0) {
+                <span class="badge rounded-pill text-bg-danger app-header-icon-badge">{{ wishlistCount }}</span>
+              }
+            }
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

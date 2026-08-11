@@ -1,0 +1,29 @@
+@import 'variables';
+
+.app-blog-tag-skeleton-header {
+  height: 64px;
+  border-radius: 0.75rem;
+}
+
+.app-blog-tag-skeleton-card {
+  height: 320px;
+  border-radius: 0.75rem;
+}
+
+.app-blog-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50rem;
+  background-color: #f1f3f5;
+  color: $body-color;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: $primary;
+    color: #fff;
+  }
+}

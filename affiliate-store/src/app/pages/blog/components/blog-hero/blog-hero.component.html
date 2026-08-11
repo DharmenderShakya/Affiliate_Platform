@@ -1,0 +1,23 @@
+<div class="app-blog-hero">
+  @if (blog.featuredImageUrl) {
+    <div class="app-blog-hero-banner" [style.background-image]="'url(' + blog.featuredImageUrl + ')'"></div>
+  } @else {
+    <div class="app-blog-hero-banner app-blog-hero-banner-fallback"></div>
+  }
+
+  <div class="app-blog-hero-overlay"></div>
+
+  <div class="container app-blog-hero-content">
+    @if (blog.categoryName) {
+      <a [routerLink]="['/blog/category', blog.categorySlug]" class="app-blog-hero-category badge text-bg-primary mb-2">
+        {{ blog.categoryName }}
+      </a>
+    }
+
+    <h1 class="app-blog-hero-title text-white mb-2">{{ blog.title }}</h1>
+
+    @if (blog.excerpt) {
+      <p class="app-blog-hero-excerpt text-white-50 mb-0">{{ blog.excerpt }}</p>
+    }
+  </div>
+</div>

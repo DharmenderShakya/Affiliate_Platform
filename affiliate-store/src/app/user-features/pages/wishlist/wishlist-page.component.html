@@ -1,0 +1,50 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+  @if (items$ | async; as items) {
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Wishlist</h1>
+        <p class="text-body-secondary mb-0">{{ items.length }} {{ items.length === 1 ? 'product' : 'products' }}</p>
+      </div>
+
+      @if (items.length > 0) {
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="clearAll()">
+          <i class="bi bi-trash me-1"></i>Clear Wishlist
+        </button>
+      }
+    </div>
+
+    @if (items.length === 0) {
+      <div class="app-wishlist-empty text-center py-5">
+        <i class="bi bi-heart app-wishlist-empty-icon d-block mb-3 text-body-secondary"></i>
+        <h2 class="h5 fw-bold mb-2">Your Wishlist is Empty</h2>
+        <p class="text-body-secondary mb-4">Start adding products you love.</p>
+        <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    } @else {
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
+        @for (item of items; track trackByProductId($index, item)) {
+          <div class="col">
+            <div class="app-wishlist-item">
+              <app-product-card [product]="item.product"></app-product-card>
+
+              <div class="app-wishlist-item-toolbar d-flex align-items-center justify-content-between mt-2">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="remove(item.product.id)"
+                  [attr.aria-label]="'Remove ' + item.product.name + ' from wishlist'"
+                >
+                  <i class="bi bi-trash me-1"></i>Remove
+                </button>
+              </div>
+
+              <app-share-buttons class="d-block mt-2" [url]="shareUrl(item.product.slug)" [title]="item.product.name"></app-share-buttons>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

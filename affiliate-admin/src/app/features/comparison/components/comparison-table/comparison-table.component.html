@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <div>
+    <h2 class="h6 mb-0">Comparison Table</h2>
+    <div class="text-muted small">
+      Built automatically from each compared product's specifications and attributes.
+    </div>
+  </div>
+  <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="generating" (click)="onGenerateTable()">
+    @if (generating) {
+      <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+    } @else {
+      <i class="bi bi-arrow-repeat me-1"></i>
+    }
+    {{ sortedAttributes.length > 0 ? 'Refresh Table' : 'Generate Table' }}
+  </button>
+</div>
+
+@if (sortedAttributes.length === 0) {
+  <div class="border rounded text-center text-muted py-5">
+    <i class="bi bi-table fs-3 d-block mb-2"></i>
+    <p class="mb-1">No comparison table yet.</p>
+    <span class="small">Click "Generate Table" to build it from the compared products' specs.</span>
+  </div>
+} @else {
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th style="width: 220px;">Attribute</th>
+          @for (product of sortedProducts; track product.id) {
+            <th>
+              <div class="d-flex align-items-center gap-2">
+                @if (product.productImageUrl) {
+                  <img [src]="product.productImageUrl" [alt]="product.productName" width="28" height="28" class="rounded" style="object-fit: cover;" />
+                }
+                <span>{{ product.productName }}</span>
+              </div>
+              @if (product.highlightLabel) {
+                <span class="badge text-bg-primary mt-1">{{ product.highlightLabel }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (attribute of sortedAttributes; track attribute.id) {
+          <tr>
+            <th scope="row" class="text-muted">{{ attribute.name }}</th>
+            @for (product of sortedProducts; track product.id) {
+              <td>{{ valueFor(attribute, product) }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

@@ -1,0 +1,6 @@
+@if (section.faqs.length > 0) {
+  <section class="app-category-faq">
+    <h2 class="h5 fw-bold mb-3">{{ section.title || 'Frequently Asked Questions' }}</h2>
+    <app-faq-accordion [faqs]="section.faqs" accordionId="categoryFaqAccordion"></app-faq-accordion>
+  </section>
+}

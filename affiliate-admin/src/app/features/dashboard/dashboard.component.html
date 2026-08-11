@@ -1,0 +1,187 @@
+
+<div class="container-fluid p-4">
+  @if (loading) {
+    <div class="d-flex justify-content-center py-5">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else if (summary) {
+    @if (stats) {
+      <div class="mb-4">
+        <h5 class="mb-3">Business Overview</h5>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Products</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalProducts }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Categories</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalCategories }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Brands</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalBrands }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Blogs</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalBlogs }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Buying Guides</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalBuyingGuides }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Draft Articles</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalDraftArticles }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Published Articles</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalPublishedArticles }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">AI Generated Articles</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalAiGeneratedArticles }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Total Users</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalUsers }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="card h-100">
+              <div class="card-body">
+                <h6 class="card-subtitle text-muted mb-1">Total Roles</h6>
+                <p class="card-text fs-4 fw-bold mb-0">{{ stats.totalRoles }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-primary h-100">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-1">Total Users</h6>
+            <p class="card-text fs-2 fw-bold mb-0">{{ summary.totalUsers }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-success h-100">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-1">Active Users</h6>
+            <p class="card-text fs-2 fw-bold mb-0">{{ summary.activeUsers }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-secondary h-100">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-1">Inactive Users</h6>
+            <p class="card-text fs-2 fw-bold mb-0">{{ summary.inactiveUsers }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-bg-info h-100">
+          <div class="card-body">
+            <h6 class="card-subtitle mb-1">Verified Users</h6>
+            <p class="card-text fs-2 fw-bold mb-0">{{ summary.verifiedUsers }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <div class="card h-100">
+          <div class="card-header">Users by Role</div>
+          <ul class="list-group list-group-flush">
+            @for (roleCount of summary.roleCounts; track roleCount.role) {
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ roleCount.role }}
+                <span class="badge bg-primary rounded-pill">{{ roleCount.count }}</span>
+              </li>
+            } @empty {
+              <li class="list-group-item text-muted">No roles found.</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="card h-100">
+          <div class="card-header">Recent Users</div>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Roles</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (recentUser of summary.recentUsers; track recentUser.id) {
+                  <tr>
+                    <td>{{ recentUser.fullName }}</td>
+                    <td>{{ recentUser.email }}</td>
+                    <td>
+                      @for (role of recentUser.roles; track role) {
+                        <span class="badge bg-secondary me-1">{{ role }}</span>
+                      }
+                    </td>
+                    <td>{{ recentUser.createdAt | date: 'medium' }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="4" class="text-muted text-center">No recent users.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

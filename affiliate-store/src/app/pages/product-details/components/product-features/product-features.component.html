@@ -1,0 +1,18 @@
+@if (features.length > 0) {
+  <section class="app-product-features">
+    <h2 class="h4 fw-bold mb-3">Key Features</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+      @for (feature of features; track trackById($index, feature)) {
+        <div class="col">
+          <div class="app-product-features-card card h-100 border-0 shadow-sm text-center">
+            <div class="card-body">
+              <i class="bi app-product-features-icon mb-2" [class]="iconFor(feature.name)"></i>
+              <div class="fw-semibold">{{ feature.name }}</div>
+              <div class="small text-body-secondary">{{ feature.value }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+}

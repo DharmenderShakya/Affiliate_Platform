@@ -1,0 +1,73 @@
+<div class="app-search-suggestions card shadow-sm" id="globalSearchListbox" role="listbox" aria-label="Search suggestions">
+  @if (loading) {
+    <div class="p-3 small text-body-secondary">
+      <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Searching…
+    </div>
+  } @else if (suggestions.length > 0) {
+    <div class="app-search-suggestions-section">
+      <h6 class="app-search-suggestions-title">Suggestions</h6>
+      <ul class="list-unstyled mb-0">
+        @for (suggestion of suggestions; track trackById($index, suggestion)) {
+          <li role="presentation">
+            <button
+              type="button"
+              class="app-search-suggestions-item btn btn-link text-decoration-none d-flex align-items-center gap-2 w-100"
+              role="option"
+              [id]="'global-search-option-' + $index"
+              [attr.aria-selected]="$index === activeIndex"
+              [class.active]="$index === activeIndex"
+              (click)="suggestionSelected.emit(suggestion)"
+            >
+              @if (suggestion.imageUrl) {
+                <img [src]="suggestion.imageUrl" [alt]="suggestion.title" loading="lazy" class="app-search-suggestions-item-image" />
+              } @else {
+                <span class="app-search-suggestions-item-icon d-flex align-items-center justify-content-center">
+                  <i class="bi" [class]="typeIcons[suggestion.type]"></i>
+                </span>
+              }
+              <span class="flex-grow-1 text-start text-truncate">
+                <span class="d-block text-truncate">
+                  @for (seg of highlightSegments(suggestion.title); track $index) {
+                    @if (seg.match) {
+                      <mark>{{ seg.text }}</mark>
+                    } @else {
+                      {{ seg.text }}
+                    }
+                  }
+                </span>
+                <span class="d-block small text-body-secondary text-truncate">
+                  {{ typeLabels[suggestion.type] }}
+                  @if (suggestion.subtitle) {
+                    <span aria-hidden="true"> &middot; </span>{{ suggestion.subtitle }}
+                  }
+                </span>
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  } @else if (query.trim().length >= 2) {
+    <div class="p-3 small text-body-secondary">No matches for &quot;{{ query }}&quot;.</div>
+  }
+
+  @if (recentSearches.length > 0) {
+    <div class="app-search-suggestions-section">
+      <div class="d-flex justify-content-between align-items-center">
+        <h6 class="app-search-suggestions-title mb-0">Recent Searches</h6>
+        <button type="button" class="btn btn-link btn-sm text-decoration-none p-0" (click)="recentCleared.emit()">Clear</button>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        @for (term of recentSearches; track term) {
+          <button
+            type="button"
+            class="badge rounded-pill text-bg-light border app-search-suggestions-chip"
+            (click)="recentSelected.emit(term)"
+          >
+            <i class="bi bi-clock-history me-1"></i>{{ term }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,86 @@
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <span class="text-muted small">Sort by</span>
+  <select
+    class="form-select form-select-sm w-auto"
+    [ngModel]="sort.field"
+    (ngModelChange)="onSortFieldChange($event)"
+  >
+    @for (field of sortFields; track field) {
+      <option [ngValue]="field">{{ sortFieldLabel(field) }}</option>
+    }
+  </select>
+  <button type="button" class="btn btn-outline-secondary btn-sm" (click)="onToggleDirection()">
+    <i class="bi" [class.bi-sort-down]="sort.direction === 'desc'" [class.bi-sort-up]="sort.direction === 'asc'"></i>
+  </button>
+</div>
+
+<div class="row g-3">
+  @for (item of items; track item.id) {
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <div class="card h-100">
+        <div
+          class="d-flex align-items-center justify-content-center bg-body-tertiary"
+          style="height: 120px; cursor: pointer;"
+          (click)="view.emit(item)"
+        >
+          @if (item.thumbnailUrl) {
+            <img [src]="item.thumbnailUrl" [alt]="item.originalFileName" class="w-100 h-100" style="object-fit: cover;" />
+          } @else {
+            <i class="bi fs-1 text-muted" [ngClass]="fileIcon(item)"></i>
+          }
+        </div>
+        <div class="card-body p-2">
+          <div class="small text-truncate fw-semibold" [title]="item.originalFileName">{{ item.originalFileName }}</div>
+          <div class="text-muted" style="font-size: 0.75rem;">{{ formatFileSize(item.fileSize) }}</div>
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            @if (item.deleted) {
+              <span class="badge text-bg-danger">Trash</span>
+            } @else if (!item.active) {
+              <span class="badge text-bg-secondary">Inactive</span>
+            }
+          </div>
+        </div>
+        <div class="card-footer p-1 d-flex justify-content-center gap-1">
+          <button type="button" class="btn btn-sm btn-outline-secondary" title="View" (click)="view.emit(item)">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-primary" title="Download" (click)="download.emit(item)">
+            <i class="bi bi-download"></i>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" title="Rename" (click)="rename.emit(item)">
+            <i class="bi bi-pencil"></i>
+          </button>
+          @if (item.deleted) {
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-success"
+              title="Restore"
+              [disabled]="busyId === item.id"
+              (click)="restoreRequested.emit(item)"
+            >
+              @if (busyId === item.id) {
+                <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+              } @else {
+                <i class="bi bi-arrow-counterclockwise"></i>
+              }
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              title="Delete"
+              [disabled]="busyId === item.id"
+              (click)="deleteRequested.emit(item)"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <div class="col-12">
+      <div class="text-center text-muted py-5">No media found.</div>
+    </div>
+  }
+</div>

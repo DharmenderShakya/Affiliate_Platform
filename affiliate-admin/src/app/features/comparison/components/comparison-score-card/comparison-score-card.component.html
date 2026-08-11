@@ -1,0 +1,59 @@
+<h2 class="h6 mb-1">Score Card</h2>
+<div class="text-muted small mb-3">
+  Overall catalog rating and price per product, sourced from the Product module (read-only here).
+</div>
+
+@if (loading) {
+  <app-loading-spinner message="Loading scores..."></app-loading-spinner>
+} @else if (scores.length === 0) {
+  <div class="border rounded text-center text-muted py-4">
+    <i class="bi bi-bar-chart fs-3 d-block mb-2"></i>
+    No compared products yet.
+  </div>
+} @else {
+  <div class="row g-3">
+    @for (score of scores; track score.comparisonProductId) {
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              @if (score.productImageUrl) {
+                <img [src]="score.productImageUrl" [alt]="score.productName" width="36" height="36" class="rounded" style="object-fit: cover;" />
+              }
+              <div class="flex-grow-1">
+                <div class="fw-semibold">
+                  {{ score.productName }}
+                  @if (score.highlightLabel) {
+                    <span class="badge text-bg-primary ms-1">{{ score.highlightLabel }}</span>
+                  }
+                </div>
+                <div class="text-muted small">{{ score.price | currency }}</div>
+              </div>
+              <div class="text-end">
+                @if (score.isTopRated) {
+                  <span class="badge text-bg-success" title="Highest rated"><i class="bi bi-trophy"></i></span>
+                }
+                @if (score.isBestPrice) {
+                  <span class="badge text-bg-info" title="Lowest price"><i class="bi bi-tag"></i></span>
+                }
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between small mb-1">
+              <span>Overall rating</span>
+              <span class="text-muted">{{ score.rating != null ? (score.rating | number: '1.1-1') + ' / 5' : 'Not yet rated' }}</span>
+            </div>
+            <div class="progress mb-1" role="progressbar" [attr.aria-valuenow]="score.ratingPercent" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div
+                class="progress-bar"
+                [class.bg-success]="score.isTopRated"
+                [class.bg-secondary]="!score.isTopRated"
+                [style.width.%]="score.ratingPercent"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

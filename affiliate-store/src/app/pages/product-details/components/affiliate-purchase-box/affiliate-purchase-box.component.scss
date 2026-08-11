@@ -1,0 +1,22 @@
+@import 'variables';
+
+.app-affiliate-purchase-box {
+  border-radius: $border-radius-lg;
+
+  &-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  &-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 0.9rem;
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+}

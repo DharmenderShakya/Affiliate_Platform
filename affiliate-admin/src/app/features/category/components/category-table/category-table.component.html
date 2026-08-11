@@ -1,0 +1,82 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th role="button" (click)="onSortBy('name')">
+          Name <i class="bi" [ngClass]="sortIcon('name')"></i>
+        </th>
+        <th role="button" (click)="onSortBy('slug')">
+          Slug <i class="bi" [ngClass]="sortIcon('slug')"></i>
+        </th>
+        <th>Parent</th>
+        <th role="button" (click)="onSortBy('displayOrder')" class="text-center">
+          Order <i class="bi" [ngClass]="sortIcon('displayOrder')"></i>
+        </th>
+        <th class="text-center">Status</th>
+        <th role="button" (click)="onSortBy('createdAt')">
+          Created <i class="bi" [ngClass]="sortIcon('createdAt')"></i>
+        </th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (category of categories; track category.id) {
+        <tr>
+          <td class="fw-semibold">{{ category.name }}</td>
+          <td class="text-muted">{{ category.slug }}</td>
+          <td>{{ category.parentName ?? '—' }}</td>
+          <td class="text-center">{{ category.displayOrder }}</td>
+          <td class="text-center">
+            <app-status-badge [active]="category.active"></app-status-badge>
+          </td>
+          <td>{{ category.createdAt | date: 'mediumDate' }}</td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                title="View"
+                (click)="view.emit(category)"
+              >
+                <i class="bi bi-eye"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                title="Edit"
+                (click)="edit.emit(category)"
+              >
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-warning"
+                title="Toggle status"
+                [disabled]="busyId === category.id"
+                (click)="toggleStatus.emit(category)"
+              >
+                @if (busyId === category.id) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                } @else {
+                  <i class="bi" [class.bi-toggle-on]="category.active" [class.bi-toggle-off]="!category.active"></i>
+                }
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-danger"
+                title="Delete"
+                (click)="deleteRequested.emit(category)"
+              >
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center text-muted py-4">No categories found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

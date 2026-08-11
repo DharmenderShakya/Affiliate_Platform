@@ -1,0 +1,25 @@
+<section class="py-5 bg-body-tertiary">
+  <div class="container">
+    <app-section-header title="Product Comparisons" subtitle="Head-to-head breakdowns to help you decide." viewAllLink="/compare"></app-section-header>
+
+    @if (loading) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @for (item of skeletonItems; track $index) {
+          <div class="col">
+            <div class="skeleton-block app-comparison-section-skeleton"></div>
+          </div>
+        }
+      </div>
+    } @else if (comparisons.length > 0) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        @for (comparison of comparisons; track comparison.id) {
+          <div class="col">
+            <app-content-card [item]="comparison" routePrefix="/comparison" readLabel="Read Comparison"></app-content-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <app-empty-state icon="bi-bar-chart-line" message="No comparisons published yet."></app-empty-state>
+    }
+  </div>
+</section>

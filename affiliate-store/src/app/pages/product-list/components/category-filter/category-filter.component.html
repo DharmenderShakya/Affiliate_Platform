@@ -1,0 +1,36 @@
+<div class="app-category-filter">
+  <h3 class="h6 fw-semibold mb-2">Category</h3>
+  <ul class="list-unstyled mb-0">
+    @for (category of topLevelCategories; track trackBySlug($index, category)) {
+      <li>
+        <button
+          type="button"
+          class="app-category-filter-item btn btn-link text-decoration-none px-0 d-flex justify-content-between w-100"
+          [class.active]="selectedSlug === category.slug"
+          (click)="select(category.slug)"
+        >
+          <span>{{ category.name }}</span>
+          <span class="small text-body-secondary">({{ category.productCount }})</span>
+        </button>
+
+        @if (selectedCategory && (selectedCategory.slug === category.slug || selectedCategory.parentId === category.id) && subCategories.length > 0) {
+          <ul class="list-unstyled app-category-filter-subcategories">
+            @for (sub of subCategories; track trackBySlug($index, sub)) {
+              <li>
+                <button
+                  type="button"
+                  class="app-category-filter-item btn btn-link text-decoration-none px-0 d-flex justify-content-between w-100"
+                  [class.active]="selectedSlug === sub.slug"
+                  (click)="select(sub.slug)"
+                >
+                  <span>{{ sub.name }}</span>
+                  <span class="small text-body-secondary">({{ sub.productCount }})</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</div>

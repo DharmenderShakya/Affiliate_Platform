@@ -1,0 +1,58 @@
+<div class="app-search-filter-panel" [class.app-search-filter-panel-open]="open">
+  <div class="app-search-filter-panel-header d-flex align-items-center justify-content-between d-lg-none mb-3">
+    <h2 class="h6 fw-bold mb-0">Filters</h2>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="closeDrawer.emit()" aria-label="Close filters">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h6 fw-bold mb-0 d-none d-lg-block">Filters</h2>
+    @if (hasActiveFilters) {
+      <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearAll.emit()">
+        <i class="bi bi-x-circle me-1"></i>Clear Filters
+      </button>
+    }
+  </div>
+
+  <div class="app-search-filter-section">
+    <app-category-filter
+      [categories]="categories"
+      [selectedSlug]="params.category ?? null"
+      (categorySelected)="onCategorySelected($event)"
+    ></app-category-filter>
+  </div>
+
+  <div class="app-search-filter-section">
+    <app-brand-filter [brands]="brands" [selectedSlug]="params.brand ?? null" (brandSelected)="onBrandSelected($event)"></app-brand-filter>
+  </div>
+
+  <div class="app-search-filter-section">
+    <app-price-filter
+      [minPrice]="params.minPrice ?? null"
+      [maxPrice]="params.maxPrice ?? null"
+      (priceChange)="onPriceChange($event)"
+    ></app-price-filter>
+  </div>
+
+  <div class="app-search-filter-section">
+    <app-rating-filter [selectedRating]="params.rating ?? null" (ratingSelected)="onRatingSelected($event)"></app-rating-filter>
+  </div>
+
+  <div class="app-search-filter-section">
+    <app-availability-filter
+      [selected]="params.availability ?? null"
+      (availabilitySelected)="onAvailabilitySelected($event)"
+    ></app-availability-filter>
+  </div>
+
+  <div class="app-search-filter-section">
+    <h3 class="h6 fw-semibold mb-2">Quick Filters</h3>
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="searchQuickDiscount" [checked]="!!params.discount" (change)="toggleDiscount()" />
+      <label class="form-check-label small" for="searchQuickDiscount">On Discount</label>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-primary w-100 d-lg-none mt-2" (click)="closeDrawer.emit()">Show Results</button>
+</div>

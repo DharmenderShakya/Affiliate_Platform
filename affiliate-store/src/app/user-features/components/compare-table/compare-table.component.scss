@@ -1,0 +1,55 @@
+@import 'variables';
+
+.app-compare-table-wrap {
+  background-color: #fff;
+  border-radius: $border-radius-lg;
+}
+
+.app-compare-table {
+  min-width: 640px;
+
+  th,
+  td {
+    vertical-align: top;
+  }
+
+  > :not(caption) > * > * {
+    padding: 0.85rem 1rem;
+  }
+}
+
+.app-compare-table-label-col {
+  min-width: 140px;
+}
+
+.app-compare-table-product-col {
+  position: relative;
+  min-width: 200px;
+}
+
+.app-compare-table-remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.app-compare-table-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: $border-radius;
+  background-color: #f8f9fa;
+
+  &-fallback {
+    background-color: #f1f3f5;
+  }
+}
+
+.app-compare-table-list {
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+}

@@ -1,0 +1,25 @@
+.app-category-detail-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  &:first-child {
+    border-top: none;
+    padding-top: 1rem;
+  }
+}
+
+.app-category-detail-skeleton-hero {
+  height: 260px;
+  border-radius: 0.75rem;
+}
+
+.app-category-detail-skeleton-line {
+  height: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.app-category-detail-skeleton-block {
+  height: 220px;
+  border-radius: 0.75rem;
+}

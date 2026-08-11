@@ -1,0 +1,36 @@
+@import 'variables';
+
+.app-search-result-section {
+  margin-bottom: 2.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.app-search-category-card {
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+.app-search-category-image {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: $border-radius;
+  flex-shrink: 0;
+}
+
+.app-search-category-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: $border-radius;
+  background-color: #f8f9fa;
+  color: $primary;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}

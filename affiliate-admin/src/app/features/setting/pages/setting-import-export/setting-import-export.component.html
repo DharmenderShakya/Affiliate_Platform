@@ -1,0 +1,76 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/settings">Settings</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Export / Import</li>
+    </ol>
+  </nav>
+
+  <h1 class="h4 mb-3">Export / Import Settings</h1>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">Export</span>
+          @if (!exportLoading && !exportError) {
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onCopyExport()">
+                <i class="bi bi-clipboard me-1"></i> Copy
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onDownloadExport()">
+                <i class="bi bi-download me-1"></i> Download
+              </button>
+            </div>
+          }
+        </div>
+        <div class="card-body">
+          <div class="small text-muted mb-2">
+            Encrypted settings are exported with a null value - their real value never leaves the system this way.
+          </div>
+          @if (exportLoading) {
+            <app-loading-spinner message="Loading export..."></app-loading-spinner>
+          } @else if (exportError) {
+            <div class="alert alert-danger mb-0">{{ exportError }}</div>
+          } @else {
+            <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap; max-height: 50vh; overflow-y: auto;">{{ exportJson }}</pre>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <span class="fw-semibold">Import</span>
+        </div>
+        <div class="card-body">
+          <div class="small text-muted mb-2">
+            Paste an exported JSON array. Upserts by settingKey - existing settings are updated, unknown ones are
+            created (a referenced group is created automatically). One bad item is reported without aborting the
+            rest of the batch.
+          </div>
+
+          @if (importError) {
+            <div class="alert alert-danger py-2">{{ importError }}</div>
+          }
+
+          <textarea
+            class="form-control font-monospace small mb-2"
+            rows="16"
+            placeholder="Paste settings JSON here..."
+            [(ngModel)]="importText"
+          ></textarea>
+
+          <button type="button" class="btn btn-primary" [disabled]="importing || !importText.trim()" (click)="onImport()">
+            @if (importing) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            Import
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

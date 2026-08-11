@@ -1,0 +1,49 @@
+<div class="app-comparison-hero">
+  @if (comparison.featuredImageUrl) {
+    <div class="app-comparison-hero-banner" [style.background-image]="'url(' + comparison.featuredImageUrl + ')'"></div>
+  } @else {
+    <div class="app-comparison-hero-banner app-comparison-hero-banner-fallback"></div>
+  }
+
+  <div class="app-comparison-hero-overlay"></div>
+
+  <div class="container app-comparison-hero-content">
+    @if (comparison.categoryName) {
+      <a [routerLink]="['/category', comparison.categorySlug]" class="app-comparison-hero-category badge text-bg-primary mb-2">
+        {{ comparison.categoryName }}
+      </a>
+    }
+
+    <h1 class="app-comparison-hero-title text-white mb-2">{{ comparison.title }}</h1>
+
+    @if (comparison.excerpt) {
+      <p class="app-comparison-hero-excerpt text-white-50 mb-3">{{ comparison.excerpt }}</p>
+    }
+
+    @if (comparison.products.length > 0) {
+      <div class="d-flex align-items-center flex-wrap gap-3 mb-3">
+        @for (view of comparison.products; track trackByProductId($index, view)) {
+          <div class="app-comparison-hero-product d-flex align-items-center gap-2">
+            @if (view.product.imageUrl) {
+              <img [src]="view.product.imageUrl" [alt]="view.product.name" class="app-comparison-hero-product-image" />
+            }
+            <span class="text-white fw-semibold">{{ view.product.name }}</span>
+          </div>
+          @if (!$last) {
+            <span class="app-comparison-hero-vs">VS</span>
+          }
+        }
+      </div>
+    }
+
+    <ul class="list-unstyled d-flex flex-wrap gap-3 small text-white-50 mb-0">
+      @if (comparison.authorName) {
+        <li><i class="bi bi-person-fill me-1"></i>{{ comparison.authorName }}</li>
+      }
+      <li><i class="bi bi-clock-history me-1"></i>{{ comparison.readingTimeMinutes }} min read</li>
+      @if (comparison.updatedAt) {
+        <li><i class="bi bi-calendar-check me-1"></i>Updated {{ comparison.updatedAt | date: 'mediumDate' }}</li>
+      }
+    </ul>
+  </div>
+</div>

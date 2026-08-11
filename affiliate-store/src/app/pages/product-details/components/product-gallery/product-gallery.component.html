@@ -1,0 +1,32 @@
+<div class="app-product-gallery d-flex flex-column-reverse flex-lg-row gap-3">
+  <app-thumbnail-gallery
+    [images]="images"
+    [activeImageId]="activeImage?.id ?? null"
+    (thumbnailSelected)="selectThumbnail($event)"
+  ></app-thumbnail-gallery>
+
+  <div class="flex-grow-1">
+    @if (displayImageUrl) {
+      <app-image-zoom [imageUrl]="displayImageUrl" [alt]="productName" (imageClick)="openFullscreen()"></app-image-zoom>
+    } @else {
+      <div class="app-product-gallery-placeholder d-flex align-items-center justify-content-center">
+        <i class="bi bi-image text-body-secondary display-1"></i>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="modal fade" [id]="modalId" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        @if (displayImageUrl) {
+          <img [src]="displayImageUrl" [alt]="productName" class="img-fluid app-product-gallery-fullscreen-image" />
+        }
+      </div>
+    </div>
+  </div>
+</div>

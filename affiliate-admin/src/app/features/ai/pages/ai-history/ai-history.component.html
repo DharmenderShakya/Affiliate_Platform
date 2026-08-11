@@ -1,0 +1,115 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/ai">AI</a></li>
+      <li class="breadcrumb-item active" aria-current="page">History</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/ai">
+      <i class="bi bi-arrow-left"></i> Back to AI
+    </button>
+  </div>
+
+  <h1 class="h4 mb-3">Generation History</h1>
+
+  <div class="card">
+    <div class="card-header">
+      <ul class="nav nav-tabs card-header-tabs">
+        <li class="nav-item">
+          <button type="button" class="nav-link" [class.active]="activeTab === 'history'" (click)="onSelectTab('history')">
+            <i class="bi bi-clock-history me-1"></i>All History
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" [class.active]="activeTab === 'errors'" (click)="onSelectTab('errors')">
+            <i class="bi bi-exclamation-triangle me-1"></i>Error Logs
+          </button>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" [class.active]="activeTab === 'retry'" (click)="onSelectTab('retry')">
+            <i class="bi bi-arrow-clockwise me-1"></i>Retry Queue
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card-body">
+      @switch (activeTab) {
+        @case ('history') {
+          <app-ai-history-filter [providerOptions]="providerOptions" (filterChange)="onHistoryFilterChange($event)">
+          </app-ai-history-filter>
+
+          <app-ai-history-table [requests]="historyRequests" [loading]="historyLoading" (rowSelected)="onRowSelected($event)">
+          </app-ai-history-table>
+
+          @if (historyTotalPages > 1) {
+            <nav class="mt-3" aria-label="History pagination">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" [class.disabled]="historyPage === 0">
+                  <button type="button" class="page-link" (click)="onHistoryPageChange(historyPage - 1)">Previous</button>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page {{ historyPage + 1 }} / {{ historyTotalPages }} ({{ historyTotalElements }} total)</span></li>
+                <li class="page-item" [class.disabled]="historyPage === historyTotalPages - 1">
+                  <button type="button" class="page-link" (click)="onHistoryPageChange(historyPage + 1)">Next</button>
+                </li>
+              </ul>
+            </nav>
+          }
+        }
+        @case ('errors') {
+          <app-ai-history-table [requests]="errorsRequests" [loading]="errorsLoading" (rowSelected)="onRowSelected($event)">
+          </app-ai-history-table>
+
+          @if (errorsTotalPages > 1) {
+            <nav class="mt-3" aria-label="Error logs pagination">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" [class.disabled]="errorsPage === 0">
+                  <button type="button" class="page-link" (click)="onErrorsPageChange(errorsPage - 1)">Previous</button>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page {{ errorsPage + 1 }} / {{ errorsTotalPages }} ({{ errorsTotalElements }} total)</span></li>
+                <li class="page-item" [class.disabled]="errorsPage === errorsTotalPages - 1">
+                  <button type="button" class="page-link" (click)="onErrorsPageChange(errorsPage + 1)">Next</button>
+                </li>
+              </ul>
+            </nav>
+          }
+        }
+        @case ('retry') {
+          <div class="alert alert-light border small mb-3">
+            <i class="bi bi-info-circle me-1"></i>Failed requests that haven't exhausted their retry attempts (max 3).
+          </div>
+
+          <app-ai-history-table
+            [requests]="retryRequests"
+            [loading]="retryLoading"
+            [showRetryAction]="true"
+            [retryingId]="retryingId"
+            (rowSelected)="onRowSelected($event)"
+            (retryRequested)="onRetryRequested($event)"
+          >
+          </app-ai-history-table>
+
+          @if (retryTotalPages > 1) {
+            <nav class="mt-3" aria-label="Retry queue pagination">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item" [class.disabled]="retryPage === 0">
+                  <button type="button" class="page-link" (click)="onRetryPageChange(retryPage - 1)">Previous</button>
+                </li>
+                <li class="page-item disabled"><span class="page-link">Page {{ retryPage + 1 }} / {{ retryTotalPages }} ({{ retryTotalElements }} total)</span></li>
+                <li class="page-item" [class.disabled]="retryPage === retryTotalPages - 1">
+                  <button type="button" class="page-link" (click)="onRetryPageChange(retryPage + 1)">Next</button>
+                </li>
+              </ul>
+            </nav>
+          }
+        }
+      }
+    </div>
+  </div>
+</div>
+
+<app-ai-generation-detail-dialog [visible]="!!selectedRequest" [request]="selectedRequest" (closed)="onCloseDetail()">
+</app-ai-generation-detail-dialog>

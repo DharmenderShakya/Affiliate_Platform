@@ -1,0 +1,136 @@
+@if (loading) {
+  <app-loading-spinner message="Loading SEO metadata..."></app-loading-spinner>
+} @else {
+  @if (!metadata) {
+    <div class="alert alert-light border d-flex align-items-center gap-2 mb-3">
+      <i class="bi bi-info-circle text-primary"></i>
+      <span>No SEO metadata exists for this guide yet. Fill in the fields below and save to create it.</span>
+    </div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="onSave()" novalidate>
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <label for="metaTitle" class="form-label">Meta Title</label>
+        <span class="small text-muted" [class.text-danger]="metaTitle.value.length > 60">{{ metaTitle.value.length }}/60</span>
+      </div>
+      <input
+        id="metaTitle"
+        type="text"
+        class="form-control"
+        formControlName="metaTitle"
+        [class.is-invalid]="metaTitle.invalid && metaTitle.touched"
+      />
+      @if (metaTitle.invalid && metaTitle.touched) {
+        <div class="invalid-feedback">Meta title cannot exceed 60 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between">
+        <label for="metaDescription" class="form-label">Meta Description</label>
+        <span class="small text-muted" [class.text-danger]="metaDescription.value.length > 160">
+          {{ metaDescription.value.length }}/160
+        </span>
+      </div>
+      <textarea
+        id="metaDescription"
+        class="form-control"
+        rows="3"
+        formControlName="metaDescription"
+        [class.is-invalid]="metaDescription.invalid && metaDescription.touched"
+      ></textarea>
+      @if (metaDescription.invalid && metaDescription.touched) {
+        <div class="invalid-feedback">Meta description cannot exceed 160 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="metaKeywords" class="form-label">Keywords <span class="text-muted">(comma-separated)</span></label>
+      <input id="metaKeywords" type="text" class="form-control" formControlName="metaKeywords" />
+    </div>
+
+    <div class="mb-3">
+      <label for="canonicalUrl" class="form-label">Canonical URL</label>
+      <input
+        id="canonicalUrl"
+        type="text"
+        class="form-control"
+        placeholder="https://example.com/buying-guides/..."
+        formControlName="canonicalUrl"
+        [class.is-invalid]="canonicalUrl.invalid && canonicalUrl.touched"
+      />
+      @if (canonicalUrl.invalid && canonicalUrl.touched) {
+        <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+      }
+    </div>
+
+    <hr class="my-4" />
+    <h2 class="h6 mb-3">Open Graph</h2>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="ogTitle" class="form-label">OG Title</label>
+        <input id="ogTitle" type="text" class="form-control" formControlName="ogTitle" [class.is-invalid]="ogTitle.invalid && ogTitle.touched" />
+        @if (ogTitle.invalid && ogTitle.touched) {
+          <div class="invalid-feedback">OG title cannot exceed 70 characters.</div>
+        }
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="ogImageUrl" class="form-label">OG Image URL</label>
+        <input
+          id="ogImageUrl"
+          type="text"
+          class="form-control"
+          formControlName="ogImageUrl"
+          [class.is-invalid]="ogImageUrl.invalid && ogImageUrl.touched"
+        />
+        @if (ogImageUrl.invalid && ogImageUrl.touched) {
+          <div class="invalid-feedback">Enter a valid URL starting with http:// or https://.</div>
+        }
+        @if (ogImageUrl.value && !ogImageUrl.invalid) {
+          <img [src]="ogImageUrl.value" alt="OG preview" class="img-thumbnail mt-2" style="max-height: 80px;" />
+        }
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label for="ogDescription" class="form-label">OG Description</label>
+      <textarea
+        id="ogDescription"
+        class="form-control"
+        rows="2"
+        formControlName="ogDescription"
+        [class.is-invalid]="ogDescription.invalid && ogDescription.touched"
+      ></textarea>
+      @if (ogDescription.invalid && ogDescription.touched) {
+        <div class="invalid-feedback">OG description cannot exceed 160 characters.</div>
+      }
+    </div>
+
+    <div class="mb-4 p-3 border rounded bg-body-tertiary">
+      <div class="text-muted small mb-1">Search engine preview</div>
+      <div class="text-truncate" style="color: #1a0dab; font-size: 1.1rem;">{{ serpTitle }}</div>
+      <div class="small" style="color: #006621;">{{ canonicalUrl.value || (metadata?.urlPath ?? 'example.com/buying-guides/' + guide.slug) }}</div>
+      <div class="small text-muted">{{ serpDescription }}</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="saving">
+      @if (saving) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      }
+      Save SEO Metadata
+    </button>
+  </form>
+
+  <hr class="my-4" />
+
+  <h2 class="h6 mb-3">Schema Preview <span class="text-muted small">(Schema.org Article JSON-LD)</span></h2>
+  @if (schemaLoading) {
+    <span class="text-muted small">Loading schema preview...</span>
+  } @else if (schemaError) {
+    <div class="alert alert-warning py-2 mb-0">{{ schemaError }}</div>
+  } @else {
+    <pre class="border rounded p-3 bg-body-tertiary small mb-0" style="white-space: pre-wrap;">{{ schemaJson }}</pre>
+  }
+}

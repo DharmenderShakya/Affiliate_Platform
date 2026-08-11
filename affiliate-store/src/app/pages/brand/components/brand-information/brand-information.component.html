@@ -1,0 +1,30 @@
+<section class="app-brand-information">
+  <h2 class="h4 fw-bold mb-3">About {{ brand.name }}</h2>
+
+  @if (brand.description) {
+    <p class="text-body-secondary">{{ brand.description }}</p>
+  }
+
+  <dl class="row app-brand-information-facts mb-0">
+    @if (brand.websiteUrl) {
+      <dt class="col-sm-4 col-lg-3">Website</dt>
+      <dd class="col-sm-8 col-lg-9">
+        <a [href]="brand.websiteUrl" target="_blank" rel="nofollow noopener">
+          {{ websiteHost }} <i class="bi bi-box-arrow-up-right small"></i>
+        </a>
+      </dd>
+    }
+    @if (brand.country) {
+      <dt class="col-sm-4 col-lg-3">Country</dt>
+      <dd class="col-sm-8 col-lg-9">{{ brand.country }}</dd>
+    }
+    @if (brand.headquarters) {
+      <dt class="col-sm-4 col-lg-3">Headquarters</dt>
+      <dd class="col-sm-8 col-lg-9">{{ brand.headquarters }}</dd>
+    }
+    @if (brand.foundedYear) {
+      <dt class="col-sm-4 col-lg-3">Founded</dt>
+      <dd class="col-sm-8 col-lg-9">{{ brand.foundedYear }}</dd>
+    }
+  </dl>
+</section>

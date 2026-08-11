@@ -1,0 +1,14 @@
+<div class="app-product-toolbar d-flex align-items-center justify-content-between gap-3 py-2 px-3 bg-white border rounded-3">
+  <div class="d-flex align-items-center gap-3">
+    <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" (click)="openFilters.emit()">
+      <i class="bi bi-funnel me-1"></i>Filters
+    </button>
+    <span class="small text-body-secondary d-none d-sm-inline">
+      @if (!loading) {
+        {{ totalElements }} {{ totalElements === 1 ? 'result' : 'results' }}
+      }
+    </span>
+  </div>
+
+  <app-sort-dropdown [sort]="sort" (sortChange)="sortChange.emit($event)"></app-sort-dropdown>
+</div>

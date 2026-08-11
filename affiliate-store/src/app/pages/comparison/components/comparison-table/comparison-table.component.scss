@@ -1,0 +1,20 @@
+.app-comparison-table-el {
+  min-width: 600px;
+
+  th,
+  td {
+    vertical-align: middle;
+  }
+}
+
+.app-comparison-table-feature-col {
+  min-width: 140px;
+}
+
+.app-comparison-table-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  border-radius: 0.25rem;
+}

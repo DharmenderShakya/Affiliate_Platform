@@ -1,0 +1,101 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/settings">Settings</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Groups</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Setting Groups</h1>
+    @if (!addFormVisible) {
+      <button type="button" class="btn btn-primary" (click)="onOpenAddForm()">
+        <i class="bi bi-plus-lg me-1"></i> Add Group
+      </button>
+    }
+  </div>
+
+  <div class="alert alert-light border small mb-3">
+    <i class="bi bi-info-circle me-1"></i>Groups can only be listed and created here - there's no way to edit or
+    delete an existing group's description/order/active flag once it's created.
+  </div>
+
+  @if (addFormVisible) {
+    <div class="card card-body mb-3">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">Group name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="groupName" [class.is-invalid]="groupName.invalid && groupName.touched" />
+          @if (groupName.invalid && groupName.touched) {
+            <div class="invalid-feedback">Group name is required.</div>
+          }
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Description <span class="text-muted">(optional)</span></label>
+          <input type="text" class="form-control" formControlName="description" />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Order</label>
+          <input type="number" min="0" class="form-control" formControlName="displayOrder" />
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+          <div class="form-check form-switch">
+            <input id="groupActive" type="checkbox" class="form-check-input" formControlName="active" role="switch" />
+            <label for="groupActive" class="form-check-label small">Active</label>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-2">
+          <button type="submit" class="btn btn-primary btn-sm" [disabled]="submitting">
+            @if (submitting) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            Create
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="submitting" (click)="onCancelAdd()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (loading) {
+    <app-loading-spinner message="Loading groups..."></app-loading-spinner>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th class="text-center">Order</th>
+            <th class="text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (group of sortedGroups; track group.id) {
+            <tr>
+              <td class="fw-semibold">{{ group.groupName }}</td>
+              <td class="text-muted">{{ group.description ?? '—' }}</td>
+              <td class="text-center">{{ group.displayOrder }}</td>
+              <td class="text-center">
+                <span class="badge rounded-pill" [class.text-bg-success]="group.active" [class.text-bg-secondary]="!group.active">
+                  {{ group.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center text-muted py-5">
+                <i class="bi bi-collection fs-1 d-block mb-2"></i>
+                No groups yet.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,18 @@
+<app-product-catalog
+  [pageTitle]="pageTitle"
+  [breadcrumbItems]="breadcrumbItems"
+  [products]="products"
+  [loading]="loading"
+  [error]="error"
+  [totalElements]="totalElements"
+  [totalPages]="totalPages"
+  [filter]="filter"
+  [categories]="categories"
+  [brands]="brands"
+  (filterChange)="onFilterChange($event)"
+  (pageChange)="onPageChange($event)"
+  (sizeChange)="onSizeChange($event)"
+  (sortChange)="onSortChange($event)"
+  (searchSubmit)="onSearchSubmit($event)"
+  (retry)="retry()"
+></app-product-catalog>

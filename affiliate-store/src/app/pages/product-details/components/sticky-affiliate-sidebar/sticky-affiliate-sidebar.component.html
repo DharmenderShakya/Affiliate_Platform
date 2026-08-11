@@ -1,0 +1,12 @@
+<div class="app-sticky-affiliate-sidebar">
+  <app-affiliate-purchase-box [product]="product"></app-affiliate-purchase-box>
+
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <app-wishlist-button [product]="product" variant="labeled"></app-wishlist-button>
+    <app-compare-button [product]="product" variant="labeled"></app-compare-button>
+  </div>
+
+  <div class="mt-3">
+    <app-share-buttons [url]="shareUrl" [title]="product.name"></app-share-buttons>
+  </div>
+</div>

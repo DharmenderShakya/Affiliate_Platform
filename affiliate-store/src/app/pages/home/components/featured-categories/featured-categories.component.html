@@ -1,0 +1,35 @@
+<section class="py-5">
+  <div class="container">
+    <app-section-header title="Shop by Category" subtitle="Explore our most popular departments."></app-section-header>
+
+    @if (loading) {
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+        @for (item of skeletonItems; track $index) {
+          <div class="col">
+            <div class="skeleton-block app-featured-category-skeleton"></div>
+          </div>
+        }
+      </div>
+    } @else if (categories.length > 0) {
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+        @for (category of categories; track category.id) {
+          <div class="col">
+            <a [routerLink]="['/category', category.slug]" class="app-featured-category-card card text-center h-100 text-decoration-none border-0 shadow-sm">
+              <div class="card-body">
+                @if (category.imageUrl) {
+                  <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" class="app-featured-category-image mb-2" />
+                } @else {
+                  <i class="bi bi-grid app-featured-category-icon mb-2"></i>
+                }
+                <h3 class="h6 fw-semibold text-body mb-1">{{ category.name }}</h3>
+                <span class="small text-body-secondary">{{ category.productCount }} products</span>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    } @else {
+      <app-empty-state icon="bi-grid" message="No categories available yet."></app-empty-state>
+    }
+  </div>
+</section>

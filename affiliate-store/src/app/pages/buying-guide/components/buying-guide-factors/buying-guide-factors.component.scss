@@ -1,0 +1,30 @@
+.app-buying-guide-factors-body {
+  color: var(--bs-body-color);
+  line-height: 1.7;
+
+  // ::ng-deep - [innerHTML] content bypasses Angular's template compiler, so
+  // it never receives the emulated-encapsulation attribute a normal
+  // descendant selector relies on.
+  ::ng-deep {
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul,
+    ol {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    h3,
+    h4 {
+      margin-top: 1.5rem;
+      font-weight: 600;
+    }
+  }
+}

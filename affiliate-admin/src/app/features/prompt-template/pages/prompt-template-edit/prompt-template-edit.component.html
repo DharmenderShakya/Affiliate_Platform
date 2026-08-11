@@ -1,0 +1,38 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/prompt-templates">Prompt Templates</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Edit</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/prompt-templates">
+      <i class="bi bi-arrow-left"></i> Back to Prompt Templates
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading prompt template..."></app-loading-spinner>
+  } @else if (!template) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card">
+      <div class="card-header">
+        <h1 class="h5 mb-0">Edit Prompt Template</h1>
+      </div>
+      <div class="card-body">
+        <app-prompt-template-form
+          [template]="template"
+          [showPromptText]="false"
+          [submitting]="submitting"
+          [serverError]="errorMessage"
+          (formSubmit)="onSubmit($event)"
+          (cancelled)="onCancel()"
+        >
+        </app-prompt-template-form>
+      </div>
+    </div>
+  }
+</div>

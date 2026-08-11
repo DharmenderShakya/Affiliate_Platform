@@ -1,0 +1,12 @@
+// Global styles for affiliate-store.
+// Bootstrap is customized via variable overrides, then compiled in full (styles only — see angular.json for bootstrap.bundle.min.js).
+
+@import 'styles/variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'styles/layout';
+@import 'styles/skeleton';
+
+body {
+  background-color: $body-bg;
+}

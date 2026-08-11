@@ -1,0 +1,68 @@
+<form [formGroup]="form" class="mb-3">
+  <div class="row g-2 align-items-center mb-2">
+    <div class="col-12 col-md-4">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by title, excerpt or content..."
+          formControlName="keyword"
+          aria-label="Search articles"
+        />
+      </div>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="categoryId" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        @for (category of categoryOptions; track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="tagId" aria-label="Filter by tag">
+        <option value="all">All tags</option>
+        @for (tag of tagOptions; track tag.tagId) {
+          <option [value]="tag.tagId">{{ tag.tagName }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="status" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="DRAFT">Draft</option>
+        <option value="IN_REVIEW">In Review</option>
+        <option value="SCHEDULED">Scheduled</option>
+        <option value="PUBLISHED">Published</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <button type="button" class="btn btn-outline-secondary w-100" (click)="onClear()" title="Clear filters">
+        <i class="bi bi-x-circle me-1"></i> Clear
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-2 align-items-center">
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="featured" aria-label="Filter by featured">
+        <option value="all">All articles</option>
+        <option value="featured">Featured</option>
+        <option value="not-featured">Not featured</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" formControlName="aiGenerated" aria-label="Filter by AI-generated">
+        <option value="all">Manual + AI</option>
+        <option value="ai-generated">AI-generated</option>
+        <option value="manual">Manual only</option>
+      </select>
+    </div>
+  </div>
+</form>

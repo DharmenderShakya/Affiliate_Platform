@@ -1,0 +1,64 @@
+<div class="container-fluid p-4">
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" (click)="onBack()">
+      <i class="bi bi-arrow-left"></i> Back to Categories
+    </button>
+  </div>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading category..."></app-loading-spinner>
+  } @else if (!category) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  } @else {
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h1 class="h5 mb-0">{{ category.name }}</h1>
+        <div class="d-flex align-items-center gap-2">
+          <app-status-badge [active]="category.active"></app-status-badge>
+          <button type="button" class="btn btn-primary btn-sm" (click)="onEdit()">
+            <i class="bi bi-pencil me-1"></i> Edit
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        @if (category.imageUrl) {
+          <img [src]="category.imageUrl" alt="{{ category.name }}" class="img-thumbnail mb-3" style="max-height: 160px;" />
+        }
+
+        <dl class="row mb-0">
+          <dt class="col-sm-3">Slug</dt>
+          <dd class="col-sm-9">{{ category.slug }}</dd>
+
+          <dt class="col-sm-3">Description</dt>
+          <dd class="col-sm-9">{{ category.description ?? '—' }}</dd>
+
+          <dt class="col-sm-3">Parent category</dt>
+          <dd class="col-sm-9">{{ category.parentName ?? 'None (top-level)' }}</dd>
+
+          <dt class="col-sm-3">Display order</dt>
+          <dd class="col-sm-9">{{ category.displayOrder }}</dd>
+
+          <dt class="col-sm-3">Created</dt>
+          <dd class="col-sm-9">{{ category.createdAt | date: 'medium' }}</dd>
+
+          <dt class="col-sm-3">Last updated</dt>
+          <dd class="col-sm-9">{{ category.updatedAt | date: 'medium' }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Subcategories</div>
+      <ul class="list-group list-group-flush">
+        @for (child of children; track child.id) {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a [routerLink]="['/categories', child.id]">{{ child.name }}</a>
+            <app-status-badge [active]="child.active"></app-status-badge>
+          </li>
+        } @empty {
+          <li class="list-group-item text-muted">No subcategories.</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

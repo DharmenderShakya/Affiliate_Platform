@@ -1,0 +1,65 @@
+@import 'variables';
+
+.app-buying-guide-card {
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+  }
+}
+
+.app-buying-guide-card-image-link {
+  position: relative;
+  display: block;
+}
+
+.app-buying-guide-card-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+
+  &-fallback {
+    background: linear-gradient(135deg, $primary 0%, darken($primary, 15%) 100%);
+    color: #fff;
+    font-size: 2.5rem;
+  }
+}
+
+.app-buying-guide-card-featured-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+}
+
+.app-buying-guide-card-category {
+  color: $primary;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.app-buying-guide-card-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app-buying-guide-card-meta li + li {
+  margin-top: 0.25rem;
+}
+
+.app-buying-guide-card .btn {
+  position: relative;
+  z-index: 2;
+}
+
+.bi-star-fill {
+  color: #f5a623;
+}
+
+.bi-star {
+  color: #c9c9c9;
+}

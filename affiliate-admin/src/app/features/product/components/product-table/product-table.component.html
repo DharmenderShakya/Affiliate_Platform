@@ -1,0 +1,121 @@
+<div class="table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th role="button" (click)="onSortBy('name')">
+          Product <i class="bi" [ngClass]="sortIcon('name')"></i>
+        </th>
+        <th>Category</th>
+        <th>Brand</th>
+        <th role="button" (click)="onSortBy('price')" class="text-end">
+          Price <i class="bi" [ngClass]="sortIcon('price')"></i>
+        </th>
+        <th role="button" (click)="onSortBy('rating')" class="text-center">
+          Rating <i class="bi" [ngClass]="sortIcon('rating')"></i>
+        </th>
+        <th class="text-center">Status</th>
+        <th class="text-center">Published</th>
+        <th class="text-center">Featured</th>
+        <th role="button" (click)="onSortBy('createdAt')">
+          Created <i class="bi" [ngClass]="sortIcon('createdAt')"></i>
+        </th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products; track product.id) {
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              @if (product.imageUrl) {
+                <img [src]="product.imageUrl" [alt]="product.name" class="rounded" width="32" height="32" style="object-fit: cover;" />
+              }
+              <div>
+                <div class="fw-semibold">{{ product.name }}</div>
+                @if (product.sku) {
+                  <div class="text-muted small">SKU: {{ product.sku }}</div>
+                }
+              </div>
+            </div>
+          </td>
+          <td>{{ product.categoryName ?? '—' }}</td>
+          <td>{{ product.brandName ?? '—' }}</td>
+          <td class="text-end">
+            @if (product.discountPrice != null) {
+              <span class="text-decoration-line-through text-muted small d-block">{{ product.price | currency }}</span>
+              <span class="fw-semibold">{{ product.discountPrice | currency }}</span>
+            } @else {
+              <span>{{ product.price | currency }}</span>
+            }
+          </td>
+          <td class="text-center">
+            @if (product.rating != null) {
+              <i class="bi bi-star-fill text-warning me-1"></i>{{ product.rating }}
+            } @else {
+              —
+            }
+          </td>
+          <td class="text-center">
+            <app-status-badge [active]="product.active"></app-status-badge>
+          </td>
+          <td class="text-center">
+            <span class="badge rounded-pill" [class.text-bg-primary]="product.published" [class.text-bg-secondary]="!product.published">
+              {{ product.published ? 'Published' : 'Draft' }}
+            </span>
+          </td>
+          <td class="text-center">
+            @if (product.featured) {
+              <i class="bi bi-star-fill text-warning" title="Featured"></i>
+            } @else {
+              <i class="bi bi-star text-muted" title="Not featured"></i>
+            }
+          </td>
+          <td>{{ product.createdAt | date: 'mediumDate' }}</td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary" title="View" (click)="view.emit(product)">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button type="button" class="btn btn-outline-primary" title="Edit" (click)="edit.emit(product)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-warning"
+                [title]="product.active ? 'Deactivate' : 'Activate'"
+                [disabled]="activeBusyId === product.id"
+                (click)="toggleActive.emit(product)"
+              >
+                @if (activeBusyId === product.id) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                } @else {
+                  <i class="bi" [class.bi-toggle-on]="product.active" [class.bi-toggle-off]="!product.active"></i>
+                }
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-info"
+                [title]="product.published ? 'Unpublish' : 'Publish'"
+                [disabled]="publishBusyId === product.id"
+                (click)="togglePublished.emit(product)"
+              >
+                @if (publishBusyId === product.id) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                } @else {
+                  <i class="bi" [class.bi-cloud-upload]="!product.published" [class.bi-cloud-slash]="product.published"></i>
+                }
+              </button>
+              <button type="button" class="btn btn-outline-danger" title="Delete" (click)="deleteRequested.emit(product)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="10" class="text-center text-muted py-4">No products found.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,19 @@
+<div class="app-category-hero">
+  @if (section.imageUrl) {
+    <div class="app-category-hero-banner" [style.background-image]="'url(' + section.imageUrl + ')'"></div>
+  } @else {
+    <div class="app-category-hero-banner app-category-hero-banner-fallback"></div>
+  }
+
+  <div class="app-category-hero-overlay"></div>
+
+  <div class="container app-category-hero-content">
+    <h1 class="app-category-hero-title text-white mb-0">{{ section.title }}</h1>
+    @if (section.subtitle) {
+      <p class="text-white-50 mb-3 app-category-hero-subtitle">{{ section.subtitle }}</p>
+    }
+    @if (section.ctaText && section.ctaLink) {
+      <a [href]="section.ctaLink" class="btn btn-primary btn-lg">{{ section.ctaText }}</a>
+    }
+  </div>
+</div>

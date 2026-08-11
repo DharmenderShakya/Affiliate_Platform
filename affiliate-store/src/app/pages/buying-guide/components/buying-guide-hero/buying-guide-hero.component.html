@@ -1,0 +1,42 @@
+<div class="app-buying-guide-hero">
+  @if (guide.featuredImageUrl) {
+    <div class="app-buying-guide-hero-banner" [style.background-image]="'url(' + guide.featuredImageUrl + ')'"></div>
+  } @else {
+    <div class="app-buying-guide-hero-banner app-buying-guide-hero-banner-fallback"></div>
+  }
+
+  <div class="app-buying-guide-hero-overlay"></div>
+
+  <div class="container app-buying-guide-hero-content">
+    @if (guide.categoryName) {
+      <a [routerLink]="['/category', guide.categorySlug]" class="app-buying-guide-hero-category badge text-bg-primary mb-2">
+        {{ guide.categoryName }}
+      </a>
+    }
+
+    <h1 class="app-buying-guide-hero-title text-white mb-2">{{ guide.title }}</h1>
+
+    @if (guide.excerpt) {
+      <p class="app-buying-guide-hero-excerpt text-white-50 mb-3">{{ guide.excerpt }}</p>
+    }
+
+    <ul class="list-unstyled d-flex flex-wrap gap-3 small text-white-50 mb-0">
+      @if (guide.authorName) {
+        <li><i class="bi bi-person-fill me-1"></i>{{ guide.authorName }}</li>
+      }
+      <li><i class="bi bi-clock-history me-1"></i>{{ guide.readingTimeMinutes }} min read</li>
+      @if (guide.updatedAt) {
+        <li><i class="bi bi-calendar-check me-1"></i>Updated {{ guide.updatedAt | date: 'mediumDate' }}</li>
+      }
+      <li><i class="bi bi-box-seam me-1"></i>{{ guide.products.length }} recommended products</li>
+      @if (rating) {
+        <li aria-label="Average rating">
+          @for (i of starIndexes; track i) {
+            <i class="bi" [class.bi-star-fill]="i < filledStars" [class.bi-star]="i >= filledStars"></i>
+          }
+          {{ rating }}
+        </li>
+      }
+    </ul>
+  </div>
+</div>

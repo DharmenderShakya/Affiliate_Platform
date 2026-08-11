@@ -1,0 +1,34 @@
+@import 'variables';
+
+.app-thumbnail-gallery {
+  max-height: 480px;
+  overflow: auto;
+
+  &-item {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: $border-radius-sm;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    &:hover {
+      border-color: rgba($primary, 0.4);
+    }
+
+    &.active {
+      border-color: $primary;
+    }
+  }
+}

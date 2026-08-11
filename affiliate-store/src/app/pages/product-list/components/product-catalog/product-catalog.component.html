@@ -1,0 +1,66 @@
+<div class="container py-4">
+  <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+
+  <h1 class="h3 fw-bold mb-3">{{ pageTitle }}</h1>
+
+  @if (showSearchBar) {
+    <div class="app-catalog-search mb-4">
+      <app-product-search-bar
+        [initialValue]="filter.search ?? ''"
+        [categories]="categories"
+        (searchSubmit)="searchSubmit.emit($event)"
+      ></app-product-search-bar>
+    </div>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3" role="alert">
+      <span><i class="bi bi-exclamation-triangle-fill me-2"></i>We couldn't load these products. Please try again.</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="retry.emit()">Retry</button>
+    </div>
+  } @else {
+    <div class="row gy-4">
+      <div class="col-lg-3">
+        <app-product-filter-sidebar
+          [filter]="filter"
+          [categories]="categories"
+          [brands]="brands"
+          [hideCategoryFilter]="hideCategoryFilter"
+          [hideBrandFilter]="hideBrandFilter"
+          [open]="mobileFiltersOpen"
+          (filterChange)="filterChange.emit($event)"
+          (clearAll)="onClearAll()"
+          (closeDrawer)="closeMobileFilters()"
+        ></app-product-filter-sidebar>
+      </div>
+
+      <div class="col-lg-9">
+        <app-product-toolbar
+          class="d-block mb-3"
+          [totalElements]="totalElements"
+          [loading]="loading"
+          [sort]="filter.sort ?? 'newest'"
+          (sortChange)="sortChange.emit($event)"
+          (openFilters)="openMobileFilters()"
+        ></app-product-toolbar>
+
+        <app-product-grid [products]="products" [brands]="brands" [loading]="loading"></app-product-grid>
+
+        @if (!loading && products.length > 0) {
+          <app-pagination
+            [page]="filter.page"
+            [size]="filter.size"
+            [totalPages]="totalPages"
+            [totalElements]="totalElements"
+            (pageChange)="pageChange.emit($event)"
+            (sizeChange)="sizeChange.emit($event)"
+          ></app-pagination>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@if (mobileFiltersOpen) {
+  <div class="app-catalog-backdrop" (click)="closeMobileFilters()"></div>
+}

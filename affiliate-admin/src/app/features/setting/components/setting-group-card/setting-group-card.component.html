@@ -1,0 +1,61 @@
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <div>
+      <span class="fw-semibold">{{ group.groupName }}</span>
+      @if (!group.active) {
+        <span class="badge text-bg-secondary ms-1">Inactive</span>
+      }
+    </div>
+  </div>
+  @if (group.description) {
+    <div class="card-body pb-0">
+      <p class="text-muted small">{{ group.description }}</p>
+    </div>
+  }
+
+  <div class="card-body">
+    @if (sortedSettings.length === 0) {
+      <div class="text-muted small">No settings in this group yet.</div>
+    } @else {
+      <form [formGroup]="form">
+        @for (setting of sortedSettings; track setting.settingKey) {
+          <div class="row mb-3 align-items-start">
+            <label [for]="setting.settingKey" class="col-md-3 col-form-label">
+              {{ setting.settingLabel }}
+              @if (setting.required) {
+                <span class="text-danger">*</span>
+              }
+              @if (!setting.editable) {
+                <i class="bi bi-lock-fill text-muted ms-1" title="Not editable"></i>
+              }
+            </label>
+            <div class="col-md-9">
+              <app-setting-value-field
+                [control]="form.controls[setting.settingKey]"
+                [type]="setting.settingType"
+                [inputId]="setting.settingKey"
+                [placeholder]="setting.encrypted ? 'Leave blank to keep the current value' : setting.placeholder"
+              >
+              </app-setting-value-field>
+              @if (setting.helpText) {
+                <div class="form-text">{{ setting.helpText }}</div>
+              }
+              @if (setting.encrypted) {
+                <div class="form-text"><i class="bi bi-shield-lock me-1"></i>Encrypted - currently set, value hidden.</div>
+              }
+            </div>
+          </div>
+        }
+      </form>
+
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-primary" [disabled]="saving" (click)="onSave()">
+          @if (saving) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          }
+          Save {{ group.groupName }}
+        </button>
+      </div>
+    }
+  </div>
+</div>

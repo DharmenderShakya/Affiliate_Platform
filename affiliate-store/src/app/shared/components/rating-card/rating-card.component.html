@@ -1,0 +1,15 @@
+@if (rating != null) {
+  <div class="app-rating-card d-flex align-items-center gap-2">
+    <span class="app-rating-card-score">{{ rating.toFixed(1) }}</span>
+    <div>
+      <div class="app-rating-card-stars">
+        @for (i of starIndexes; track i) {
+          <i class="bi" [class.bi-star-fill]="i < filledStars" [class.bi-star]="i >= filledStars"></i>
+        }
+      </div>
+      <span class="small text-body-secondary">{{ reviewCount }} {{ reviewCount === 1 ? 'review' : 'reviews' }}</span>
+    </div>
+  </div>
+} @else {
+  <span class="small text-body-secondary">No ratings yet</span>
+}

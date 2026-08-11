@@ -1,0 +1,141 @@
+<div class="container-fluid p-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a routerLink="/ai">AI</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Reports</li>
+    </ol>
+  </nav>
+
+  <div class="d-flex align-items-center mb-3">
+    <button type="button" class="btn btn-link ps-0" routerLink="/ai">
+      <i class="bi bi-arrow-left"></i> Back to AI
+    </button>
+  </div>
+
+  <h1 class="h4 mb-3">Token Usage Report</h1>
+
+  <form [formGroup]="form" class="row g-2 align-items-center mb-3">
+    <div class="col-6 col-md-2">
+      <input type="date" class="form-control" formControlName="startDate" aria-label="Start date" />
+    </div>
+    <div class="col-6 col-md-2">
+      <input type="date" class="form-control" formControlName="endDate" aria-label="End date" />
+    </div>
+    <div class="col-6 col-md-3">
+      <select class="form-select" formControlName="providerId" aria-label="Filter by provider">
+        <option value="all">All providers</option>
+        @for (provider of providerOptions; track provider.id) {
+          <option [value]="provider.id">{{ provider.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <select class="form-select" formControlName="contentType" aria-label="Filter by content type">
+        <option value="all">All content types</option>
+        @for (option of contentTypeOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-12 col-md-2 d-flex gap-2">
+      <button type="button" class="btn btn-primary flex-fill" (click)="onApplyFilter()">Apply</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="onClearFilter()" title="Clear filters">
+        <i class="bi bi-x-circle"></i>
+      </button>
+    </div>
+  </form>
+
+  @if (loading) {
+    <app-loading-spinner message="Loading report..."></app-loading-spinner>
+  } @else if (errorMessage) {
+    <div class="alert alert-danger">{{ errorMessage }}</div>
+  } @else if (report) {
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Total Requests</div>
+            <div class="fs-3 fw-bold">{{ report.totalRequests }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Total Tokens Used</div>
+            <div class="fs-3 fw-bold">{{ report.totalTokensUsed }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small">Average Tokens / Request</div>
+            <div class="fs-3 fw-bold">{{ report.averageTokensPerRequest | number: '1.0-1' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small mb-2">By Provider</div>
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th class="text-end">Requests</th>
+                  <th class="text-end">Tokens</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of report.byProvider; track item.providerId) {
+                  <tr>
+                    <td>{{ item.providerName }}</td>
+                    <td class="text-end">{{ item.requestCount }}</td>
+                    <td class="text-end">{{ item.tokensUsed }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="3" class="text-muted small">No data for this range.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <div class="text-muted small mb-2">By Content Type</div>
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>Content Type</th>
+                  <th class="text-end">Requests</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of report.byContentType; track item.contentType) {
+                  <tr>
+                    <td>{{ contentTypeLabels[item.contentType] }}</td>
+                    <td class="text-end">{{ item.requestCount }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="2" class="text-muted small">No data for this range.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

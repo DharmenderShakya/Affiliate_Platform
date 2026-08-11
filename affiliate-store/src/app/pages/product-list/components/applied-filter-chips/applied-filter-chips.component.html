@@ -1,0 +1,15 @@
+@if (chips.length > 0) {
+  <div class="app-applied-filter-chips d-flex flex-wrap gap-2">
+    @for (chip of chips; track chip.key) {
+      <span class="badge rounded-pill text-bg-light border d-flex align-items-center gap-1">
+        {{ chip.label }}
+        <button
+          type="button"
+          class="btn-close btn-close-sm"
+          [attr.aria-label]="'Remove ' + chip.label + ' filter'"
+          (click)="remove(chip.key)"
+        ></button>
+      </span>
+    }
+  </div>
+}

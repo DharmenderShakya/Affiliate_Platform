@@ -1,0 +1,29 @@
+<div class="app-share-buttons d-flex align-items-center flex-wrap gap-2">
+  <span class="small text-body-secondary me-1">Share:</span>
+
+  @if (canUseNativeShare) {
+    <button type="button" class="app-share-buttons-icon" (click)="shareNative()" aria-label="Share">
+      <i class="bi bi-share-fill"></i>
+    </button>
+  }
+
+  <a [href]="facebookUrl" target="_blank" rel="noopener" class="app-share-buttons-icon" aria-label="Share on Facebook">
+    <i class="bi bi-facebook"></i>
+  </a>
+  <a [href]="twitterUrl" target="_blank" rel="noopener" class="app-share-buttons-icon" aria-label="Share on Twitter / X">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+  <a [href]="linkedInUrl" target="_blank" rel="noopener" class="app-share-buttons-icon" aria-label="Share on LinkedIn">
+    <i class="bi bi-linkedin"></i>
+  </a>
+  <a [href]="whatsAppUrl" target="_blank" rel="noopener" class="app-share-buttons-icon" aria-label="Share on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+  <button type="button" class="app-share-buttons-icon" (click)="copyLink()" [attr.aria-label]="copied ? 'Product link copied' : 'Copy link'">
+    <i class="bi" [class.bi-clipboard-check]="copied" [class.bi-link-45deg]="!copied"></i>
+  </button>
+
+  @if (copied) {
+    <span class="small text-success" role="status">Product link copied.</span>
+  }
+</div>

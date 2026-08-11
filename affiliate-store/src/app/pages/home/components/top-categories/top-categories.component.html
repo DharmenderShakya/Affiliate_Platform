@@ -1,0 +1,39 @@
+<section class="py-5 bg-body-tertiary">
+  <div class="container">
+    <app-section-header title="Top Categories" subtitle="Ranked by how many products are in stock."></app-section-header>
+
+    @if (loading) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @for (item of skeletonItems; track $index) {
+          <div class="col">
+            <div class="skeleton-block app-top-category-skeleton"></div>
+          </div>
+        }
+      </div>
+    } @else if (categories.length > 0) {
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @for (category of categories; track category.id) {
+          <div class="col">
+            <a [routerLink]="['/category', category.slug]" class="app-top-category-card card border-0 shadow-sm text-decoration-none">
+              <div class="card-body d-flex align-items-center gap-3">
+                @if (category.imageUrl) {
+                  <img [src]="category.imageUrl" [alt]="category.name" loading="lazy" class="app-top-category-image" />
+                } @else {
+                  <span class="app-top-category-icon-wrap d-flex align-items-center justify-content-center">
+                    <i class="bi bi-tag"></i>
+                  </span>
+                }
+                <span>
+                  <span class="d-block fw-semibold text-body">{{ category.name }}</span>
+                  <span class="d-block small text-body-secondary">{{ category.productCount }} products</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    } @else {
+      <app-empty-state icon="bi-tags" message="No categories available yet."></app-empty-state>
+    }
+  </div>
+</section>

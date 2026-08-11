@@ -1,0 +1,45 @@
+@import 'variables';
+
+.app-search-filter-panel {
+  background-color: #fff;
+
+  .app-search-filter-section {
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .app-search-filter-panel {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .app-search-filter-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 85%;
+    max-width: 340px;
+    z-index: 1085;
+    padding: 1rem;
+    overflow-y: auto;
+    box-shadow: 0.5rem 0 1rem rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+
+    &-open {
+      transform: translateX(0);
+    }
+  }
+}
